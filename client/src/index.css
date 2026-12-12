@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="ar"] body {
+    font-family: "Cairo", sans-serif;
+  }
+
+  html[lang="en"] body,
+  html[lang="en"] .font-display,
+  html[lang="en"] .font-headline,
+  html[lang="en"] .font-title,
+  html[lang="en"] .font-body,
+  html[lang="en"] .font-label {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Subtle editorial shimmer & focus polish */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
