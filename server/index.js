@@ -1,70 +1,17 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import fs from 'node:fs/promises';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { getDb, getContactCollection } from '../lib/mongo.js';
+import { validateContactPayload } from '../lib/contactValidation.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 5000;
 const IS_PROD = process.env.NODE_ENV === 'production' || process.argv.includes('--prod');
-const DATA_DIR = path.join(__dirname, 'data');
-const MESSAGES_FILE = path.join(DATA_DIR, 'messages.json');
 const CLIENT_DIST = path.resolve(__dirname, '..', 'client', 'dist');
-
-const ALLOWED_PURPOSES = new Set(['general', 'episode', 'seminar', 'media', 'appreciation']);
-
-/**
- * Reads stored contact messages from disk, initializing an empty array if missing.
- * @returns {Promise<Array<object>>}
- */
-async function readMessages() {
-  try {
-    const raw = await fs.readFile(MESSAGES_FILE, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    if (err.code === 'ENOENT') return [];
-    throw err;
-  }
-}
-
-/**
- * Persists the contact messages list safely to disk.
- * @param {Array<object>} messages
- */
-async function writeMessages(messages) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(MESSAGES_FILE, JSON.stringify(messages, null, 2), 'utf8');
-}
-
-/**
- * Validates and normalizes incoming contact form payloads.
- * @param {object} body
- */
-function validateContactPayload(body) {
-  const fullName = typeof body?.fullName === 'string' ? body.fullName.trim() : '';
-  const contactInfo = typeof body?.contactInfo === 'string' ? body.contactInfo.trim() : '';
-  const purpose = typeof body?.purpose === 'string' ? body.purpose.trim() : 'general';
-  const message = typeof body?.message === 'string' ? body.message.trim() : '';
-
-  if (fullName.length < 2 || fullName.length > 120) {
-    return { error: 'Full name must be between 2 and 120 characters.' };
-  }
-  if (contactInfo.length < 4 || contactInfo.length > 150) {
-    return { error: 'Please provide a valid email address or phone number.' };
-  }
-  if (!ALLOWED_PURPOSES.has(purpose)) {
-    return { error: 'Invalid contact purpose selected.' };
-  }
-  if (message.length < 5 || message.length > 2500) {
-    return { error: 'Message must be between 5 and 2500 characters.' };
-  }
-
-  return { data: { fullName, contactInfo, purpose, message } };
-}
 
 export function createApp() {
   const app = express();
@@ -72,20 +19,45 @@ export function createApp() {
   app.use(cors());
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({
-      status: 'ok',
-      service: 'walid-el-sisi-portfolio',
-      timestamp: new Date().toISOString(),
-    });
+  app.get('/api/health', async (_req, res) => {
+    try {
+      const db = await getDb();
+      await db.command({ ping: 1 });
+      res.json({
+        status: 'ok',
+        database: 'connected',
+        service: 'walid-el-sisi-portfolio',
+        timestamp: new Date().toISOString(),
+      });
+    } catch (err) {
+      res.status(503).json({
+        status: 'degraded',
+        database: 'disconnected',
+        error: err.message,
+        timestamp: new Date().toISOString(),
+      });
+    }
   });
 
-  app.get('/api/contact', async (_req, res, next) => {
+  app.get('/api/contact', async (req, res, next) => {
     try {
-      const messages = await readMessages();
-      res.json({ count: messages.length, items: messages });
+      const collection = await getContactCollection();
+      const count = await collection.countDocuments();
+      const adminSecret = process.env.ADMIN_SECRET;
+      const providedKey = req.headers['x-admin-key'];
+
+      if (adminSecret && providedKey === adminSecret) {
+        const items = await collection
+          .find({})
+          .sort({ createdAt: -1 })
+          .limit(100)
+          .toArray();
+        return res.json({ count, items });
+      }
+
+      return res.json({ count });
     } catch (err) {
-      next(err);
+      return next(err);
     }
   });
 
@@ -96,20 +68,20 @@ export function createApp() {
         return res.status(400).json({ success: false, error });
       }
 
-      const entry = {
-        id: crypto.randomUUID(),
+      const collection = await getContactCollection();
+      const receivedAt = new Date();
+      const doc = {
         ...data,
-        receivedAt: new Date().toISOString(),
+        source: 'portfolio-web',
+        createdAt: receivedAt,
       };
 
-      const existing = await readMessages();
-      existing.unshift(entry);
-      await writeMessages(existing);
+      const result = await collection.insertOne(doc);
 
       return res.status(201).json({
         success: true,
-        id: entry.id,
-        receivedAt: entry.receivedAt,
+        id: result.insertedId.toString(),
+        receivedAt: receivedAt.toISOString(),
       });
     } catch (err) {
       return next(err);

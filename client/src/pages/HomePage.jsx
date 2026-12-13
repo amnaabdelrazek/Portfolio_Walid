@@ -138,13 +138,13 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Floating Stat Badge */}
+                {/* Stat Card */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.42, ease: EDITORIAL_EASE }}
                   whileHover={{ y: -3 }}
-                  className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:start-5 rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary/60 dark:border-dark-primary/70 px-5 py-3.5 flex items-center gap-4 shadow-md"
+                  className="mt-4 rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary/60 dark:border-dark-primary/70 px-5 py-3.5 flex items-center gap-4 shadow-md"
                 >
                   <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-lg">
