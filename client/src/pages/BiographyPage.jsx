@@ -69,8 +69,8 @@ export default function BiographyPage() {
                 <div className="group rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-2 mt-6">
                   <div className="aspect-[3/4] rounded-md overflow-hidden bg-dark-surface">
                     <img
-                      src={IMAGES.interview}
-                      alt="اللواء وليد السيسي في لقاء وثائقي"
+                      src={IMAGES.mashrabia}
+                      alt="اللواء وليد السيسي — لقاء حواري"
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -156,6 +156,40 @@ export default function BiographyPage() {
                     </p>
                   </div>
                 </article>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* Career & Media Photo Gallery */}
+      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex flex-col gap-2 mb-10">
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-background dark:text-dark-on-background">
+              {t(biography.galleryTitle)}
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              {t(biography.gallerySubtitle)}
+            </p>
+          </Reveal>
+
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+            {biography.gallery.map((photo, idx) => (
+              <StaggerItem key={idx} className="flex">
+                <figure className="group w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between transition-all duration-state-change hover:-translate-y-1 hover:border-light-primary/70 dark:hover:border-dark-primary/70">
+                  <div className="relative aspect-[4/4.5] bg-dark-surface overflow-hidden">
+                    <img
+                      src={photo.src}
+                      alt={t(photo.caption)}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-background/55 via-transparent to-transparent" />
+                  </div>
+                  <figcaption className="p-3.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface text-center leading-snug">
+                    {t(photo.caption)}
+                  </figcaption>
+                </figure>
               </StaggerItem>
             ))}
           </StaggerContainer>

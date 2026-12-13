@@ -1,6 +1,9 @@
 export const IMAGES = {
   portrait: '/images/walid-portrait.jpg',
   interview: '/images/walid-interview.jpg',
+  office: '/images/walid-office.jpg',
+  tv: '/images/walid-tv.jpg',
+  mashrabia: '/images/walid-mashrabia.jpg',
   archive: '/images/walid-archive.png',
   epNahmadou:
     'https://lh3.googleusercontent.com/aida/ALJJyrBGpWxKrG-Injg6lyvTFGoECb7sJQk8e-S4CvqvO0HXtqqLf1k560jteS_Oc0-uBvg8qY-A4jJZP6J-55EZNT_SX6FThLF608HaLSg0irTJcwr7E7aT1lQUXETlzh_T3qeXPksiz0KIZ8rEqQFDrt1r7UmqWabG1h0_us6j83Di-1Txib-VsS3tVUsHZ_5d4Vjm_kXZKWaGx41l9x85DgRp6Iq0kEePC3wdPcGjK_VjCOK-',
@@ -51,7 +54,7 @@ export const portfolioData = {
       en: 'After nearly 30 years of frontline and leadership service in anti-narcotics across Egypt’s toughest hotspots, he now blends authentic documentary storytelling in "Waqad Kan" and his book "What Would You Do in My Place?" with direct family and youth awareness.',
     },
     primaryCta: { ar: 'شاهد أحدث الحلقات', en: 'Watch Latest Episodes' },
-    secondaryCta: { ar: 'السيرة والمسيرة المهنية', en: 'Career & Biography' },
+    secondaryCta: { ar: 'تواصل معنا', en: 'Contact Us' },
     portraitCaption: { ar: 'اللواء وليد السيسي • برنامج «وقد كان»', en: 'Maj. Gen. Walid El-Sisi • "Waqad Kan"' },
     statLabel: { ar: 'مشاهدة لأبرز الحلقات', en: 'Views on Top Episodes' },
     metrics: [
@@ -226,12 +229,39 @@ export const portfolioData = {
       },
       {
         icon: 'volunteer_activism',
-        image: IMAGES.portrait,
+        image: IMAGES.tv,
         title: { ar: 'الجانب الإنساني لرجال المكافحة', en: 'The Human Side of Officers' },
         desc: {
           ar: 'يسلط الضوء على تضحيات ضباط وأفراد مكافحة المخدرات ومواقفهم الإنسانية مع الضحايا والمتهمين، مؤكداً أن إنقاذ شاب من الإدمان يوازي أخطر المأموريات.',
           en: 'Highlighting the sacrifices and compassion of anti-narcotics officers toward victims and families, affirming that saving one youth equals the toughest operation.',
         },
+      },
+    ],
+    galleryTitle: { ar: 'من المسيرة واللقاءات الإعلامية', en: 'Career & Media Gallery' },
+    gallerySubtitle: {
+      ar: 'لقطات توثيقية من المكتب واللقاءات التلفزيونية والحوارات التوعوية',
+      en: 'Documentary moments from office service, studio appearances, and awareness talks',
+    },
+    gallery: [
+      {
+        src: '/images/walid-portrait.jpg',
+        caption: { ar: 'بورتريه رسمي — برنامج «وقد كان»', en: 'Official Portrait — "Waqad Kan"' },
+      },
+      {
+        src: '/images/walid-office.jpg',
+        caption: { ar: 'من داخل المكتب — إدارة ملفات العمل والمؤلفات', en: 'At the Desk — Case Files & Authorship' },
+      },
+      {
+        src: '/images/walid-mashrabia.jpg',
+        caption: { ar: 'لقاء خاص — رسالة الوعي والأسرة', en: 'Special Interview — Family & Awareness Mission' },
+      },
+      {
+        src: '/images/walid-tv.jpg',
+        caption: { ar: 'استوديو الحوارات التلفزيونية التوعوية', en: 'Television Awareness Studio Appearance' },
+      },
+      {
+        src: '/images/walid-interview.jpg',
+        caption: { ar: 'كواليس السرد الوثائقي — «وقد كان»', en: 'Documentary Storytelling — "Waqad Kan"' },
       },
     ],
     timelineTitle: { ar: 'محطات بارزة في المسيرة (30 عاماً من العطاء)', en: 'Career Milestones (~30 Years of Service)' },

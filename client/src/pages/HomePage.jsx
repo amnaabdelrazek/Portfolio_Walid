@@ -110,9 +110,12 @@ export default function HomePage() {
               </MotionLinkButton>
 
               <MotionLinkButton
-                to="/biography"
+                to="/seminars-contact#contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-dark-primary/60 text-[#F2E2D9] bg-[#1D1713]/70 backdrop-blur-sm font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-variant hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
               >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  mail
+                </span>
                 <span>{t(home.secondaryCta)}</span>
               </MotionLinkButton>
             </motion.div>
