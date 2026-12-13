@@ -25,155 +25,173 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      {/* Editorial Hero Section */}
-      <section className="relative border-b border-light-outline dark:border-dark-outline bg-gradient-to-b from-light-surface-variant/60 via-light-background to-light-background dark:from-dark-surface-variant/35 dark:via-dark-background dark:to-dark-background overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Text Side */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-              >
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-primary/50 dark:border-dark-primary/50 text-light-primary-ink dark:text-dark-primary-ink font-label text-label-sm">
-                  {t(home.badge)}
-                </span>
-              </motion.div>
+      {/* Full-Width Cinematic Documentary Cover Hero */}
+      <section className="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center border-b border-light-outline dark:border-dark-outline bg-dark-background overflow-hidden">
+        {/* Full-bleed background image */}
+        <motion.div
+          initial={{ scale: 1.06, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.1, ease: EDITORIAL_EASE }}
+          className="absolute inset-0"
+        >
+          <img
+            src={IMAGES.archive}
+            alt="أرشيف ملفات وكتاب اللواء وليد السيسي — وقد كان"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.08, ease: EDITORIAL_EASE }}
-                className="flex flex-col gap-3"
-              >
-                <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-background dark:text-dark-on-background text-balance">
-                  {t(home.heading)}
-                </h1>
-                <p className="font-title text-title-md sm:text-title-lg text-light-primary-ink dark:text-dark-primary-ink">
-                  {t(home.subtitle)}
-                </p>
-              </motion.div>
+        {/* Directional cinematic scrim (ensures crisp legibility on text side while revealing desk & Cairo skyline on the other) */}
+        <div
+          className={`absolute inset-0 ${
+            lang === 'ar'
+              ? 'bg-gradient-to-l from-[#14100D]/95 via-[#14100D]/80 to-[#14100D]/30'
+              : 'bg-gradient-to-r from-[#14100D]/95 via-[#14100D]/80 to-[#14100D]/30'
+          }`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/85 via-transparent to-[#14100D]/35" />
 
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.16, ease: EDITORIAL_EASE }}
-                className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty border-s-2 border-light-primary/60 dark:border-dark-primary/60 ps-4"
-              >
-                {t(home.bio)}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.24, ease: EDITORIAL_EASE }}
-                className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1"
-              >
-                <MotionLinkButton
-                  to="/episodes"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
-                >
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                    play_circle
-                  </span>
-                  <span>{t(home.primaryCta)}</span>
-                </MotionLinkButton>
-
-                <MotionLinkButton
-                  to="/biography"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink bg-transparent font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
-                >
-                  <span>{t(home.secondaryCta)}</span>
-                </MotionLinkButton>
-              </motion.div>
-
-              {/* Editorial Metrics Strip */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.32, ease: EDITORIAL_EASE }}
-                className="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-light-outline dark:border-dark-outline"
-              >
-                {home.metrics.map((metric, idx) => (
-                  <div key={idx} className="flex flex-col">
-                    <span className="font-headline text-title-lg sm:text-headline-md text-light-primary-ink dark:text-dark-primary-ink tabular-nums">
-                      {typeof metric.value === 'string' ? metric.value : t(metric.value)}
-                    </span>
-                    <span className="font-body text-label-sm sm:text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {t(metric.label)}
-                    </span>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Portrait Side */}
+        {/* Cover Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div className="max-w-2xl flex flex-col gap-6">
+            {/* Editorial Kicker with Accent Rule */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14, ease: EDITORIAL_EASE }}
-              className="lg:col-span-5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+              className="flex items-center gap-3"
             >
-              <div className="relative max-w-md mx-auto">
-                <div className="group rounded-lg overflow-hidden border-2 border-light-primary/60 dark:border-dark-primary/70 bg-light-surface dark:bg-dark-surface p-2.5">
-                  <div className="relative rounded-md overflow-hidden aspect-[4/4.6] bg-dark-surface">
-                    <img
-                      src={IMAGES.portrait}
-                      alt="اللواء وليد السيسي — Maj. Gen. Walid El-Sisi"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-dark-background/90 via-dark-background/40 to-transparent" />
-                    <div className="absolute bottom-3 inset-x-3 flex items-center justify-between bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border border-light-primary/40 dark:border-dark-primary/40 px-3 py-1.5 rounded">
-                      <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
-                        {t(home.portraitCaption)}
-                      </span>
-                      <span
-                        className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md"
-                        style={{ fontVariationSettings: "'FILL' 1" }}
-                      >
-                        verified
-                      </span>
-                    </div>
-                  </div>
-                </div>
+              <span className="w-8 h-[2px] bg-dark-primary shrink-0" />
+              <span className="font-label text-label-sm sm:text-label-lg text-dark-primary tracking-wide">
+                {t(home.badge)}
+              </span>
+            </motion.div>
 
-                {/* Stat Card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.42, ease: EDITORIAL_EASE }}
-                  whileHover={{ y: -3 }}
-                  className="mt-4 rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary/60 dark:border-dark-primary/70 px-5 py-3.5 flex items-center gap-4 shadow-md"
+            {/* Main Heading & Role Subtitle */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+              className="flex flex-col gap-3"
+            >
+              <h1 className="font-display text-[36px] leading-[46px] sm:text-display-lg lg:text-[56px] lg:leading-[68px] font-extrabold text-[#F2E2D9] text-balance">
+                {t(home.heading)}
+              </h1>
+              <p className="font-title text-title-md sm:text-title-lg text-dark-primary">
+                {t(home.subtitle)}
+              </p>
+            </motion.div>
+
+            {/* Documentary Bio */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
+              className="font-body text-body-md sm:text-body-lg text-[#F2E2D9]/85 max-w-xl text-pretty leading-relaxed"
+            >
+              {t(home.bio)}
+            </motion.p>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1"
+            >
+              <MotionLinkButton
+                to="/episodes"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shadow-lg"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  play_circle
+                </span>
+                <span>{t(home.primaryCta)}</span>
+              </MotionLinkButton>
+
+              <MotionLinkButton
+                to="/biography"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-dark-primary/60 text-[#F2E2D9] bg-[#1D1713]/70 backdrop-blur-sm font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-variant hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+              >
+                <span>{t(home.secondaryCta)}</span>
+              </MotionLinkButton>
+            </motion.div>
+
+            {/* Minimal Documentary Metrics Bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-4"
+            >
+              {home.metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center gap-2.5 border-s-2 border-dark-primary/70 ps-3"
                 >
-                  <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-lg">
-                      visibility
-                    </span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-headline text-title-lg text-light-primary-ink dark:text-dark-primary-ink tabular-nums leading-tight">
-                      +3.3M
-                    </span>
-                    <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {t(home.statLabel)}
-                    </span>
-                  </div>
-                </motion.div>
-              </div>
+                  <span className="font-headline text-title-lg sm:text-headline-md text-[#F2E2D9] tabular-nums">
+                    {typeof metric.value === 'string' ? metric.value : t(metric.value)}
+                  </span>
+                  <span className="font-body text-label-sm sm:text-body-sm text-[#B7A8A0]">
+                    {t(metric.label)}
+                  </span>
+                </div>
+              ))}
             </motion.div>
           </div>
         </div>
+
+        {/* Subtle Editorial Index Corner */}
+        <div
+          dir="ltr"
+          className="hidden sm:flex items-center gap-2 absolute bottom-5 end-6 z-10 font-label text-label-sm text-[#B7A8A0]/80 tabular-nums"
+        >
+          <span>01 / 04</span>
+        </div>
       </section>
 
-      {/* Career, Interview & Authorship Visual Feature */}
+      {/* Portrait, Career & Authorship Feature */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Official Portrait + Book Card */}
+          <Reveal className="lg:col-span-5 flex">
+            <div className="group w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between p-3 gap-4">
+              <div className="relative rounded-md overflow-hidden aspect-[4/4.4] bg-dark-surface">
+                <img
+                  src={IMAGES.portrait}
+                  alt="اللواء وليد السيسي — Maj. Gen. Walid El-Sisi"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-dark-background/95 via-dark-background/45 to-transparent" />
+                <div className="absolute bottom-3 inset-x-3 flex items-center justify-between bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border border-light-primary/40 dark:border-dark-primary/40 px-3 py-1.5 rounded">
+                  <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                    {t(home.portraitCaption)}
+                  </span>
+                  <span
+                    className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md"
+                    style={{ fontVariationSettings: "'FILL' 1" }}
+                  >
+                    verified
+                  </span>
+                </div>
+              </div>
+
+              <div className="px-2 pb-2 flex flex-col gap-1.5">
+                <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                  {t(careerPreview.bookCard.kicker)} • {t(careerPreview.bookCard.title)}
+                </span>
+                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {t(careerPreview.bookCard.desc)}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
           {/* Interview & Career Narrative */}
-          <Reveal className="lg:col-span-7 flex">
+          <Reveal delay={0.08} className="lg:col-span-7 flex">
             <div className="w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between">
-              <div className="grid grid-cols-1 sm:grid-cols-12">
-                <div className="sm:col-span-5 relative min-h-[220px] bg-dark-surface overflow-hidden group">
+              <div className="grid grid-cols-1 sm:grid-cols-12 flex-1">
+                <div className="sm:col-span-5 relative min-h-[240px] bg-dark-surface overflow-hidden group">
                   <img
                     src={IMAGES.interview}
                     alt={t(careerPreview.title)}
@@ -182,18 +200,16 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-background/50 via-transparent to-transparent" />
                 </div>
 
-                <div className="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
-                  <div className="flex flex-col gap-2">
-                    <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
-                      {t(careerPreview.kicker)}
-                    </span>
-                    <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
-                      {t(careerPreview.title)}
-                    </h2>
-                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                      {t(careerPreview.summary)}
-                    </p>
-                  </div>
+                <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-center gap-3">
+                  <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                    {t(careerPreview.kicker)}
+                  </span>
+                  <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                    {t(careerPreview.title)}
+                  </h2>
+                  <p className="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                    {t(careerPreview.summary)}
+                  </p>
                 </div>
               </div>
 
@@ -223,36 +239,6 @@ export default function HomePage() {
                     <span className="material-symbols-outlined text-title-md">arrow_forward</span>
                   </MotionLinkButton>
                 </div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Book & Archive Visual Card */}
-          <Reveal delay={0.1} className="lg:col-span-5 flex">
-            <div className="group w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between">
-              <div className="relative aspect-[16/10] bg-dark-surface overflow-hidden">
-                <img
-                  src={IMAGES.archive}
-                  alt={t(careerPreview.bookCard.title)}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-background/85 via-dark-background/30 to-transparent" />
-                <div className="absolute bottom-4 inset-x-5 flex flex-col gap-1">
-                  <span className="font-label text-label-sm text-dark-primary">
-                    {t(careerPreview.bookCard.kicker)}
-                  </span>
-                  <h3 className="font-headline text-headline-md text-dark-on-background">
-                    {t(careerPreview.bookCard.title)}
-                  </h3>
-                </div>
-              </div>
-              <div className="p-6 flex flex-col gap-2">
-                <span className="font-title text-title-md text-light-primary-ink dark:text-dark-primary-ink">
-                  {t(careerPreview.bookCard.subtitle)}
-                </span>
-                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                  {t(careerPreview.bookCard.desc)}
-                </p>
               </div>
             </div>
           </Reveal>
