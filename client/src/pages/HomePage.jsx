@@ -17,7 +17,7 @@ import {
 export default function HomePage() {
   const { t, lang } = useApp();
   const { home } = portfolioData;
-  const { spotlight, reach, gateways } = home;
+  const { careerPreview, spotlight, reach, gateways } = home;
 
   useEffect(() => {
     document.title = t(home.pageTitle);
@@ -117,14 +117,14 @@ export default function HomePage() {
             >
               <div className="relative max-w-md mx-auto">
                 <div className="group rounded-lg overflow-hidden border-2 border-light-primary/60 dark:border-dark-primary/70 bg-light-surface dark:bg-dark-surface p-2.5">
-                  <div className="relative rounded-md overflow-hidden aspect-[3/4] bg-dark-surface">
+                  <div className="relative rounded-md overflow-hidden aspect-[4/4.6] bg-dark-surface">
                     <img
                       src={IMAGES.portrait}
                       alt="اللواء وليد السيسي — Maj. Gen. Walid El-Sisi"
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-dark-background/95 via-dark-background/50 to-transparent" />
-                    <div className="absolute bottom-4 inset-x-4 flex items-center justify-between bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border border-light-primary/40 dark:border-dark-primary/40 px-3 py-1.5 rounded">
+                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-dark-background/90 via-dark-background/40 to-transparent" />
+                    <div className="absolute bottom-3 inset-x-3 flex items-center justify-between bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border border-light-primary/40 dark:border-dark-primary/40 px-3 py-1.5 rounded">
                       <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
                         {t(home.portraitCaption)}
                       </span>
@@ -163,6 +163,99 @@ export default function HomePage() {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Career, Interview & Authorship Visual Feature */}
+      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Interview & Career Narrative */}
+          <Reveal className="lg:col-span-7 flex">
+            <div className="w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between">
+              <div className="grid grid-cols-1 sm:grid-cols-12">
+                <div className="sm:col-span-5 relative min-h-[220px] bg-dark-surface overflow-hidden group">
+                  <img
+                    src={IMAGES.interview}
+                    alt={t(careerPreview.title)}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-dark-background/50 via-transparent to-transparent" />
+                </div>
+
+                <div className="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
+                  <div className="flex flex-col gap-2">
+                    <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                      {t(careerPreview.kicker)}
+                    </span>
+                    <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                      {t(careerPreview.title)}
+                    </h2>
+                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      {t(careerPreview.summary)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 pt-4 border-t border-light-outline dark:border-dark-outline bg-light-surface-variant/30 dark:bg-dark-background/40 flex flex-col gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {careerPreview.highlights.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-2.5 p-3 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline"
+                    >
+                      <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md shrink-0 mt-0.5">
+                        {item.icon}
+                      </span>
+                      <span className="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface leading-snug">
+                        {t(item.label)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex justify-end">
+                  <MotionLinkButton
+                    to="/biography"
+                    className="inline-flex items-center gap-2 font-label text-label-lg text-light-primary-ink dark:text-dark-primary-ink hover:opacity-80"
+                  >
+                    <span>{t(careerPreview.cta)}</span>
+                    <span className="material-symbols-outlined text-title-md">arrow_forward</span>
+                  </MotionLinkButton>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Book & Archive Visual Card */}
+          <Reveal delay={0.1} className="lg:col-span-5 flex">
+            <div className="group w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between">
+              <div className="relative aspect-[16/10] bg-dark-surface overflow-hidden">
+                <img
+                  src={IMAGES.archive}
+                  alt={t(careerPreview.bookCard.title)}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark-background/85 via-dark-background/30 to-transparent" />
+                <div className="absolute bottom-4 inset-x-5 flex flex-col gap-1">
+                  <span className="font-label text-label-sm text-dark-primary">
+                    {t(careerPreview.bookCard.kicker)}
+                  </span>
+                  <h3 className="font-headline text-headline-md text-dark-on-background">
+                    {t(careerPreview.bookCard.title)}
+                  </h3>
+                </div>
+              </div>
+              <div className="p-6 flex flex-col gap-2">
+                <span className="font-title text-title-md text-light-primary-ink dark:text-dark-primary-ink">
+                  {t(careerPreview.bookCard.subtitle)}
+                </span>
+                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {t(careerPreview.bookCard.desc)}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

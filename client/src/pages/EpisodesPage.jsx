@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { portfolioData } from '../data/portfolioData';
+import { IMAGES, portfolioData } from '../data/portfolioData';
 import {
   EDITORIAL_EASE,
   BUTTON_SPRING,
@@ -31,7 +31,7 @@ export default function EpisodesPage() {
       {/* YouTube Videos Showcase */}
       <section className="py-12 sm:py-14 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
             <div className="flex flex-col gap-2">
               <motion.span
                 initial={{ opacity: 0, y: 10 }}
@@ -88,6 +88,31 @@ export default function EpisodesPage() {
             </div>
           </div>
 
+          {/* Documentary Archive Banner */}
+          <Reveal className="mb-10">
+            <div className="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-4 relative min-h-[180px] bg-dark-surface overflow-hidden">
+                <img
+                  src={IMAGES.archive}
+                  alt={t(episodes.archiveBanner.title)}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-dark-background/60 via-transparent to-transparent" />
+              </div>
+              <div className="lg:col-span-8 p-6 flex flex-col justify-center gap-2">
+                <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                  {t(episodes.archiveBanner.kicker)}
+                </span>
+                <h2 className="font-headline text-title-lg sm:text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                  {t(episodes.archiveBanner.title)}
+                </h2>
+                <p className="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  {t(episodes.archiveBanner.desc)}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -110,7 +135,7 @@ export default function EpisodesPage() {
                     <img
                       src={leadVideo.thumb}
                       alt={t(leadVideo.title)}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-dark-background/30 group-hover:bg-dark-background/20 transition-colors" />
                     <span
@@ -177,7 +202,7 @@ export default function EpisodesPage() {
                         <img
                           src={v.thumb}
                           alt={t(v.title)}
-                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-dark-background/35 group-hover:bg-dark-background/20 transition-colors" />
                         <span

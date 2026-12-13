@@ -1,6 +1,7 @@
 export const IMAGES = {
-  portrait:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCR8Ogy4EKekcvIAWHSnxzq3tRBSIaWfoFrCPMBhm7I0Eqa7EGe8H8QWj2Xpoe7LYqtea2kMCpp2F2dtimBBzKpazea-EruAMel0NOwoDKZ0DTQ2FHzKy9bx_NyRIQdqCq_1v01s83peKPRg499nEsI4bqFq6x-uLFq0aheIY4A1-gjqr9xX66vxI8mhCKLWMW30DKFkXaO4d9f8ATCJS1MGUCPE6CJj2SKd3Ty6okPhK9bR6s',
+  portrait: '/images/walid-portrait.jpg',
+  interview: '/images/walid-interview.jpg',
+  archive: '/images/walid-archive.png',
   epNahmadou:
     'https://lh3.googleusercontent.com/aida/ALJJyrBGpWxKrG-Injg6lyvTFGoECb7sJQk8e-S4CvqvO0HXtqqLf1k560jteS_Oc0-uBvg8qY-A4jJZP6J-55EZNT_SX6FThLF608HaLSg0irTJcwr7E7aT1lQUXETlzh_T3qeXPksiz0KIZ8rEqQFDrt1r7UmqWabG1h0_us6j83Di-1Txib-VsS3tVUsHZ_5d4Vjm_kXZKWaGx41l9x85DgRp6Iq0kEePC3wdPcGjK_VjCOK-',
   epBlind:
@@ -37,27 +38,62 @@ export const portfolioData = {
       en: 'Home | Maj. Gen. Walid El-Sisi — Waqad Kan',
     },
     badge: {
-      ar: 'مسيرة أمنية • توعية مجتمعية • سرد وثائقي',
-      en: 'Security Career • Community Awareness • Documentary Storytelling',
+      ar: 'نحو 30 عاماً في مكافحة المخدرات • كاتب • مقدم «وقد كان»',
+      en: '~30 Years in Anti-Narcotics • Author • Host of "Waqad Kan"',
     },
     heading: { ar: 'اللواء وليد السيسي', en: 'Maj. Gen. Walid El-Sisi' },
     subtitle: {
-      ar: 'ضابط شرطة سابق ومكافحة مخدرات | محاضر توعوي | مقدم برنامج «وقد كان»',
-      en: 'Former Anti-Narcotics Police Officer | Public Awareness Lecturer | Host of "Waqad Kan"',
+      ar: 'أحد أبرز القيادات الأمنية السابقة في مكافحة المخدرات | كاتب ومحاضر توعوي | مقدم برنامج «وقد كان»',
+      en: 'Veteran Anti-Narcotics Police Commander | Author & Awareness Lecturer | Host of "Waqad Kan"',
     },
     bio: {
-      ar: 'مسيرة تمتد لعقود في خدمة الوطن ومواجهة الجريمة والمخدرات، تتحول اليوم إلى رسالة وعي مجتمعي وسرد وثائقي رصين ينقل العِبرة من واقع الملفات الحقيقية عبر برنامج «وقد كان» واللقاءات التوعوية.',
-      en: 'Decades of dedicated field service in anti-narcotics and law enforcement, now channeled into community awareness and dignified documentary storytelling through the "Waqad Kan" series and public lectures.',
+      ar: 'قضى نحو 30 عاماً في العمل الشرطي الميداني والقيادي وملاحقة تجار المخدرات في بؤر مثل الباطنية والصعيد، ليمزج بعد تقاعده بين السرد القصصي الواقعي في برنامجه «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟»، وبين التوعية المباشرة للأسر والشباب.',
+      en: 'After nearly 30 years of frontline and leadership service in anti-narcotics across Egypt’s toughest hotspots, he now blends authentic documentary storytelling in "Waqad Kan" and his book "What Would You Do in My Place?" with direct family and youth awareness.',
     },
     primaryCta: { ar: 'شاهد أحدث الحلقات', en: 'Watch Latest Episodes' },
-    secondaryCta: { ar: 'المسيرة والإنجازات', en: 'Career & Achievements' },
-    portraitCaption: { ar: 'برنامج «وقد كان» • الوثائقي', en: '"Waqad Kan" • Documentary' },
+    secondaryCta: { ar: 'السيرة والمسيرة المهنية', en: 'Career & Biography' },
+    portraitCaption: { ar: 'اللواء وليد السيسي • برنامج «وقد كان»', en: 'Maj. Gen. Walid El-Sisi • "Waqad Kan"' },
     statLabel: { ar: 'مشاهدة لأبرز الحلقات', en: 'Views on Top Episodes' },
     metrics: [
+      { value: '+30', label: { ar: 'عاماً في العمل الميداني والقيادي', en: 'Years in Field & Leadership' } },
       { value: '+4.25M', label: { ar: 'متابع عبر المنصات', en: 'Total Platform Reach' } },
       { value: '+3.3M', label: { ar: 'مشاهدة لأبرز حلقة', en: 'Top Episode Views' } },
-      { value: { ar: '«وقد كان»', en: 'Waqad Kan' }, label: { ar: 'سلسلة وثائقية', en: 'Documentary Series' } },
     ],
+    careerPreview: {
+      kicker: { ar: 'من الميدان إلى الوعي المجتمعي', en: 'From Frontline Service to Public Awareness' },
+      title: {
+        ar: 'مسيرة ضابط وكاتب: من كتاب «سنة أولى سجن» إلى ملفات «وقد كان»',
+        en: 'Officer & Author: From "First Year in Prison" to the Files of "Waqad Kan"',
+      },
+      summary: {
+        ar: 'اختار كلية الشرطة متأثراً بكتاب «سنة أولى سجن» مفضلاً العمل الميداني على المحاماة، وتولّى إدارة مكافحة المخدرات في 3 محافظات بعد تخرجه بعامين فقط. اليوم يوثق كواليس التحقيقات والتخفي لـ 12 يوماً متواصلة في كتاباته وحلقاته لحماية الأسرة والشباب.',
+        en: 'Inspired by the book "First Year in Prison", he chose field policing over practicing law and became Anti-Narcotics Director across 3 governorates just two years after graduation. Today he chronicles undercover operations and real case lessons to protect youth and families.',
+      },
+      cta: { ar: 'اقرأ السيرة الكاملة', en: 'Read Full Biography' },
+      highlights: [
+        {
+          icon: 'military_tech',
+          label: { ar: 'قيادة مبكرة في 3 محافظات بعد عامين من التخرج', en: 'Led anti-narcotics in 3 governorates 2 years post-graduation' },
+        },
+        {
+          icon: 'menu_book',
+          label: { ar: 'مؤلف كتاب «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»', en: 'Author of "What Would You Do in My Place?"' },
+        },
+        {
+          icon: 'family_restroom',
+          label: { ar: 'رسالة أسرية صادقة: متزوج وأب لثلاثة أبناء', en: 'Family-first mission: married and father of three' },
+        },
+      ],
+      bookCard: {
+        kicker: { ar: 'الأرشيف والكتاب', en: 'The Archive & Book' },
+        title: { ar: 'ماذا تفعل لو كنت مكاني؟', en: 'What Would You Do in My Place?' },
+        subtitle: { ar: 'حكايات لم تنشر من قبل', en: 'Untold Stories from Real Police Files' },
+        desc: {
+          ar: 'توثيق حي لقضايا بوليسية حقيقية، وعقلية المجرمين والضباط، ومواقف التخفي والمداهمات وكواليس التحقيقات.',
+          en: 'A candid chronicle of real criminal investigations, undercover psychology, and the human dilemmas behind field operations.',
+        },
+      },
+    },
     spotlight: {
       kicker: { ar: 'الحلقة الأكثر مشاهدة • وقد كان', en: 'Most Watched Episode • Waqad Kan' },
       title: { ar: 'مطاريد الجبل', en: 'Fugitives of the Mountain' },
@@ -84,8 +120,8 @@ export const portfolioData = {
         icon: 'shield_person',
         title: { ar: 'السيرة والمسيرة الأمنية', en: 'Biography & Security Career' },
         desc: {
-          ar: 'استعرض ركائز المسيرة المهنية والخط الزمني للعمل الميداني والتكريمات.',
-          en: 'Explore core career pillars and the timeline of field operations and honors.',
+          ar: 'تفاصيل نشأته المهنية، تدرجه القيادي، كتابه، وحياته الأسرية ومحطات الـ 30 عاماً في الميدان.',
+          en: 'Explore his motivation, rapid leadership rise, published book, family life, and 30-year timeline.',
         },
         cta: { ar: 'استكشف السيرة ←', en: 'Explore Biography →' },
       },
@@ -94,8 +130,8 @@ export const portfolioData = {
         icon: 'smart_display',
         title: { ar: 'أرشيف حلقات «وقد كان»', en: '"Waqad Kan" Episode Archive' },
         desc: {
-          ar: 'شاهد أحدث الحلقات والأكثر مشاهدة بالإضافة إلى المنصات الرسمية.',
-          en: 'Browse latest and most popular episodes alongside official social channels.',
+          ar: 'قصص التخفي والمطاردات، والحلقات الإنسانية الصادمة مثل الفتاة الهولندية شمس وأسطورة البس في الصعيد.',
+          en: 'Undercover chases and human documentary stories including Shams, Al-Bess in Upper Egypt, and more.',
         },
         cta: { ar: 'تصفح الحلقات ←', en: 'Browse Episodes →' },
       },
@@ -104,8 +140,8 @@ export const portfolioData = {
         icon: 'record_voice_over',
         title: { ar: 'الندوات والتواصل المباشر', en: 'Seminars & Direct Contact' },
         desc: {
-          ar: 'تابع اللقاءات التوعوية في النقابات والجامعات أو أرسل رسالتك مباشرة.',
-          en: 'Follow public awareness lectures or send a direct message respectfully.',
+          ar: 'محاور الندوات في مكتبة الإسكندرية والجامعات والنقابات أو أرسل رسالتك ودعوتك مباشرة.',
+          en: 'Awareness seminars at Bibliotheca Alexandrina & universities, plus direct contact.',
         },
         cta: { ar: 'الندوات والتواصل ←', en: 'Seminars & Contact →' },
       },
@@ -116,94 +152,128 @@ export const portfolioData = {
       ar: 'السيرة والإنجازات | اللواء وليد السيسي',
       en: 'Biography & Achievements | Maj. Gen. Walid El-Sisi',
     },
-    kicker: { ar: 'السيرة الذاتية والمسيرة المهنية', en: 'Biography & Professional Journey' },
-    title: { ar: 'نبذة عن المسيرة والإنجازات', en: 'Biography & Achievements' },
+    kicker: { ar: 'السيرة الذاتية والمسيرة المهنية والشخصية', en: 'Biography, Career & Personal Profile' },
+    title: { ar: 'مسيرة ضابط وكاتب في خدمة الوعي', en: 'An Officer & Author Dedicated to Awareness' },
     lead: {
-      ar: 'خدمة أمنية منضبطة ورسالة توعوية مستمرة لحماية الشباب والأسرة',
-      en: 'Disciplined field service and an enduring mission to protect youth and families',
+      ar: 'نحو 30 عاماً من العمل الميداني في مكافحة المخدرات تتحول إلى سرد وثائقي ورسالة لحماية الأسرة والشباب',
+      en: 'Nearly 30 years of frontline anti-narcotics command transformed into documentary storytelling to protect youth and families',
     },
     text: {
-      ar: 'كرّس اللواء وليد السيسي سنوات خدمته في جهاز الشرطة والإدارة العامة لمكافحة المخدرات لملاحقة الشبكات الإجرامية وحماية المجتمع. وبعد التقاعد، واصل دوره الوطني عبر منبر إعلامي ومجتمعي هادف يجمع بين الخبرة الميدانية العميقة والسرد القصصي الواقعي في سلسلة «وقد كان».',
-      en: 'Major General Walid El-Sisi dedicated his career in the Egyptian Police and the General Administration for Anti-Narcotics to dismantling trafficking networks and safeguarding communities. Following his retirement, he continued his public mission through credible documentary storytelling in "Waqad Kan" and nationwide awareness seminars.',
+      ar: 'اختار اللواء وليد السيسي الالتحاق بكلية الشرطة متأثراً بقراءة كتاب «سنة أولى سجن»، مفضّلاً العمل الميداني المباشر على العمل بالمحاماة. وبعد تخرجه بعامين فقط، عُيّن مديراً لمكافحة المخدرات في 3 محافظات، وقضى نحو 30 عاماً في قيادة المأموريات وكشف بؤر الإجرام في الباطنية والصعيد. وبعد التقاعد، مزج خبرته الميدانية بالتوعية المجتمعية عبر برنامجه «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»، مستمداً حرصه التوعوي من كونه زوجاً وأباً لثلاثة أبناء.',
+      en: 'Inspired by the classic book "First Year in Prison", Maj. Gen. Walid El-Sisi chose the Police Academy over a career in law. Just two years after graduation, he was appointed Anti-Narcotics Director across three governorates, spending nearly 30 years leading undercover missions and major raids in hotspots such as Al-Batiniya and Upper Egypt. Since retiring, he channels this lived experience into public awareness through his series "Waqad Kan", his book "What Would You Do in My Place?", and open seminars — grounded in his perspective as a husband and father of three.',
     },
     quote: {
-      ar: 'الوعي هو خط الدفاع الأول؛ وما نرويه في «وقد كان» ليس مجرد حكايات، بل دروس واقعية تحمي شبابنا.',
-      en: 'Awareness is the first line of defense; what we share in "Waqad Kan" are real-life lessons meant to protect our youth.',
+      ar: 'الهدف من سرد الجريمة ليس الإثارة، بل كشف نهايتها المأساوية وبناء درع وعي يحمي شبابنا وأسرنا قبل الوقوع في الفخ.',
+      en: 'Recounting crime is never for sensationalism; it exposes its tragic end and builds a shield of awareness for youth and families before they fall into the trap.',
     },
-    pillars: [
+    profileFacts: [
       {
-        icon: 'shield_person',
-        title: { ar: 'الخبرة الميدانية والأمنية', en: 'Field & Security Expertise' },
+        icon: 'auto_stories',
+        title: { ar: 'دافع دخول الشرطة', en: 'Police Calling' },
         desc: {
-          ar: 'سنوات من العمل الميداني والقيادي في ملفات مكافحة الجريمة المنظمة.',
-          en: 'Decades of hands-on leadership in complex law enforcement operations.',
+          ar: 'التحق بكلية الشرطة متأثراً بكتاب «سنة أولى سجن»، وفضّل مواجهة الجريمة في الميدان على العمل في المحاماة.',
+          en: 'Entered the Police Academy inspired by the book "First Year in Prison", choosing field service over practicing law.',
         },
       },
       {
-        icon: 'health_and_safety',
-        title: { ar: 'التوعية ضد المخدرات', en: 'Anti-Narcotics Awareness' },
+        icon: 'workspace_premium',
+        title: { ar: 'تدرج قيادي مبكر', en: 'Early Command' },
         desc: {
-          ar: 'كشف مخاطر المواد المستحدثة وتحصين الشباب بالمعرفة والوعي القانوني.',
-          en: 'Exposing synthetic drug dangers and equipping youth with legal and social awareness.',
+          ar: 'عُيّن مديراً لمكافحة المخدرات في 3 محافظات بعد تخرجه بعامين فقط، وقضى نحو 30 عاماً في العمل الشرطي الميداني والقيادي.',
+          en: 'Appointed Anti-Narcotics Director across 3 governorates just 2 years after graduation, serving ~30 years in field & command roles.',
         },
       },
       {
-        icon: 'menu_book',
-        title: { ar: 'السرد القصصي الواقعي', en: 'Authentic Documentary Storytelling' },
+        icon: 'edit_document',
+        title: { ar: 'التأليف والكتابة', en: 'Authorship' },
         desc: {
-          ar: 'تقديم قضايا واقعية بأسلوب وثائقي رصين يستخلص العبرة دون تهويل.',
-          en: 'Presenting real-life cases with dignified restraint and clear moral takeaways.',
+          ar: 'أصدر كتاب «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل» موثقاً كواليس التحقيقات وعقلية المجرمين والضباط.',
+          en: 'Authored "What Would You Do in My Place? Untold Stories", documenting investigation rooms and the mindset of officers and offenders.',
         },
       },
       {
-        icon: 'podcasts',
-        title: { ar: 'التأثير الإعلامي الرقمي', en: 'Digital Media Impact' },
+        icon: 'home',
+        title: { ar: 'الحياة الشخصية', en: 'Personal Life' },
         desc: {
-          ar: 'وصول ملايين المشاهدات لحلقات هادفة تحظى بثقة الأسرة العربية.',
-          en: 'Reaching millions of viewers across the Arab world with trusted family-safe content.',
+          ar: 'متزوج ولديه 3 أبناء؛ وهو ما يمنح حديثه للآباء والأمهات حول حماية الأبناء بُعداً إنسانياً صادقاً.',
+          en: 'Married and father of three children, bringing authentic parental empathy to his family protection talks.',
         },
       },
     ],
-    timelineTitle: { ar: 'محطات بارزة في المسيرة', en: 'Career Milestones' },
+    storyPillarsTitle: { ar: 'أبرز محاور القصص في «وقد كان»', en: 'Signature Storytelling Themes in "Waqad Kan"' },
+    storyPillarsSubtitle: {
+      ar: 'قصص واقعية عاشها خلال خدمته تجمع بين التشويق الأمني والعبرة الإنسانية',
+      en: 'True field cases lived during active duty, balancing investigative depth with human lessons',
+    },
+    storyPillars: [
+      {
+        icon: 'visibility_off',
+        image: IMAGES.interview,
+        title: { ar: 'كواليس التخفي والمطاردات', en: 'Undercover Infiltration & Raids' },
+        desc: {
+          ar: 'يروي كيف يتنكر ضابط المكافحة للاندماج مع كبار التجار وكسب ثقتهم دون كشف هويته — مثل مرافقته لأحد التجار 12 يوماً متواصلة لجمع المعلومات — وكواليس مداهمات الباطنية والصعيد.',
+          en: 'Revealing how undercover officers embed with major traffickers—including spending 12 consecutive days alongside a dealer to gather intelligence—and leading raids in Al-Batiniya and Upper Egypt.',
+        },
+      },
+      {
+        icon: 'psychology_alt',
+        image: IMAGES.archive,
+        title: { ar: 'قصص إنسانية وصادمة', en: 'Human & Sobering Case Files' },
+        desc: {
+          ar: 'يسرد حكايات سقوط أشخاص عاديين وطلاب في فخ الإدمان أو الاتجار، مثل «فاروق والراقصة زوبا»، و«الفتاة الهولندية شمس» التي كشفت ثغرة استغلال الأدوية المتاحة، و«أسطورة البس في الصعيد» و«الكفيف والشيطانة الصغيرة».',
+          en: 'Chronicling how ordinary people and students fall into addiction or trafficking: "Farouk & Dancer Zoba", "Shams the Dutch Girl" exposing OTC pharmaceutical loopholes, "Legend of Al-Bess", and "The Blind Man & The Little Devil".',
+        },
+      },
+      {
+        icon: 'volunteer_activism',
+        image: IMAGES.portrait,
+        title: { ar: 'الجانب الإنساني لرجال المكافحة', en: 'The Human Side of Officers' },
+        desc: {
+          ar: 'يسلط الضوء على تضحيات ضباط وأفراد مكافحة المخدرات ومواقفهم الإنسانية مع الضحايا والمتهمين، مؤكداً أن إنقاذ شاب من الإدمان يوازي أخطر المأموريات.',
+          en: 'Highlighting the sacrifices and compassion of anti-narcotics officers toward victims and families, affirming that saving one youth equals the toughest operation.',
+        },
+      },
+    ],
+    timelineTitle: { ar: 'محطات بارزة في المسيرة (30 عاماً من العطاء)', en: 'Career Milestones (~30 Years of Service)' },
     timeline: [
       {
-        period: { ar: 'التأسيس والخدمة الميدانية', en: 'Graduation & Field Service' },
-        title: { ar: 'التخرج من كلية الشرطة والعمل الميداني', en: 'Police Academy Graduation & Early Field Duty' },
+        period: { ar: 'نقطة التحول والبداية', en: 'The Calling' },
+        title: { ar: 'كتاب «سنة أولى سجن» والالتحاق بكلية الشرطة', en: 'Inspired by "First Year in Prison" to Join the Police Academy' },
         desc: {
-          ar: 'بداية المسيرة الشرطية والالتحاق بالعمل الميداني والتحريات الجنائية في مختلف المواقع.',
-          en: 'Commissioned from the Police Academy and assigned to frontline criminal investigation units.',
+          ar: 'تأثر بقراءة كتاب «سنة أولى سجن» فاختار كلية الشرطة والعمل الميداني على العمل في المحاماة.',
+          en: 'Moved by the book "First Year in Prison", he chose frontline policing at the Police Academy over practicing law.',
         },
       },
       {
-        period: { ar: 'مكافحة المخدرات', en: 'Anti-Narcotics Leadership' },
-        title: { ar: 'قيادة مأموريات وعمليات مكافحة المخدرات', en: 'Leading Major Anti-Narcotics Operations' },
+        period: { ar: 'بعد عامين من التخرج', en: '2 Years Post-Graduation' },
+        title: { ar: 'تولّي إدارة مكافحة المخدرات في 3 محافظات', en: 'Appointed Anti-Narcotics Director in 3 Governorates' },
         desc: {
-          ar: 'تولي ملفات نوعية في الإدارة العامة لمكافحة المخدرات وإحباط محاولات التهريب والترويج.',
-          en: 'Directed high-stakes counter-narcotics operations dismantling regional trafficking networks.',
+          ar: 'تدرج قيادي مبكر تولّى خلاله إدارة ملفات مكافحة المخدرات في ثلاث محافظات بكفاءة وانضباط ميداني.',
+          en: 'Earned early command leading counter-narcotics directorates across three Egyptian governorates.',
         },
       },
       {
-        period: { ar: 'التكريم والتقدير', en: 'Honors & Recognition' },
-        title: { ar: 'أوسمة وتكريمات عن الكفاءة والانضباط', en: 'Official Commendations for Service Excellence' },
+        period: { ar: '30 عاماً في الميدان', en: '30 Years of Field Operations' },
+        title: { ar: 'مأموريات التخفي ومداهمات الباطنية والصعيد', en: 'Undercover Missions & Raids in Al-Batiniya & Upper Egypt' },
         desc: {
-          ar: 'الحصول على إشادات وتكريمات رسمية تقديراً للانضباط المهني والإنجازات الميدانية.',
-          en: 'Awarded institutional honors recognizing integrity, operational discipline, and leadership.',
+          ar: 'مهام تخفٍ دقيقة — وصلت إلى مرافقة أحد كبار التجار 12 يوماً متواصلة — وإسقاط شبكات وبؤر إجرامية شديدة الخطورة.',
+          en: 'Executed high-risk undercover infiltrations—including a 12-day continuous operation—dismantling major trafficking hubs.',
         },
       },
       {
-        period: { ar: 'برنامج «وقد كان»', en: 'Waqad Kan Launch' },
-        title: { ar: 'إطلاق سلسلة «وقد كان» وتحقيق ملايين المشاهدات', en: 'Launching "Waqad Kan" to Millions of Viewers' },
+        period: { ar: 'التأليف والتوثيق', en: 'Authorship & Documentation' },
+        title: { ar: 'إصدار كتاب «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»', en: 'Published "What Would You Do in My Place?"' },
         desc: {
-          ar: 'تحويل الخبرة الواقعية إلى حلقات وثائقية توعوية حققت انتشاراً واسعاً على يوتيوب.',
-          en: 'Transformed real case files into a flagship YouTube documentary series reaching millions.',
+          ar: 'توثيق قضايا بوليسية واقعية وكواليس غرف التحقيق وعقلية كل من الضابط والمجرم في عمل أدبي توعوي.',
+          en: 'Captured untold real police files, interrogation dynamics, and criminal psychology in book form.',
         },
       },
       {
-        period: { ar: 'الندوات والمحاضرات', en: 'Public Awareness Seminars' },
-        title: { ar: 'ندوات الجامعات والنقابات المهنية', en: 'University & Syndicate Awareness Lectures' },
+        period: { ar: 'الإعلام والندوات التوعوية', en: 'Media & Nationwide Seminars' },
+        title: { ar: 'إطلاق برنامج «وقد كان» وجولات الجامعات والنقابات', en: 'Launching "Waqad Kan" & University/Syndicate Seminars' },
         desc: {
-          ar: 'تنظيم لقاءات توعوية مباشرة في النقابات والجامعات لمواجهة خطر المخدرات المستحدثة.',
-          en: 'Hosting live seminars across universities and bar associations on synthetic drug prevention.',
+          ar: 'الوصول لملايين المشاهدين عبر «وقد كان» وعقد لقاءات مفتوحة في مكتبة الإسكندرية وجامعات الزقازيق وبني سويف ونادي مدينتي ونقابة المحامين بقنا.',
+          en: 'Reaching millions via "Waqad Kan" alongside live seminars at Bibliotheca Alexandrina, Zagazig & Beni Suef Universities, Madinaty Club, and Qena Bar Association.',
         },
       },
     ],
@@ -214,25 +284,61 @@ export const portfolioData = {
       en: 'Waqad Kan & Platforms | Maj. Gen. Walid El-Sisi',
     },
     kicker: { ar: 'سلسلة «وقد كان» الوثائقية', en: '"Waqad Kan" Documentary Series' },
-    title: { ar: 'أحدث الحلقات والمحتوى المرئي', en: 'Latest Episodes & Visual Content' },
+    title: { ar: 'حلقات «وقد كان» والمحتوى المرئي', en: '"Waqad Kan" Episodes & Visual Stories' },
+    archiveBanner: {
+      kicker: { ar: 'من كواليس الخدمة الميدانية وكتاب «ماذا تفعل لو كنت مكاني؟»', en: 'From Active Field Files & "What Would You Do in My Place?"' },
+      title: { ar: 'قصص واقعية كُتبت لتكون عبرة لا لمجرد الإثارة', en: 'True Stories Told for Prevention, Not Sensationalism' },
+      desc: {
+        ar: 'من مرافقة كبار التجار 12 يوماً متواصلة في التخفي إلى ملفات إنسانية صادمة مثل «الفتاة الهولندية شمس» و«فاروق والراقصة زوبا» و«أسطورة البس في الصعيد» — كل حلقة توثّق كيف تبدأ الثغرة وكيف ينتصر القانون والوعي.',
+        en: 'From 12-day undercover infiltrations to sobering human stories like "Shams the Dutch Girl", "Farouk & Zoba", and "Legend of Al-Bess" — every episode reveals how traps begin and how law and awareness prevail.',
+      },
+    },
     tabs: {
-      latest: { ar: 'أحدث الحلقات', en: 'Latest Episodes' },
+      latest: { ar: 'قصص وملفات مختارة', en: 'Selected Case Files' },
       popular: { ar: 'الأشهر - وقد كان', en: 'Most Popular - Waqad Kan' },
     },
     watchLabel: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
     channelCta: { ar: 'زيارة القناة الرسمية على يوتيوب', en: 'Visit Official YouTube Channel' },
     videos: [
       {
-        id: 'nahmadou-2',
+        id: 'shams-dutch-girl',
         category: 'latest',
-        title: { ar: 'حلقة "نحمدو وبيبيتو" (2)', en: 'Episode: "Nahmadou & Bibito" (Part 2)' },
+        title: { ar: 'الفتاة الهولندية «شمس» — ثغرة الأدوية المتاحة', en: 'Shams, the Dutch Girl — The OTC Drug Loophole' },
         desc: {
-          ar: 'استكمال تفاصيل القضية الواقعية وكيف قادت التحريات الدقيقة إلى كشف الخيوط المخفية.',
-          en: 'Continuing the real-life investigation and how methodical field work uncovered the hidden trail.',
+          ar: 'كيف كشفت واقعة الفتاة الهولندية شمس خطورة استغلال بعض الأدوية المتاحة لتصنيع مواد مخدرة، والدروس التوعوية للأسر.',
+          en: 'How the case of Shams exposed a dangerous loophole exploiting legal pharmaceuticals to manufacture illicit drugs.',
         },
-        duration: '40:48',
-        views: '420K',
-        date: { ar: 'منذ أسبوعين', en: '2 weeks ago' },
+        duration: '39:25',
+        views: '890K',
+        date: { ar: 'ملف توعوي بارز', en: 'Key Case File' },
+        thumb: IMAGES.interview,
+        url: 'https://www.youtube.com/@walidelsisiofficial',
+      },
+      {
+        id: 'al-bess-upper-egypt',
+        category: 'latest',
+        title: { ar: 'أسطورة «البس» في الصعيد وكواليس التخفي 12 يوماً', en: 'Legend of "Al-Bess" & 12 Days Undercover' },
+        desc: {
+          ar: 'كواليس تنكّر ضابط المكافحة ومرافقته لأحد التجار 12 يوماً متواصلة لجمع المعلومات وإسقاط بؤرة إجرامية في الصعيد.',
+          en: 'Inside a 12-day continuous undercover infiltration to gather intelligence and dismantle an Upper Egypt trafficking network.',
+        },
+        duration: '46:10',
+        views: '1.2M',
+        date: { ar: 'كواليس التخفي', en: 'Undercover File' },
+        thumb: IMAGES.archive,
+        url: 'https://www.youtube.com/@walidelsisiofficial',
+      },
+      {
+        id: 'farouk-and-zoba',
+        category: 'latest',
+        title: { ar: 'قصة «فاروق والراقصة زوبا»', en: 'The Story of "Farouk & Dancer Zoba"' },
+        desc: {
+          ar: 'حكاية إنسانية وصادمة ترصد كيف ينزلق أشخاص عاديون أو طلاب نحو فخ الإدمان والاستدراج المأساوي.',
+          en: 'A sobering human account tracing how ordinary people and students slide into addiction and manipulation.',
+        },
+        duration: '37:40',
+        views: '740K',
+        date: { ar: 'قصة إنسانية', en: 'Human Story' },
         thumb: IMAGES.epNahmadou,
         url: 'https://www.youtube.com/@walidelsisiofficial',
       },
@@ -246,36 +352,8 @@ export const portfolioData = {
         },
         duration: '36:15',
         views: '510K',
-        date: { ar: 'منذ 3 أسابيع', en: '3 weeks ago' },
+        date: { ar: 'حلقة مميزة', en: 'Featured Case' },
         thumb: IMAGES.epBlind,
-        url: 'https://www.youtube.com/@walidelsisiofficial',
-      },
-      {
-        id: 'al-shabah',
-        category: 'latest',
-        title: { ar: 'الشبح', en: 'The Ghost (Al-Shabah)' },
-        desc: {
-          ar: 'مطاردة أمنية معقدة لتعقب عنصر شديد الخطورة تخفى خلف هويات متعددة.',
-          en: 'A complex field pursuit tracking an elusive suspect operating behind multiple aliases.',
-        },
-        duration: '44:20',
-        views: '640K',
-        date: { ar: 'منذ شهر', en: '1 month ago' },
-        thumb: IMAGES.epGhost,
-        url: 'https://www.youtube.com/@walidelsisiofficial',
-      },
-      {
-        id: 'al-gaheda',
-        category: 'latest',
-        title: { ar: 'الجاحدة', en: 'The Ungrateful (Al-Gaheda)' },
-        desc: {
-          ar: 'ملف اجتماعي مؤلم يسلط الضوء على دور الوعي الأسري في حماية البيوت.',
-          en: 'A sobering case highlighting the vital role of family vigilance and social awareness.',
-        },
-        duration: '38:10',
-        views: '490K',
-        date: { ar: 'منذ شهرين', en: '2 months ago' },
-        thumb: IMAGES.epNahmadou,
         url: 'https://www.youtube.com/@walidelsisiofficial',
       },
       {
@@ -309,10 +387,10 @@ export const portfolioData = {
       {
         id: 'major-batta',
         category: 'popular',
-        title: { ar: 'الرائد بطه', en: 'Major Batta' },
+        title: { ar: 'الرائد بطه — تضحيات رجال المكافحة', en: 'Major Batta — Sacrifice in Service' },
         desc: {
-          ar: 'سرد وثائقي إنساني يخلد مواقف البطولة والتفاني في أداء الواجب الوطني.',
-          en: 'A respectful documentary tribute honoring courage, duty, and sacrifice in service.',
+          ar: 'سرد وثائقي إنساني يخلد مواقف البطولة والجانب الإنساني لضباط المكافحة في أداء الواجب الوطني.',
+          en: 'A respectful documentary tribute honoring courage, compassion, and sacrifice in anti-narcotics service.',
         },
         duration: '45:05',
         views: '1.8M',
@@ -323,8 +401,8 @@ export const portfolioData = {
     ],
     platformsTitle: { ar: 'المنصات الرسمية والمتابعين', en: 'Official Platforms & Reach' },
     platformsSummary: {
-      ar: 'أكثر من 4.2 مليون متابع ومشترك عبر المنصات الرقمية الرسمية',
-      en: 'Over 4.2M followers & subscribers across official digital platforms',
+      ar: 'أكثر من 4.25 مليون متابع ومشترك عبر المنصات الرقمية الرسمية',
+      en: 'Over 4.25M followers & subscribers across official digital platforms',
     },
     externalIndicator: { ar: 'زيارة المنصة الرسمية', en: 'Visit Official Page' },
     platforms: [
@@ -375,10 +453,70 @@ export const portfolioData = {
       ar: 'الندوات والتواصل | اللواء وليد السيسي',
       en: 'Seminars & Contact | Maj. Gen. Walid El-Sisi',
     },
-    kicker: { ar: 'المشاركة المجتمعية والتوعية الميدانية', en: 'Community Outreach & Public Lectures' },
-    title: { ar: 'الندوات واللقاءات التوعوية', en: 'Seminars & Awareness Talks' },
-    watchLabel: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
+    kicker: { ar: 'المشاركة المجتمعية والتوعية المباشرة', en: 'Community Outreach & Open Lectures' },
+    title: { ar: 'الندوات التوعوية ومحاورها', en: 'Awareness Seminars & Core Pillars' },
+    subtitle: {
+      ar: 'لقاءات مفتوحة في الجامعات والنقابات والنوادي والمراكز الثقافية لحماية الشباب والأسرة',
+      en: 'Open talks across universities, syndicates, clubs, and cultural hubs to protect youth and families',
+    },
+    pillarsTitle: { ar: 'المحاور الرئيسية للندوات', en: 'Core Seminar Pillars' },
+    seminarPillars: [
+      {
+        icon: 'shield',
+        title: { ar: 'حماية الشباب والأسر', en: 'Protecting Youth & Families' },
+        desc: {
+          ar: 'توعية أولياء الأمور بكيفية بناء درع واقٍ للأبناء واكتشاف علامات الخطر مبكراً، والتأكيد على دور الأسرة كخط دفاع أول.',
+          en: 'Equipping parents to build a protective shield around their children, spot early warning signs, and strengthen the family as the first line of defense.',
+        },
+      },
+      {
+        icon: 'visibility',
+        title: { ar: 'كشف حيل التجار والمواد المخدرة', en: 'Exposing Dealer Tricks & Substances' },
+        desc: {
+          ar: 'شرح الأساليب النفسية والخدع التي يستخدمها تجار المخدرات لاستدراج الشباب، والتفريق بين خطورة المواد مثل الآيس، الكبتاجون، الترامادول، والحشيش.',
+          en: 'Breaking down the psychological manipulation used by dealers and clarifying the severe risks of Ice (crystal meth), Captagon, Tramadol, and Hashish.',
+        },
+      },
+      {
+        icon: 'medical_services',
+        title: { ar: 'التعافي والعلاج ومواجهة الشائعات', en: 'Recovery Pathways & Countering Myths' },
+        desc: {
+          ar: 'توجيه المتعاطين وأسرهم لطرق العلاج الصحيحة في المصحات المتخصصة، ومواجهة الشائعات والمعلومات المغلوطة المنتشرة على مواقع التواصل الاجتماعي.',
+          en: 'Guiding individuals and families toward accredited treatment centers while debunking viral misinformation on social media.',
+        },
+      },
+    ],
+    venuesLabel: { ar: 'أبرز محطات الندوات:', en: 'Featured Venues:' },
+    venues: [
+      { ar: 'مكتبة الإسكندرية', en: 'Bibliotheca Alexandrina' },
+      { ar: 'جامعة الزقازيق', en: 'Zagazig University' },
+      { ar: 'جامعة بني سويف', en: 'Beni Suef University' },
+      { ar: 'نقابة المحامين بقنا', en: 'Qena Bar Association' },
+      { ar: 'نادي مدينتي', en: 'Madinaty Club' },
+    ],
+    watchLabel: { ar: 'شاهد مقتطفات الندوات', en: 'Watch Seminar Highlights' },
     seminars: [
+      {
+        id: 'universities-cultural-tour',
+        location: { ar: 'مكتبة الإسكندرية • الزقازيق • بني سويف • مدينتي', en: 'Alexandria Library • Zagazig • Beni Suef • Madinaty' },
+        date: { ar: 'جولات توعوية مستمرة', en: 'Ongoing Awareness Tour' },
+        title: {
+          ar: 'لقاءات الجامعات والمراكز الثقافية — حماية الشباب وكشف حيل الاستدراج',
+          en: 'University & Cultural Center Talks — Youth Protection & Dealer Tactics',
+        },
+        takeaways: [
+          {
+            ar: 'حوارات مفتوحة مع طلاب جامعتي الزقازيق وبني سويف ورواد مكتبة الإسكندرية ونادي مدينتي.',
+            en: 'Open Q&A sessions with students at Zagazig and Beni Suef Universities, Bibliotheca Alexandrina, and Madinaty Club.',
+          },
+          {
+            ar: 'تحذير علمي وميداني من مخاطر الآيس والكبتاجون والترامادول وتوضيح مسارات التعافي السرية والمجانية.',
+            en: 'Evidence-based warnings on synthetic drugs and clear guidance toward specialized treatment centers.',
+          },
+        ],
+        thumb: IMAGES.interview,
+        url: 'https://www.youtube.com/@walidelsisiofficial',
+      },
       {
         id: 'qena-bar-2025',
         location: { ar: 'قنا - نقابة المحامين', en: 'Qena — Bar Association' },
@@ -404,8 +542,8 @@ export const portfolioData = {
     contact: {
       heading: { ar: 'مساحة التواصل المباشر', en: 'Direct Contact' },
       subtext: {
-        ar: 'يسعدنا استقبال رسائلكم واستفساراتكم، مقترحات الحلقات القادمة، أو طلبات التنسيق للندوات واللقاءات التوعوية.',
-        en: 'We welcome your messages, inquiries, future episode suggestions, and coordination requests for public awareness seminars.',
+        ar: 'يسعدنا استقبال رسائلكم واستفساراتكم، مقترحات الحلقات القادمة، أو طلبات التنسيق للندوات في الجامعات والنقابات والمراكز الثقافية.',
+        en: 'We welcome your messages, inquiries, future episode suggestions, and seminar coordination requests for universities, syndicates, and cultural centers.',
       },
       fullName: {
         label: { ar: 'الاسم الكامل', en: 'Full Name' },
@@ -438,8 +576,8 @@ export const portfolioData = {
       submit: { ar: 'إرسال الرسالة', en: 'Send Message' },
       submitting: { ar: 'جارٍ الإرسال...', en: 'Sending...' },
       toastSuccess: {
-        ar: 'تم استلام رسالتكم بنجاح. شكراً لتواصلكم الكريم.',
-        en: 'Your message has been received. Thank you for reaching out.',
+        ar: 'تم استلام رسالتكم بنجاح وحفظها في قاعدة البيانات. شكراً لتواصلكم الكريم.',
+        en: 'Your message has been received and saved successfully. Thank you for reaching out.',
       },
       toastError: {
         ar: 'تعذر إرسال الرسالة. يرجى التحقق من البيانات والمحاولة مرة أخرى.',

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { portfolioData } from '../data/portfolioData';
+import { IMAGES, portfolioData } from '../data/portfolioData';
 import {
   EDITORIAL_EASE,
   PageTransition,
@@ -50,39 +50,111 @@ export default function BiographyPage() {
         </div>
       </section>
 
-      {/* Biography & Core Pillars */}
+      {/* Dual Portrait Gallery + Biography Narrative + Profile Facts */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <Reveal className="lg:col-span-5 flex flex-col gap-6">
-            <p className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
-              {t(biography.text)}
-            </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Dual Real Photos */}
+            <Reveal className="lg:col-span-5">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="group rounded-lg overflow-hidden border border-light-primary/50 dark:border-dark-primary/50 bg-light-surface dark:bg-dark-surface p-2">
+                  <div className="aspect-[3/4] rounded-md overflow-hidden bg-dark-surface">
+                    <img
+                      src={IMAGES.portrait}
+                      alt="اللواء وليد السيسي — Maj. Gen. Walid El-Sisi"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+                <div className="group rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-2 mt-6">
+                  <div className="aspect-[3/4] rounded-md overflow-hidden bg-dark-surface">
+                    <img
+                      src={IMAGES.interview}
+                      alt="اللواء وليد السيسي في لقاء وثائقي"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+              </div>
+            </Reveal>
 
-            <blockquote className="p-6 rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary/40 dark:border-dark-primary/40 flex flex-col gap-2">
-              <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-headline-md">
-                format_quote
-              </span>
-              <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-                {t(biography.quote)}
+            {/* Narrative + Quote */}
+            <Reveal delay={0.08} className="lg:col-span-7 flex flex-col gap-6">
+              <p className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+                {t(biography.text)}
               </p>
-            </blockquote>
-          </Reveal>
 
-          <StaggerContainer className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
-            {biography.pillars.map((pillar, idx) => (
+              <blockquote className="p-6 rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary/40 dark:border-dark-primary/40 flex flex-col gap-2">
+                <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-headline-md">
+                  format_quote
+                </span>
+                <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-pretty">
+                  {t(biography.quote)}
+                </p>
+              </blockquote>
+            </Reveal>
+          </div>
+
+          {/* 4 Personal & Professional Facts */}
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {biography.profileFacts.map((fact, idx) => (
               <StaggerItem key={idx} className="flex">
                 <article className="w-full h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-3 transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
                   <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-lg">
-                      {pillar.icon}
+                      {fact.icon}
                     </span>
                   </div>
                   <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
-                    {t(pillar.title)}
+                    {t(fact.title)}
                   </h2>
                   <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                    {t(pillar.desc)}
+                    {t(fact.desc)}
                   </p>
+                </article>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* Storytelling Themes in Waqad Kan */}
+      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-variant/35 dark:bg-dark-surface/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex flex-col gap-2 mb-10">
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-background dark:text-dark-on-background">
+              {t(biography.storyPillarsTitle)}
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              {t(biography.storyPillarsSubtitle)}
+            </p>
+          </Reveal>
+
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {biography.storyPillars.map((pillar, idx) => (
+              <StaggerItem key={idx} className="flex">
+                <article className="group w-full h-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col transition-all duration-state-change hover:-translate-y-1 hover:border-light-primary/70 dark:hover:border-dark-primary/70">
+                  <div className="relative aspect-[16/10] bg-dark-surface overflow-hidden">
+                    <img
+                      src={pillar.image}
+                      alt={t(pillar.title)}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-background/70 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 start-3 w-9 h-9 rounded bg-light-surface/90 dark:bg-dark-surface/90 border border-light-primary/40 dark:border-dark-primary/40 flex items-center justify-center">
+                      <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md">
+                        {pillar.icon}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 flex flex-col gap-2.5 flex-1">
+                    <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                      {t(pillar.title)}
+                    </h3>
+                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      {t(pillar.desc)}
+                    </p>
+                  </div>
                 </article>
               </StaggerItem>
             ))}

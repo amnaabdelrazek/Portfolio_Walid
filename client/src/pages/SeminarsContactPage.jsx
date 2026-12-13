@@ -7,6 +7,8 @@ import {
   EDITORIAL_EASE,
   PageTransition,
   Reveal,
+  StaggerContainer,
+  StaggerItem,
   MotionButton,
   MotionExternalLink,
 } from '../components/MotionPrimitives';
@@ -77,7 +79,7 @@ export default function SeminarsContactPage() {
       {/* Seminars & Awareness Lectures */}
       <section className="py-12 sm:py-14 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2 mb-10">
+          <div className="flex flex-col gap-3 mb-8">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -94,8 +96,68 @@ export default function SeminarsContactPage() {
             >
               {t(seminarsContact.title)}
             </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: 0.12, ease: EDITORIAL_EASE }}
+              className="font-title text-title-md sm:text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose"
+            >
+              {t(seminarsContact.subtitle)}
+            </motion.p>
+
+            {/* Featured Venues Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: 0.18, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-2 pt-2"
+            >
+              <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant me-1">
+                {t(seminarsContact.venuesLabel)}
+              </span>
+              {seminarsContact.venues.map((venue, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span className="material-symbols-outlined text-body-sm text-light-primary-ink dark:text-dark-primary-ink">
+                    location_on
+                  </span>
+                  {t(venue)}
+                </span>
+              ))}
+            </motion.div>
           </div>
 
+          {/* 3 Core Seminar Pillars */}
+          <div className="mb-12">
+            <Reveal>
+              <h2 className="font-headline text-headline-md text-light-on-background dark:text-dark-on-background mb-5">
+                {t(seminarsContact.pillarsTitle)}
+              </h2>
+            </Reveal>
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              {seminarsContact.seminarPillars.map((pillar, idx) => (
+                <StaggerItem key={idx} className="flex">
+                  <article className="w-full h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-3 transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
+                    <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-lg">
+                        {pillar.icon}
+                      </span>
+                    </div>
+                    <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                      {t(pillar.title)}
+                    </h3>
+                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      {t(pillar.desc)}
+                    </p>
+                  </article>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+
+          {/* Seminar Cards */}
           <div className="flex flex-col gap-6">
             {seminarsContact.seminars.map((seminar) => (
               <Reveal key={seminar.id}>
@@ -104,7 +166,7 @@ export default function SeminarsContactPage() {
                     <img
                       src={seminar.thumb}
                       alt={t(seminar.title)}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
                   <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
