@@ -60,7 +60,7 @@ export const portfolioData = {
     metrics: [
       { value: '+30', label: { ar: 'عاماً في العمل الميداني والقيادي', en: 'Years in Field & Leadership' } },
       { value: '+1.67M', label: { ar: 'متابع عبر المنصات', en: 'Total Platform Reach' } },
-      { value: '+3.3M', label: { ar: 'مشاهدة لأبرز حلقة', en: 'Top Episode Views' } },
+      { value: '+3.4M', label: { ar: 'مشاهدة لأبرز حلقة', en: 'Top Episode Views' } },
     ],
     careerPreview: {
       kicker: { ar: 'من الميدان إلى الوعي المجتمعي', en: 'From Frontline Service to Public Awareness' },
@@ -101,13 +101,13 @@ export const portfolioData = {
       kicker: { ar: 'الحلقة الأكثر مشاهدة • وقد كان', en: 'Most Watched Episode • Waqad Kan' },
       title: { ar: 'مطاريد الجبل', en: 'Fugitives of the Mountain' },
       desc: {
-        ar: 'توثيق أمني وإنساني لأصعب المواجهات في المناطق الجبلية الوعرة، حققت أكثر من 3.3 مليون مشاهدة.',
-        en: 'A documentary account of high-risk operations in rugged mountain terrain, reaching over 3.3M views.',
+        ar: 'توثيق أمني وإنساني لأصعب المواجهات في المناطق الجبلية الوعرة، حققت نحو 3.4 مليون مشاهدة.',
+        en: 'A documentary account of high-risk operations in rugged mountain terrain, reaching nearly 3.4M views.',
       },
       cta: { ar: 'شاهد على يوتيوب', en: 'Watch on YouTube' },
-      duration: '52:14',
-      thumb: IMAGES.epMatareed,
-      url: 'https://www.youtube.com/@walidelsisiofficial',
+      duration: '1:02:58',
+      thumb: 'https://i.ytimg.com/vi/3lpm8S4bfXY/maxresdefault.jpg',
+      url: 'https://youtu.be/3lpm8S4bfXY?si=z6lp_7XzP6veLY9y',
     },
     reach: {
       kicker: { ar: 'الحضور الرقمي الرسمي', en: 'Official Digital Reach' },
@@ -399,18 +399,18 @@ export const portfolioData = {
         url: 'https://youtu.be/RZ4JP5imL4o?si=QbW8Yk_2tyq1CvIr',
       },
       {
-        id: 'matareed-el-gabal',
+        id: '3lpm8S4bfXY',
         category: 'popular',
         title: { ar: 'مطاريد الجبل', en: 'Fugitives of the Mountain' },
         desc: {
           ar: 'واحدة من أكثر حلقات «وقد كان» مشاهدةً حول المواجهات الصعبة في المناطق الجبلية الوعرة.',
           en: 'One of the most-watched Waqad Kan episodes detailing high-risk operations in rugged terrain.',
         },
-        duration: '52:14',
-        views: '3.3M',
+        duration: '1:02:58',
+        views: '3.4M',
         date: { ar: 'الأكثر مشاهدة', en: 'Most Viewed' },
-        thumb: IMAGES.epMatareed,
-        url: 'https://www.youtube.com/@walidelsisiofficial',
+        thumb: 'https://i.ytimg.com/vi/3lpm8S4bfXY/maxresdefault.jpg',
+        url: 'https://youtu.be/3lpm8S4bfXY?si=z6lp_7XzP6veLY9y',
       },
       {
         id: 'fierce-hamlet',
