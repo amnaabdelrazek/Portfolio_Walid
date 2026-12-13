@@ -135,7 +135,7 @@ export default function EpisodesPage() {
                     <img
                       src={leadVideo.thumb}
                       alt={t(leadVideo.title)}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-dark-background/30 group-hover:bg-dark-background/20 transition-colors" />
                     <span
@@ -202,7 +202,7 @@ export default function EpisodesPage() {
                         <img
                           src={v.thumb}
                           alt={t(v.title)}
-                          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-dark-background/35 group-hover:bg-dark-background/20 transition-colors" />
                         <span
