@@ -52,8 +52,36 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/85 via-transparent to-[#14100D]/35" />
 
         {/* Cover Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <div className="max-w-2xl flex flex-col gap-6">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+          {/* Top-Center Prominent Official Portal Title (Visible Immediately Above the Fold) */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            className="w-full flex flex-col items-center text-center gap-2 mb-8 sm:mb-10 pb-6 border-b border-dark-primary/25"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1D1713]/80 backdrop-blur-sm border border-dark-primary/50">
+              <span
+                className="material-symbols-outlined text-dark-primary text-title-md"
+                style={{ fontVariationSettings: "'FILL' 1" }}
+              >
+                verified
+              </span>
+              <span className="font-label text-label-sm text-dark-primary">
+                {t(officialBanner.kicker)}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 sm:gap-4 w-full">
+              <span className="hidden sm:block h-px w-12 bg-dark-primary/60" />
+              <h2 className="font-headline text-title-lg sm:text-headline-md lg:text-[28px] lg:leading-[38px] font-bold text-[#F2E2D9] text-balance">
+                {t(officialBanner.title)}
+              </h2>
+              <span className="hidden sm:block h-px w-12 bg-dark-primary/60" />
+            </div>
+          </motion.div>
+
+          <div className="max-w-2xl flex flex-col gap-5 sm:gap-6">
             {/* Editorial Kicker with Accent Rule */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -150,37 +178,6 @@ export default function HomePage() {
           className="hidden sm:flex items-center gap-2 absolute bottom-5 end-6 z-10 font-label text-label-sm text-[#B7A8A0]/80 tabular-nums"
         >
           <span>01 / 04</span>
-        </div>
-      </section>
-
-      {/* Centered Official Business Management Title Banner */}
-      <section className="py-10 sm:py-12 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Reveal className="flex flex-col items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant border border-light-primary/40 dark:border-dark-primary/40">
-              <span
-                className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                verified
-              </span>
-              <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
-                {t(officialBanner.kicker)}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-center gap-4 w-full">
-              <span className="hidden sm:block h-px w-12 bg-light-primary/50 dark:bg-dark-primary/50" />
-              <h2 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-                {t(officialBanner.title)}
-              </h2>
-              <span className="hidden sm:block h-px w-12 bg-light-primary/50 dark:bg-dark-primary/50" />
-            </div>
-
-            <p className="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
-              {t(officialBanner.subtitle)}
-            </p>
-          </Reveal>
         </div>
       </section>
 
