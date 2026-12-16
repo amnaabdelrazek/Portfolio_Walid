@@ -55,6 +55,17 @@ export const portfolioData = {
     },
     primaryCta: { ar: 'شاهد أحدث الحلقات', en: 'Watch Latest Episodes' },
     secondaryCta: { ar: 'تواصل معنا', en: 'Contact Us' },
+    officialBanner: {
+      kicker: { ar: 'المكتب الرسمي والتنسيق الإعلامي', en: 'Official Office & Media Coordination' },
+      title: {
+        ar: 'الموقع الرسمي لإدارة أعمال السيد اللواء وليد السيسي',
+        en: 'The Official Website for Business Management of Maj. Gen. Walid El-Sisi',
+      },
+      subtitle: {
+        ar: 'المرجع المعتمد للتنسيق الإعلامي، طلبات الندوات التوعوية، ومتابعة حلقات سلسلة «وقد كان» والمنصات الرسمية',
+        en: 'The authorized portal for media coordination, awareness seminar requests, and official "Waqad Kan" releases',
+      },
+    },
     portraitCaption: { ar: 'اللواء وليد السيسي • برنامج «وقد كان»', en: 'Maj. Gen. Walid El-Sisi • "Waqad Kan"' },
     statLabel: { ar: 'مشاهدة لأبرز الحلقات', en: 'Views on Top Episodes' },
     metrics: [

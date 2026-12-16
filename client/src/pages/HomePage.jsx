@@ -17,7 +17,7 @@ import {
 export default function HomePage() {
   const { t, lang } = useApp();
   const { home } = portfolioData;
-  const { careerPreview, spotlight, reach, gateways } = home;
+  const { officialBanner, careerPreview, spotlight, reach, gateways } = home;
 
   useEffect(() => {
     document.title = t(home.pageTitle);
@@ -150,6 +150,37 @@ export default function HomePage() {
           className="hidden sm:flex items-center gap-2 absolute bottom-5 end-6 z-10 font-label text-label-sm text-[#B7A8A0]/80 tabular-nums"
         >
           <span>01 / 04</span>
+        </div>
+      </section>
+
+      {/* Centered Official Business Management Title Banner */}
+      <section className="py-10 sm:py-12 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Reveal className="flex flex-col items-center gap-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant border border-light-primary/40 dark:border-dark-primary/40">
+              <span
+                className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md"
+                style={{ fontVariationSettings: "'FILL' 1" }}
+              >
+                verified
+              </span>
+              <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                {t(officialBanner.kicker)}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-center gap-4 w-full">
+              <span className="hidden sm:block h-px w-12 bg-light-primary/50 dark:bg-dark-primary/50" />
+              <h2 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                {t(officialBanner.title)}
+              </h2>
+              <span className="hidden sm:block h-px w-12 bg-light-primary/50 dark:bg-dark-primary/50" />
+            </div>
+
+            <p className="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
+              {t(officialBanner.subtitle)}
+            </p>
+          </Reveal>
         </div>
       </section>
 
