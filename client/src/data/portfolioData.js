@@ -44,10 +44,10 @@ export const portfolioData = {
       ar: 'نحو 30 عاماً في مكافحة المخدرات • كاتب • مقدم «وقد كان»',
       en: '~30 Years in Anti-Narcotics • Author • Host of "Waqad Kan"',
     },
-    heading: { ar: 'اللواء وليد السيسي', en: 'Maj. Gen. Walid El-Sisi' },
+    heading: { ar: 'السيد اللواء وليد السيسي', en: 'Maj. Gen. Walid El-Sisi' },
     subtitle: {
-      ar: 'أحد أبرز القيادات الأمنية السابقة في مكافحة المخدرات | كاتب ومحاضر توعوي | مقدم برنامج «وقد كان»',
-      en: 'Veteran Anti-Narcotics Police Commander | Author & Awareness Lecturer | Host of "Waqad Kan"',
+      ar: 'قيادي سابق بمكافحة المخدرات • كاتب • مقدم برنامج «وقد كان»',
+      en: 'Former Anti-Narcotics Commander • Author • Host of "Waqad Kan"',
     },
     bio: {
       ar: 'قضى نحو 30 عاماً في العمل الشرطي الميداني والقيادي وملاحقة تجار المخدرات في بؤر مثل الباطنية والصعيد، ليمزج بعد تقاعده بين السرد القصصي الواقعي في برنامجه «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟»، وبين التوعية المباشرة للأسر والشباب.',
@@ -56,7 +56,7 @@ export const portfolioData = {
     primaryCta: { ar: 'شاهد أحدث الحلقات', en: 'Watch Latest Episodes' },
     secondaryCta: { ar: 'تواصل معنا', en: 'Contact Us' },
     officialBanner: {
-      kicker: { ar: 'المكتب الرسمي والتنسيق الإعلامي', en: 'Official Office & Media Coordination' },
+      kicker: { ar: 'الموقع الرسمي لإدارة أعمال', en: 'Official Business Management Portal of' },
       title: {
         ar: 'الموقع الرسمي لإدارة أعمال السيد اللواء وليد السيسي',
         en: 'The Official Website for Business Management of Maj. Gen. Walid El-Sisi',

@@ -25,11 +25,11 @@ export default function HomePage() {
 
   return (
     <PageTransition>
-      {/* Full-Width Cinematic Documentary Cover Hero */}
-      <section className="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center border-b border-light-outline dark:border-dark-outline bg-dark-background overflow-hidden">
+      {/* Clean, Uncluttered Full-Width Documentary Cover Hero */}
+      <section className="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] flex items-center justify-center border-b border-light-outline dark:border-dark-outline bg-dark-background overflow-hidden">
         {/* Full-bleed background image */}
         <motion.div
-          initial={{ scale: 1.06, opacity: 0.85 }}
+          initial={{ scale: 1.05, opacity: 0.85 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.1, ease: EDITORIAL_EASE }}
           className="absolute inset-0"
@@ -41,143 +41,98 @@ export default function HomePage() {
           />
         </motion.div>
 
-        {/* Directional cinematic scrim (ensures crisp legibility on text side while revealing desk & Cairo skyline on the other) */}
-        <div
-          className={`absolute inset-0 ${
-            lang === 'ar'
-              ? 'bg-gradient-to-l from-[#14100D]/95 via-[#14100D]/80 to-[#14100D]/30'
-              : 'bg-gradient-to-r from-[#14100D]/95 via-[#14100D]/80 to-[#14100D]/30'
-          }`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/85 via-transparent to-[#14100D]/35" />
+        {/* Balanced atmospheric overlay */}
+        <div className="absolute inset-0 bg-[#14100D]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#14100D]/90 via-transparent to-[#14100D]/55" />
 
-        {/* Cover Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
-          {/* Top-Center Prominent Official Portal Title (Visible Immediately Above the Fold) */}
+        {/* Minimal Centered Cover Content */}
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center flex flex-col items-center gap-5 sm:gap-6">
+          {/* Official Business Management Eyebrow */}
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="w-full flex flex-col items-center text-center gap-2 mb-8 sm:mb-10 pb-6 border-b border-dark-primary/25"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1D1713]/75 backdrop-blur-sm border border-dark-primary/45"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1D1713]/80 backdrop-blur-sm border border-dark-primary/50">
-              <span
-                className="material-symbols-outlined text-dark-primary text-title-md"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                verified
-              </span>
-              <span className="font-label text-label-sm text-dark-primary">
-                {t(officialBanner.kicker)}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 sm:gap-4 w-full">
-              <span className="hidden sm:block h-px w-12 bg-dark-primary/60" />
-              <h2 className="font-headline text-title-lg sm:text-headline-md lg:text-[28px] lg:leading-[38px] font-bold text-[#F2E2D9] text-balance">
-                {t(officialBanner.title)}
-              </h2>
-              <span className="hidden sm:block h-px w-12 bg-dark-primary/60" />
-            </div>
+            <span
+              className="material-symbols-outlined text-dark-primary text-title-md"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              verified
+            </span>
+            <span className="font-label text-label-sm sm:text-label-lg text-dark-primary">
+              {t(officialBanner.kicker)}
+            </span>
           </motion.div>
 
-          <div className="max-w-2xl flex flex-col gap-5 sm:gap-6">
-            {/* Editorial Kicker with Accent Rule */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-              className="flex items-center gap-3"
+          {/* Main Name Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+            className="font-display text-[34px] leading-[44px] sm:text-display-lg lg:text-[54px] lg:leading-[66px] font-extrabold text-[#F2E2D9] text-balance"
+          >
+            {t(home.heading)}
+          </motion.h1>
+
+          {/* Concise Single-Line Role Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
+            className="font-title text-body-lg sm:text-title-lg text-[#F2E2D9]/85 max-w-2xl text-pretty"
+          >
+            {t(home.subtitle)}
+          </motion.p>
+
+          {/* Clean Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease: EDITORIAL_EASE }}
+            className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2"
+          >
+            <MotionLinkButton
+              to="/episodes"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shadow-lg"
             >
-              <span className="w-8 h-[2px] bg-dark-primary shrink-0" />
-              <span className="font-label text-label-sm sm:text-label-lg text-dark-primary tracking-wide">
-                {t(home.badge)}
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                play_circle
               </span>
-            </motion.div>
+              <span>{t(home.primaryCta)}</span>
+            </MotionLinkButton>
 
-            {/* Main Heading & Role Subtitle */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="flex flex-col gap-3"
+            <MotionLinkButton
+              to="/seminars-contact#contact"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded border border-dark-primary/60 text-[#F2E2D9] bg-[#1D1713]/70 backdrop-blur-sm font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-variant hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
             >
-              <h1 className="font-display text-[36px] leading-[46px] sm:text-display-lg lg:text-[56px] lg:leading-[68px] font-extrabold text-[#F2E2D9] text-balance">
-                {t(home.heading)}
-              </h1>
-              <p className="font-title text-title-md sm:text-title-lg text-dark-primary">
-                {t(home.subtitle)}
-              </p>
-            </motion.div>
-
-            {/* Documentary Bio */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
-              className="font-body text-body-md sm:text-body-lg text-[#F2E2D9]/85 max-w-xl text-pretty leading-relaxed"
-            >
-              {t(home.bio)}
-            </motion.p>
-
-            {/* Primary & Secondary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24, ease: EDITORIAL_EASE }}
-              className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1"
-            >
-              <MotionLinkButton
-                to="/episodes"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shadow-lg"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  play_circle
-                </span>
-                <span>{t(home.primaryCta)}</span>
-              </MotionLinkButton>
-
-              <MotionLinkButton
-                to="/seminars-contact#contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-dark-primary/60 text-[#F2E2D9] bg-[#1D1713]/70 backdrop-blur-sm font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-variant hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  mail
-                </span>
-                <span>{t(home.secondaryCta)}</span>
-              </MotionLinkButton>
-            </motion.div>
-
-            {/* Minimal Documentary Metrics Bar */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.32, ease: EDITORIAL_EASE }}
-              className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-4"
-            >
-              {home.metrics.map((metric, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2.5 border-s-2 border-dark-primary/70 ps-3"
-                >
-                  <span className="font-headline text-title-lg sm:text-headline-md text-[#F2E2D9] tabular-nums">
-                    {typeof metric.value === 'string' ? metric.value : t(metric.value)}
-                  </span>
-                  <span className="font-body text-label-sm sm:text-body-sm text-[#B7A8A0]">
-                    {t(metric.label)}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
-          </div>
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                mail
+              </span>
+              <span>{t(home.secondaryCta)}</span>
+            </MotionLinkButton>
+          </motion.div>
         </div>
+      </section>
 
-        {/* Subtle Editorial Index Corner */}
-        <div
-          dir="ltr"
-          className="hidden sm:flex items-center gap-2 absolute bottom-5 end-6 z-10 font-label text-label-sm text-[#B7A8A0]/80 tabular-nums"
-        >
-          <span>01 / 04</span>
+      {/* Clean Editorial Metrics Strip */}
+      <section className="border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x sm:rtl:divide-x-reverse divide-light-outline dark:divide-dark-outline">
+            {home.metrics.map((metric, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col items-center text-center pt-4 sm:pt-0 first:pt-0 gap-1"
+              >
+                <span className="font-headline text-headline-md sm:text-headline-lg-mobile text-light-primary-ink dark:text-dark-primary-ink tabular-nums">
+                  {typeof metric.value === 'string' ? metric.value : t(metric.value)}
+                </span>
+                <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  {t(metric.label)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
