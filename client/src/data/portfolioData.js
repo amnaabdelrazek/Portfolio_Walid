@@ -37,7 +37,6 @@ export const portfolioData = {
   nav: {
     links: [
       { key: 'home', path: '/', label: { ar: 'الرئيسية', en: 'Home' } },
-      { key: 'album', path: '/album', label: { ar: 'ألبوم الصور', en: 'Photo Album' } },
       { key: 'biography', path: '/biography', label: { ar: 'السيرة والإنجازات', en: 'Biography & Achievements' } },
       { key: 'episodes', path: '/episodes', label: { ar: 'وقد كان والمنصات', en: 'Waqad Kan & Platforms' } },
       { key: 'seminars', path: '/seminars-contact', label: { ar: 'الندوات والتواصل', en: 'Seminars & Contact' } },
@@ -137,28 +136,7 @@ export const portfolioData = {
         en: 'Followers & subscribers across YouTube, TikTok, Facebook & Instagram',
       },
     },
-    albumPreview: {
-      kicker: { ar: 'الألبوم البصري الرسمي', en: 'Official Visual Archive' },
-      title: { ar: 'لقطات من الندوات واللقاءات وكواليس «وقد كان»', en: 'Moments from Seminars, Interviews & "Waqad Kan"' },
-      cta: { ar: 'تصفح الألبوم الكامل', en: 'View Full Album' },
-      items: [
-        { src: '/images/walid-alexandria.jpg', label: { ar: 'ندوة مكتبة الإسكندرية', en: 'Bibliotheca Alexandrina Seminar' }, position: 'object-top' },
-        { src: '/images/walid-podcast-2.jpg', label: { ar: 'استوديو البودكاست والوعي', en: 'Podcast Awareness Studio' }, position: 'object-top' },
-        { src: '/images/walid-press.jpg', label: { ar: 'اللقاءات الإعلامية والحوارية', en: 'Media & Press Interviews' }, position: 'object-top' },
-        { src: '/images/walid-office.jpg', label: { ar: 'من داخل المكتب والأرشيف', en: 'At the Office Desk' }, position: 'object-top' },
-      ],
-    },
     gateways: [
-      {
-        path: '/album',
-        icon: 'photo_library',
-        title: { ar: 'ألبوم الصور التوثيقي', en: 'Documentary Photo Album' },
-        desc: {
-          ar: 'معرض بصري يضم صور الندوات، اللقاءات التلفزيونية، البودكاست، وكواليس سلسلة «وقد كان».',
-          en: 'A curated gallery of seminars, TV appearances, podcasts, and "Waqad Kan" moments.',
-        },
-        cta: { ar: 'تصفح الألبوم ←', en: 'Browse Album →' },
-      },
       {
         path: '/biography',
         icon: 'shield_person',
@@ -192,18 +170,16 @@ export const portfolioData = {
     ],
   },
   album: {
-    pageTitle: {
-      ar: 'ألبوم الصور | اللواء وليد السيسي',
-      en: 'Photo Album | Maj. Gen. Walid El-Sisi',
-    },
-    kicker: { ar: 'الألبوم البصري والمحطات التوثيقية', en: 'Visual Archive & Documentary Moments' },
-    title: { ar: 'ألبوم صور اللواء وليد السيسي', en: 'Photo Album — Maj. Gen. Walid El-Sisi' },
+    kicker: { ar: 'ذاكرة الصورة', en: 'Visual Chronicle' },
+    title: { ar: 'من الميدان والمنابر', en: 'Moments of Duty & Dialogue' },
     lead: {
-      ar: 'توثيق بصري مختار يجمع بين الندوات التوعوية، الحوارات التلفزيونية والبودكاست، وكواليس سلسلة «وقد كان»',
-      en: 'A curated visual collection spanning public awareness seminars, TV & podcast talks, and "Waqad Kan" highlights',
+      ar: 'لقطات توثيقية مختارة من الندوات التوعوية، الحوارات التلفزيونية والبودكاست، وكواليس سلسلة «وقد كان»',
+      en: 'Selected documentary moments from public awareness seminars, TV & podcast talks, and "Waqad Kan"',
     },
+    showMore: { ar: 'عرض كل اللقطات', en: 'View All Moments' },
+    showLess: { ar: 'عرض لقطات مختارة فقط', en: 'Show Selected Only' },
     categories: [
-      { key: 'all', label: { ar: 'كل الصور', en: 'All Photos' } },
+      { key: 'all', label: { ar: 'المختارات', en: 'Featured' } },
       { key: 'seminars', label: { ar: 'الندوات والإعلام', en: 'Seminars & Media' } },
       { key: 'podcast', label: { ar: 'البودكاست والحوارات', en: 'Podcasts & Talks' } },
       { key: 'waqadkan', label: { ar: 'كواليس «وقد كان»', en: '"Waqad Kan" Archive' } },

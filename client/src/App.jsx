@@ -6,7 +6,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import HomePage from './pages/HomePage';
-import AlbumPage from './pages/AlbumPage';
 import BiographyPage from './pages/BiographyPage';
 import EpisodesPage from './pages/EpisodesPage';
 import SeminarsContactPage from './pages/SeminarsContactPage';
@@ -27,7 +26,6 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/album" element={<AlbumPage />} />
         <Route path="/biography" element={<BiographyPage />} />
         <Route path="/episodes" element={<EpisodesPage />} />
         <Route path="/seminars-contact" element={<SeminarsContactPage />} />

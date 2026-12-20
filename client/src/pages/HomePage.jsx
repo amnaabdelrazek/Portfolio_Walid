@@ -13,11 +13,12 @@ import {
   MotionLinkButton,
   MotionExternalLink,
 } from '../components/MotionPrimitives';
+import VisualChronicleSection from '../components/VisualChronicleSection';
 
 export default function HomePage() {
   const { t, lang } = useApp();
   const { home } = portfolioData;
-  const { officialBanner, careerPreview, albumPreview, spotlight, reach, gateways } = home;
+  const { officialBanner, careerPreview, spotlight, reach, gateways } = home;
 
   useEffect(() => {
     document.title = t(home.pageTitle);
@@ -231,53 +232,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Album Preview Strip */}
-      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
-          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
-                {t(albumPreview.kicker)}
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface dark:text-dark-on-surface">
-                {t(albumPreview.title)}
-              </h2>
-            </div>
-
-            <MotionLinkButton
-              to="/album"
-              className="inline-flex items-center self-start sm:self-auto gap-2 px-5 py-2.5 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink font-label text-label-lg hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant transition-colors"
-            >
-              <span className="material-symbols-outlined text-title-md">photo_library</span>
-              <span>{t(albumPreview.cta)}</span>
-            </MotionLinkButton>
-          </Reveal>
-
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            {albumPreview.items.map((item, idx) => (
-              <StaggerItem key={idx} className="flex">
-                <Link
-                  to="/album"
-                  className="group w-full rounded-lg bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col transition-all duration-state-change hover:-translate-y-1 hover:border-light-primary dark:hover:border-dark-primary"
-                >
-                  <div className="relative aspect-[4/3.2] bg-dark-surface overflow-hidden">
-                    <img
-                      src={item.src}
-                      alt={t(item.label)}
-                      loading="lazy"
-                      className={`w-full h-full object-cover ${item.position} transition-transform duration-700 ease-out group-hover:scale-105`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-dark-background/60 via-transparent to-transparent" />
-                  </div>
-                  <div className="p-3.5 text-center font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                    {t(item.label)}
-                  </div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      {/* Moments of Duty & Dialogue (Interactive Visual Chronicle Section) */}
+      <VisualChronicleSection />
 
       {/* Creative Bento Hub: Documentary Spotlight & Reach */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-variant/50 dark:bg-dark-surface/40">
@@ -368,8 +324,8 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          {/* 4-Column Page Gateways */}
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {/* 3-Column Page Gateways */}
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {gateways.map((gate) => (
               <StaggerItem key={gate.path} className="flex">
                 <Link
