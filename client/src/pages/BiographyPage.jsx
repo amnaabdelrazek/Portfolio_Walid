@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { IMAGES, portfolioData } from '../data/portfolioData';
@@ -165,13 +166,22 @@ export default function BiographyPage() {
       {/* Career & Media Photo Gallery */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col gap-2 mb-10">
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-background dark:text-dark-on-background">
-              {t(biography.galleryTitle)}
-            </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {t(biography.gallerySubtitle)}
-            </p>
+          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="flex flex-col gap-2">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-background dark:text-dark-on-background">
+                {t(biography.galleryTitle)}
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                {t(biography.gallerySubtitle)}
+              </p>
+            </div>
+            <Link
+              to="/album"
+              className="inline-flex items-center gap-2 font-label text-label-lg text-light-primary-ink dark:text-dark-primary-ink hover:opacity-80 shrink-0"
+            >
+              <span className="material-symbols-outlined text-title-md">photo_library</span>
+              <span>{lang === 'ar' ? 'الألبوم الكامل (14 صورة)' : 'Full Album (14 Photos)'}</span>
+            </Link>
           </Reveal>
 
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">

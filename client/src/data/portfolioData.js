@@ -4,6 +4,14 @@ export const IMAGES = {
   office: '/images/walid-office.jpg',
   tv: '/images/walid-tv.jpg',
   mashrabia: '/images/walid-mashrabia.jpg',
+  alexandria: '/images/walid-alexandria.jpg',
+  podcast1: '/images/walid-podcast-1.webp',
+  podcast2: '/images/walid-podcast-2.jpg',
+  press: '/images/walid-press.jpg',
+  storytelling: '/images/walid-storytelling.jpg',
+  reflection: '/images/walid-reflection.jpg',
+  gaheda: '/images/walid-gaheda.jpg',
+  wazir: '/images/walid-wazir.jpg',
   archive: '/images/walid-archive.png',
   epNahmadou:
     'https://lh3.googleusercontent.com/aida/ALJJyrBGpWxKrG-Injg6lyvTFGoECb7sJQk8e-S4CvqvO0HXtqqLf1k560jteS_Oc0-uBvg8qY-A4jJZP6J-55EZNT_SX6FThLF608HaLSg0irTJcwr7E7aT1lQUXETlzh_T3qeXPksiz0KIZ8rEqQFDrt1r7UmqWabG1h0_us6j83Di-1Txib-VsS3tVUsHZ_5d4Vjm_kXZKWaGx41l9x85DgRp6Iq0kEePC3wdPcGjK_VjCOK-',
@@ -29,6 +37,7 @@ export const portfolioData = {
   nav: {
     links: [
       { key: 'home', path: '/', label: { ar: 'الرئيسية', en: 'Home' } },
+      { key: 'album', path: '/album', label: { ar: 'ألبوم الصور', en: 'Photo Album' } },
       { key: 'biography', path: '/biography', label: { ar: 'السيرة والإنجازات', en: 'Biography & Achievements' } },
       { key: 'episodes', path: '/episodes', label: { ar: 'وقد كان والمنصات', en: 'Waqad Kan & Platforms' } },
       { key: 'seminars', path: '/seminars-contact', label: { ar: 'الندوات والتواصل', en: 'Seminars & Contact' } },
@@ -128,7 +137,28 @@ export const portfolioData = {
         en: 'Followers & subscribers across YouTube, TikTok, Facebook & Instagram',
       },
     },
+    albumPreview: {
+      kicker: { ar: 'الألبوم البصري الرسمي', en: 'Official Visual Archive' },
+      title: { ar: 'لقطات من الندوات واللقاءات وكواليس «وقد كان»', en: 'Moments from Seminars, Interviews & "Waqad Kan"' },
+      cta: { ar: 'تصفح الألبوم الكامل', en: 'View Full Album' },
+      items: [
+        { src: '/images/walid-alexandria.jpg', label: { ar: 'ندوة مكتبة الإسكندرية', en: 'Bibliotheca Alexandrina Seminar' }, position: 'object-top' },
+        { src: '/images/walid-podcast-2.jpg', label: { ar: 'استوديو البودكاست والوعي', en: 'Podcast Awareness Studio' }, position: 'object-top' },
+        { src: '/images/walid-press.jpg', label: { ar: 'اللقاءات الإعلامية والحوارية', en: 'Media & Press Interviews' }, position: 'object-top' },
+        { src: '/images/walid-office.jpg', label: { ar: 'من داخل المكتب والأرشيف', en: 'At the Office Desk' }, position: 'object-top' },
+      ],
+    },
     gateways: [
+      {
+        path: '/album',
+        icon: 'photo_library',
+        title: { ar: 'ألبوم الصور التوثيقي', en: 'Documentary Photo Album' },
+        desc: {
+          ar: 'معرض بصري يضم صور الندوات، اللقاءات التلفزيونية، البودكاست، وكواليس سلسلة «وقد كان».',
+          en: 'A curated gallery of seminars, TV appearances, podcasts, and "Waqad Kan" moments.',
+        },
+        cta: { ar: 'تصفح الألبوم ←', en: 'Browse Album →' },
+      },
       {
         path: '/biography',
         icon: 'shield_person',
@@ -144,8 +174,8 @@ export const portfolioData = {
         icon: 'smart_display',
         title: { ar: 'أرشيف حلقات «وقد كان»', en: '"Waqad Kan" Episode Archive' },
         desc: {
-          ar: 'قصص التخفي والمطاردات، والحلقات الإنسانية الصادمة مثل الفتاة الهولندية شمس وأسطورة البس في الصعيد.',
-          en: 'Undercover chases and human documentary stories including Shams, Al-Bess in Upper Egypt, and more.',
+          ar: 'أحدث الحلقات على يوتيوب والأكثر مشاهدة بالإضافة إلى الروابط الرسمية لجميع المنصات.',
+          en: 'Latest YouTube episodes and most popular files alongside official social channels.',
         },
         cta: { ar: 'تصفح الحلقات ←', en: 'Browse Episodes →' },
       },
@@ -158,6 +188,180 @@ export const portfolioData = {
           en: 'Awareness seminars at Bibliotheca Alexandrina & universities, plus direct contact.',
         },
         cta: { ar: 'الندوات والتواصل ←', en: 'Seminars & Contact →' },
+      },
+    ],
+  },
+  album: {
+    pageTitle: {
+      ar: 'ألبوم الصور | اللواء وليد السيسي',
+      en: 'Photo Album | Maj. Gen. Walid El-Sisi',
+    },
+    kicker: { ar: 'الألبوم البصري والمحطات التوثيقية', en: 'Visual Archive & Documentary Moments' },
+    title: { ar: 'ألبوم صور اللواء وليد السيسي', en: 'Photo Album — Maj. Gen. Walid El-Sisi' },
+    lead: {
+      ar: 'توثيق بصري مختار يجمع بين الندوات التوعوية، الحوارات التلفزيونية والبودكاست، وكواليس سلسلة «وقد كان»',
+      en: 'A curated visual collection spanning public awareness seminars, TV & podcast talks, and "Waqad Kan" highlights',
+    },
+    categories: [
+      { key: 'all', label: { ar: 'كل الصور', en: 'All Photos' } },
+      { key: 'seminars', label: { ar: 'الندوات والإعلام', en: 'Seminars & Media' } },
+      { key: 'podcast', label: { ar: 'البودكاست والحوارات', en: 'Podcasts & Talks' } },
+      { key: 'waqadkan', label: { ar: 'كواليس «وقد كان»', en: '"Waqad Kan" Archive' } },
+    ],
+    photos: [
+      {
+        id: 'alexandria-seminar',
+        src: '/images/walid-alexandria.jpg',
+        category: 'seminars',
+        position: 'object-top',
+        title: { ar: 'ندوة مكتبة الإسكندرية', en: 'Bibliotheca Alexandrina Seminar' },
+        caption: {
+          ar: 'لقاء توعوي مفتوح في مكتبة الإسكندرية حول حماية الشباب ومخاطر المخدرات المستحدثة.',
+          en: 'Open awareness lecture at Bibliotheca Alexandrina on youth protection and synthetic drugs.',
+        },
+      },
+      {
+        id: 'studio-portrait',
+        src: '/images/walid-portrait.jpg',
+        category: 'waqadkan',
+        position: 'object-top',
+        title: { ar: 'البورتريه الرسمي', en: 'Official Studio Portrait' },
+        caption: {
+          ar: 'بورتريه رسمي للواء وليد السيسي — قيادي سابق بالإدارة العامة لمكافحة المخدرات.',
+          en: 'Official portrait of Maj. Gen. Walid El-Sisi — former Anti-Narcotics Commander.',
+        },
+      },
+      {
+        id: 'podcast-mic-studio',
+        src: '/images/walid-podcast-2.jpg',
+        category: 'podcast',
+        position: 'object-top',
+        title: { ar: 'حوار البودكاست — كواليس الميدان', en: 'Podcast Studio — Field Stories' },
+        caption: {
+          ar: 'خلال تسجيل لقاء بودكاست يروي فيه كواليس التحريات والمواجهات الأمنية.',
+          en: 'Recording an in-depth podcast sharing behind-the-scenes field investigations.',
+        },
+      },
+      {
+        id: 'office-desk',
+        src: '/images/walid-office.jpg',
+        category: 'seminars',
+        position: 'object-top',
+        title: { ar: 'من داخل المكتب', en: 'At the Office Desk' },
+        caption: {
+          ar: 'أثناء التحضير لملفات القضايا التوعوية وأعمال الكتابة والتأليف.',
+          en: 'Preparing awareness case files and documentary writings at the desk.',
+        },
+      },
+      {
+        id: 'tv-studio-appearance',
+        src: '/images/walid-tv.jpg',
+        category: 'seminars',
+        position: 'object-top',
+        title: { ar: 'اللقاءات التلفزيونية التوعوية', en: 'Television Awareness Interview' },
+        caption: {
+          ar: 'مشاركة تلفزيونية لتفكيك حيل تجار المخدرات وتوعية الأسرة المصرية.',
+          en: 'Televised interview exposing dealer manipulation and guiding Egyptian families.',
+        },
+      },
+      {
+        id: 'mashrabia-interview',
+        src: '/images/walid-mashrabia.jpg',
+        category: 'seminars',
+        position: 'object-top',
+        title: { ar: 'لقاء خاص — الوعي الأسري', en: 'Special Interview — Family Shield' },
+        caption: {
+          ar: 'حوار إعلامي يتناول دور الأسرة كخط الدفاع الأول لحماية الأبناء.',
+          en: 'Media interview emphasizing the family as the first line of defense.',
+        },
+      },
+      {
+        id: 'podcast-neon-mic',
+        src: '/images/walid-podcast-1.webp',
+        category: 'podcast',
+        position: 'object-top',
+        title: { ar: 'بودكاست المواجهة والتوعية', en: 'Awareness Podcast Session' },
+        caption: {
+          ar: 'حديث مباشر عن الفارق بين أنواع المخدرات المستحدثة ومسارات التعافي والعلاج.',
+          en: 'Candid discussion on emerging synthetic substances and recovery pathways.',
+        },
+      },
+      {
+        id: 'press-chair',
+        src: '/images/walid-press.jpg',
+        category: 'seminars',
+        position: 'object-top',
+        title: { ar: 'تصريحات ولقاءات صحفية', en: 'Press & Media Statement' },
+        caption: {
+          ar: 'جانب من حوار صحفي حول التحديات الأمنية والوقاية المجتمعية.',
+          en: 'Press interview addressing security challenges and community prevention.',
+        },
+      },
+      {
+        id: 'storytelling-gesture',
+        src: '/images/walid-storytelling.jpg',
+        category: 'podcast',
+        position: 'object-center',
+        title: { ar: 'سرد التفاصيل الواقعية', en: 'Recounting Real Case Details' },
+        caption: {
+          ar: 'أثناء شرح تفاصيل إحدى المأموريات وكيف تقود الخيوط الصغيرة لكشف الحقيقة.',
+          en: 'Walking through a field operation and how small clues uncover the truth.',
+        },
+      },
+      {
+        id: 'documentary-interview',
+        src: '/images/walid-interview.jpg',
+        category: 'podcast',
+        position: 'object-top',
+        title: { ar: 'جلسة السرد الوثائقي', en: 'Documentary Storytelling Session' },
+        caption: {
+          ar: 'لقطة من الحوارات الوثائقية التي تستخلص العبرة الإنسانية من واقع الملفات.',
+          en: 'From the documentary interviews extracting human lessons from real case files.',
+        },
+      },
+      {
+        id: 'gaheda-episode',
+        src: '/images/walid-gaheda.jpg',
+        category: 'waqadkan',
+        position: 'object-center',
+        title: { ar: 'وقد كان — الجزء الثاني «الجاحدة»', en: 'Waqad Kan — Part 2 "Al-Gaheda"' },
+        caption: {
+          ar: 'من حلقات سلسلة «وقد كان» التي تسلط الضوء على دور الوعي الأسري والاجتماعي.',
+          en: 'From the "Waqad Kan" episode highlighting family vigilance and social awareness.',
+        },
+      },
+      {
+        id: 'wazir-case',
+        src: '/images/walid-wazir.jpg',
+        category: 'waqadkan',
+        position: 'object-center',
+        title: { ar: 'قضية إلقاء القبض على وزير وابنه', en: 'The Case of the Minister & His Son' },
+        caption: {
+          ar: 'سرد توثيقي لملفات كبرى تؤكد أن سيادة القانون تطبق على الجميع بلا استثناء.',
+          en: 'Documentary narration of high-profile cases showing equal application of the law.',
+        },
+      },
+      {
+        id: 'reflection-frame',
+        src: '/images/walid-reflection.jpg',
+        category: 'podcast',
+        position: 'object-center',
+        title: { ar: 'تأملات من واقع 30 عاماً', en: 'Reflections on 30 Years of Duty' },
+        caption: {
+          ar: 'وقفة إنسانية حول المواقف التي عاشها ضباط مكافحة المخدرات في الميدان.',
+          en: 'Human reflection on the realities faced by anti-narcotics officers on duty.',
+        },
+      },
+      {
+        id: 'archive-desk',
+        src: '/images/walid-archive.png',
+        category: 'waqadkan',
+        position: 'object-center',
+        title: { ar: 'أرشيف «وقد كان» والملفات القديمة', en: '"Waqad Kan" Case Archive' },
+        caption: {
+          ar: 'الأجواء الوثائقية لسلسلة «وقد كان» وكتاب «ماذا تفعل لو كنت مكاني؟».',
+          en: 'The documentary atmosphere behind "Waqad Kan" and "What Would You Do in My Place?".',
+        },
       },
     ],
   },
@@ -567,7 +771,7 @@ export const portfolioData = {
             en: 'Evidence-based warnings on synthetic drugs and clear guidance toward specialized treatment centers.',
           },
         ],
-        thumb: IMAGES.interview,
+        thumb: IMAGES.alexandria,
         url: 'https://www.youtube.com/@walidelsisiofficial',
       },
       {
