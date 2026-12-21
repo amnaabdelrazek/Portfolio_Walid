@@ -183,9 +183,9 @@ export default function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-12 flex-1">
                 <div className="sm:col-span-5 relative min-h-[240px] bg-dark-surface overflow-hidden group">
                   <img
-                    src={IMAGES.interview}
+                    src={IMAGES.podcast1}
                     alt={t(careerPreview.title)}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-background/50 via-transparent to-transparent" />
                 </div>
