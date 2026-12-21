@@ -64,7 +64,7 @@ export default function VisualChronicleSection() {
   };
 
   return (
-    <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+    <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
         {/* Section Header + Category Filters */}
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -83,7 +83,7 @@ export default function VisualChronicleSection() {
           <div
             role="tablist"
             aria-label="Visual Chronicle Categories"
-            className="inline-flex self-start lg:self-auto flex-wrap items-center gap-1 p-1 rounded-md bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline"
+            className="inline-flex self-start lg:self-auto flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline"
           >
             {album.categories.map((cat) => {
               const selected = activeCategory === cat.key;
@@ -134,7 +134,7 @@ export default function VisualChronicleSection() {
                 transition={{ duration: 0.32, delay: Math.min(idx * 0.04, 0.28), ease: EDITORIAL_EASE }}
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.99 }}
-                className="group text-start rounded-lg bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+                className="group text-start rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
               >
                 <div className="relative aspect-[4/3.6] w-full bg-dark-surface overflow-hidden">
                   <img

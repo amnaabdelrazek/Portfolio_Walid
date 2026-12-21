@@ -137,8 +137,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Moments of Duty & Dialogue (Interactive Visual Chronicle Section) */}
+      <VisualChronicleSection />
+
       {/* Portrait, Career & Authorship Feature */}
-      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
+      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-variant/30 dark:bg-dark-surface/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Official Portrait + Book Card */}
           <Reveal className="lg:col-span-5 flex">
@@ -231,9 +234,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-
-      {/* Moments of Duty & Dialogue (Interactive Visual Chronicle Section) */}
-      <VisualChronicleSection />
 
       {/* Creative Bento Hub: Documentary Spotlight & Reach */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-variant/50 dark:bg-dark-surface/40">
