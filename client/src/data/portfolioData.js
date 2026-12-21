@@ -37,7 +37,7 @@ export const portfolioData = {
   nav: {
     links: [
       { key: 'home', path: '/', label: { ar: 'الرئيسية', en: 'Home' } },
-      { key: 'biography', path: '/biography', label: { ar: 'السيرة والإنجازات', en: 'Biography & Achievements' } },
+      { key: 'biography', path: '/biography', label: { ar: 'المسيرة والإنجازات', en: 'Career & Achievements' } },
       { key: 'episodes', path: '/episodes', label: { ar: 'وقد كان والمنصات', en: 'Waqad Kan & Platforms' } },
       { key: 'seminars', path: '/seminars-contact', label: { ar: 'الندوات والتواصل', en: 'Seminars & Contact' } },
     ],
@@ -49,13 +49,13 @@ export const portfolioData = {
       en: 'Home | Maj. Gen. Walid El-Sisi — Waqad Kan',
     },
     badge: {
-      ar: 'نحو 30 عاماً في مكافحة المخدرات • كاتب • مقدم «وقد كان»',
-      en: '~30 Years in Anti-Narcotics • Author • Host of "Waqad Kan"',
+      ar: 'نحو 30 عاماً في مكافحة المخدرات • كاتب • صانع محتوى توعوي هادف',
+      en: '~30 Years in Anti-Narcotics • Author • Purposeful Content Creator',
     },
     heading: { ar: 'السيد اللواء وليد السيسي', en: 'Maj. Gen. Walid El-Sisi' },
     subtitle: {
-      ar: 'قيادي سابق بمكافحة المخدرات • كاتب • مقدم برنامج «وقد كان»',
-      en: 'Former Anti-Narcotics Commander • Author • Host of "Waqad Kan"',
+      ar: 'مساعد وزير الداخلية السابق • كاتب • صانع محتوى توعوي هادف',
+      en: 'Former Assistant Minister of Interior • Author • Purposeful Content Creator',
     },
     bio: {
       ar: 'قضى نحو 30 عاماً في العمل الشرطي الميداني والقيادي وملاحقة تجار المخدرات في بؤر مثل الباطنية والصعيد، ليمزج بعد تقاعده بين السرد القصصي الواقعي في برنامجه «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟»، وبين التوعية المباشرة للأسر والشباب.',
@@ -91,7 +91,7 @@ export const portfolioData = {
         ar: 'اختار كلية الشرطة متأثراً بكتاب «سنة أولى سجن» مفضلاً العمل الميداني على المحاماة، وتولّى إدارة مكافحة المخدرات في 3 محافظات بعد تخرجه بعامين فقط. اليوم يوثق كواليس التحقيقات والتخفي لـ 12 يوماً متواصلة في كتاباته وحلقاته لحماية الأسرة والشباب.',
         en: 'Inspired by the book "First Year in Prison", he chose field policing over practicing law and became Anti-Narcotics Director across 3 governorates just two years after graduation. Today he chronicles undercover operations and real case lessons to protect youth and families.',
       },
-      cta: { ar: 'اقرأ السيرة الكاملة', en: 'Read Full Biography' },
+      cta: { ar: 'اقرأ المسيرة الكاملة', en: 'Read Full Career' },
       highlights: [
         {
           icon: 'military_tech',
@@ -140,12 +140,12 @@ export const portfolioData = {
       {
         path: '/biography',
         icon: 'shield_person',
-        title: { ar: 'السيرة والمسيرة الأمنية', en: 'Biography & Security Career' },
+        title: { ar: 'المسيرة الأمنية', en: 'Security Career' },
         desc: {
           ar: 'تفاصيل نشأته المهنية، تدرجه القيادي، كتابه، وحياته الأسرية ومحطات الـ 30 عاماً في الميدان.',
           en: 'Explore his motivation, rapid leadership rise, published book, family life, and 30-year timeline.',
         },
-        cta: { ar: 'استكشف السيرة ←', en: 'Explore Biography →' },
+        cta: { ar: 'استكشف المسيرة ←', en: 'Explore Career →' },
       },
       {
         path: '/episodes',
@@ -203,8 +203,8 @@ export const portfolioData = {
         position: 'object-top',
         title: { ar: 'البورتريه الرسمي', en: 'Official Studio Portrait' },
         caption: {
-          ar: 'بورتريه رسمي للواء وليد السيسي — قيادي سابق بالإدارة العامة لمكافحة المخدرات.',
-          en: 'Official portrait of Maj. Gen. Walid El-Sisi — former Anti-Narcotics Commander.',
+          ar: 'بورتريه رسمي للواء وليد السيسي — مساعد وزير الداخلية السابق بالإدارة العامة لمكافحة المخدرات.',
+          en: 'Official portrait of Maj. Gen. Walid El-Sisi — Former Assistant Minister of Interior for Anti-Narcotics.',
         },
       },
       {
@@ -343,18 +343,20 @@ export const portfolioData = {
   },
   biography: {
     pageTitle: {
-      ar: 'السيرة والإنجازات | اللواء وليد السيسي',
-      en: 'Biography & Achievements | Maj. Gen. Walid El-Sisi',
+      ar: 'المسيرة والإنجازات | اللواء وليد السيسي',
+      en: 'Career & Achievements | Maj. Gen. Walid El-Sisi',
     },
-    kicker: { ar: 'السيرة الذاتية والمسيرة المهنية والشخصية', en: 'Biography, Career & Personal Profile' },
+    kicker: { ar: 'المسيرة المهنية والشخصية', en: 'Career & Personal Profile' },
+    readMore: { ar: 'اقرأ المزيد', en: 'Read More' },
+    readLess: { ar: 'إخفاء التفاصيل', en: 'Show Less' },
     title: { ar: 'مسيرة ضابط وكاتب في خدمة الوعي', en: 'An Officer & Author Dedicated to Awareness' },
     lead: {
       ar: 'نحو 30 عاماً من العمل الميداني في مكافحة المخدرات تتحول إلى سرد وثائقي ورسالة لحماية الأسرة والشباب',
       en: 'Nearly 30 years of frontline anti-narcotics command transformed into documentary storytelling to protect youth and families',
     },
     text: {
-      ar: 'اختار اللواء وليد السيسي الالتحاق بكلية الشرطة متأثراً بقراءة كتاب «سنة أولى سجن»، مفضّلاً العمل الميداني المباشر على العمل بالمحاماة. وبعد تخرجه بعامين فقط، عُيّن مديراً لمكافحة المخدرات في 3 محافظات، وقضى نحو 30 عاماً في قيادة المأموريات وكشف بؤر الإجرام في الباطنية والصعيد. وبعد التقاعد، مزج خبرته الميدانية بالتوعية المجتمعية عبر برنامجه «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»، مستمداً حرصه التوعوي من كونه زوجاً وأباً لثلاثة أبناء.',
-      en: 'Inspired by the classic book "First Year in Prison", Maj. Gen. Walid El-Sisi chose the Police Academy over a career in law. Just two years after graduation, he was appointed Anti-Narcotics Director across three governorates, spending nearly 30 years leading undercover missions and major raids in hotspots such as Al-Batiniya and Upper Egypt. Since retiring, he channels this lived experience into public awareness through his series "Waqad Kan", his book "What Would You Do in My Place?", and open seminars — grounded in his perspective as a husband and father of three.',
+      ar: 'اختار اللواء وليد السيسي الالتحاق بكلية الشرطة متأثراً بقراءة كتاب «سنة أولى سجن»، مفضّلاً العمل الميداني المباشر على العمل بالمحاماة. وبعد تخرجه بعامين فقط، عُيّن مديراً لمكافحة المخدرات في 3 محافظات، وقضى نحو 30 عاماً في قيادة المأموريات وكشف بؤر الإجرام في الباطنية والصعيد حتى وصل لمنصب مساعد وزير الداخلية. وبعد التقاعد، مزج خبرته الميدانية بالتوعية المجتمعية كصانع محتوى توعوي هادف عبر سلسلة «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»، مستمداً حرصه التوعوي من كونه زوجاً وأباً لثلاثة أبناء.',
+      en: 'Inspired by the classic book "First Year in Prison", Maj. Gen. Walid El-Sisi chose the Police Academy over a career in law. Just two years after graduation, he was appointed Anti-Narcotics Director across three governorates, serving nearly 30 years in field missions in Al-Batiniya and Upper Egypt and rising to Assistant Minister of Interior. Since retiring, he channels this lived experience into purposeful awareness content via "Waqad Kan", his book "What Would You Do in My Place?", and open seminars — grounded in his perspective as a husband and father of three.',
     },
     quote: {
       ar: 'الهدف من سرد الجريمة ليس الإثارة، بل كشف نهايتها المأساوية وبناء درع وعي يحمي شبابنا وأسرنا قبل الوقوع في الفخ.',
@@ -368,13 +370,21 @@ export const portfolioData = {
           ar: 'التحق بكلية الشرطة متأثراً بكتاب «سنة أولى سجن»، وفضّل مواجهة الجريمة في الميدان على العمل في المحاماة.',
           en: 'Entered the Police Academy inspired by the book "First Year in Prison", choosing field service over practicing law.',
         },
+        more: {
+          ar: 'منذ سنوات شبابه الأولى كان شغوفاً بفهم دوافع الجريمة وحماية المجتمع من الداخل. ورغم أن العمل بالمحاماة كان متاحاً أمامه، إلا أن قراءة كتاب «سنة أولى سجن» غيّرت مساره بالكامل؛ فرأى أن مكانه الحقيقي في الشارع والميدان لمواجهة تجار السموم وحماية الأسر قبل أن تصل القضايا إلى ساحات المحاكم.',
+          en: 'From his early youth, he wanted to understand criminal psychology and protect society from within. Although a legal career was open to him, reading "First Year in Prison" reshaped his path—convincing him that his place was on the frontlines preventing harm before cases ever reached courtrooms.',
+        },
       },
       {
         icon: 'workspace_premium',
         title: { ar: 'تدرج قيادي مبكر', en: 'Early Command' },
         desc: {
-          ar: 'عُيّن مديراً لمكافحة المخدرات في 3 محافظات بعد تخرجه بعامين فقط، وقضى نحو 30 عاماً في العمل الشرطي الميداني والقيادي.',
-          en: 'Appointed Anti-Narcotics Director across 3 governorates just 2 years after graduation, serving ~30 years in field & command roles.',
+          ar: 'عُيّن مديراً لمكافحة المخدرات في 3 محافظات بعد تخرجه بعامين فقط، وقضى نحو 30 عاماً حتى منصب مساعد وزير الداخلية.',
+          en: 'Appointed Anti-Narcotics Director across 3 governorates just 2 years after graduation, serving ~30 years up to Assistant Minister of Interior.',
+        },
+        more: {
+          ar: 'بفضل التزامه وانضباطه وقدرته على قراءة التحريات بدقة، نال ثقة القيادات في وقت قياسي ليتولى ملفات مكافحة المخدرات في 3 محافظات وهو لا يزال ضابطاً شاباً. وعلى مدار ثلاثة عقود قاد عشرات المأموريات الحساسة، متنقلاً بين أخطر البؤر الإجرامية في الباطنية والصعيد حتى تدرج إلى رتبة اللواء ومساعد وزير الداخلية.',
+          en: 'Through discipline and sharp investigative instincts, he earned leadership trust early—taking charge of anti-narcotics across three governorates just two years out of the academy. Over three decades he led critical operations across Egypt’s toughest hotspots, rising to Major General and Assistant Minister of Interior.',
         },
       },
       {
@@ -384,6 +394,10 @@ export const portfolioData = {
           ar: 'أصدر كتاب «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل» موثقاً كواليس التحقيقات وعقلية المجرمين والضباط.',
           en: 'Authored "What Would You Do in My Place? Untold Stories", documenting investigation rooms and the mindset of officers and offenders.',
         },
+        more: {
+          ar: 'يضع الكتاب القارئ مباشرة داخل مقعد الضابط لحظة اتخاذ القرار المصيري: بين المعلومة الاستخباراتية، وحياة الأبرياء، ومواجهة خصم يملك كل أساليب الخداع. يسرد فيه اللواء وليد السيسي ملفات حقيقية لم تُنشر من قبل، موضحاً كيف يفكر المجرم وكيف يتعامل ضابط المكافحة بعقل هادئ وإنسانية في أصعب اللحظات.',
+          en: 'The book places the reader in the officer’s shoes at the exact moment of a life-or-death decision—balancing intelligence, civilian safety, and deceptive adversaries. It unveils previously unpublished case files showing both criminal psychology and the calm humanity required in field command.',
+        },
       },
       {
         icon: 'home',
@@ -391,6 +405,10 @@ export const portfolioData = {
         desc: {
           ar: 'متزوج ولديه 3 أبناء؛ وهو ما يمنح حديثه للآباء والأمهات حول حماية الأبناء بُعداً إنسانياً صادقاً.',
           en: 'Married and father of three children, bringing authentic parental empathy to his family protection talks.',
+        },
+        more: {
+          ar: 'كأب لثلاثة أبناء، يؤمن أن المواجهة الأمنية وحدها لا تكفي بدون بيت واعٍ وأسرة قريبة من أبنائها. لذلك يركز في كل لقاءاته على علامات الخطر المبكرة داخل البيت، وكيفية احتواء الشاب دون عنف أو وصمة، مؤكداً أن الحوار الأسري الدافئ هو خط الدفاع الأول والأقوى ضد حيل التجار.',
+          en: 'As a father of three, he believes enforcement alone cannot succeed without attentive parenting. In every talk, he helps parents recognize early warning signs and support their children with dialogue rather than stigma, emphasizing that a strong family is the first and most effective shield.',
         },
       },
     ],
@@ -405,8 +423,12 @@ export const portfolioData = {
         image: IMAGES.interview,
         title: { ar: 'كواليس التخفي والمطاردات', en: 'Undercover Infiltration & Raids' },
         desc: {
-          ar: 'يروي كيف يتنكر ضابط المكافحة للاندماج مع كبار التجار وكسب ثقتهم دون كشف هويته — مثل مرافقته لأحد التجار 12 يوماً متواصلة لجمع المعلومات — وكواليس مداهمات الباطنية والصعيد.',
-          en: 'Revealing how undercover officers embed with major traffickers—including spending 12 consecutive days alongside a dealer to gather intelligence—and leading raids in Al-Batiniya and Upper Egypt.',
+          ar: 'يروي كيف يتنكر ضابط المكافحة للاندماج مع كبار التجار وكسب ثقتهم دون كشف هويته — مثل مرافقته لأحد التجار 12 يوماً متواصلة لجمع المعلومات.',
+          en: 'Revealing how undercover officers embed with major traffickers—including spending 12 consecutive days alongside a dealer to gather intelligence.',
+        },
+        more: {
+          ar: 'في مأموريات التخفي، أي زلة لسان أو ارتباك قد يكلف الضابط حياته. يحكي اللواء وليد السيسي كيف قضى 12 يوماً متواصلة مرافقاً لأحد أخطر التجار متنكراً لكسب ثقته الكاملة ورصد مسارات التهريب والمخازن السرية، إلى جانب كواليس المداهمات الكبرى في الباطنية ومناطق الصعيد الجبلية مثل «مطاريد الجبل» و«عزبة الخنازير الشرسة».',
+          en: 'In undercover work, a single slip can be fatal. Maj. Gen. Walid El-Sisi recounts spending 12 straight days undercover beside a major trafficker to map smuggling routes and hidden stashes, alongside dramatic raids in Al-Batiniya and Upper Egypt’s mountain terrain such as "Fugitives of the Mountain" and "The Fierce Hamlet".',
         },
       },
       {
@@ -414,8 +436,12 @@ export const portfolioData = {
         image: IMAGES.archive,
         title: { ar: 'قصص إنسانية وصادمة', en: 'Human & Sobering Case Files' },
         desc: {
-          ar: 'يسرد حكايات سقوط أشخاص عاديين وطلاب في فخ الإدمان أو الاتجار، مثل «فاروق والراقصة زوبا»، و«الفتاة الهولندية شمس» التي كشفت ثغرة استغلال الأدوية المتاحة، و«أسطورة البس في الصعيد» و«الكفيف والشيطانة الصغيرة».',
-          en: 'Chronicling how ordinary people and students fall into addiction or trafficking: "Farouk & Dancer Zoba", "Shams the Dutch Girl" exposing OTC pharmaceutical loopholes, "Legend of Al-Bess", and "The Blind Man & The Little Devil".',
+          ar: 'يسرد حكايات سقوط أشخاص عاديين وطلاب في فخ الإدمان أو الاتجار، مثل «فاروق والراقصة زوبا»، و«الفتاة الهولندية شمس»، و«أسطورة البس في الصعيد».',
+          en: 'Chronicling how ordinary people and students fall into addiction or trafficking: "Farouk & Dancer Zoba", "Shams the Dutch Girl", and "Legend of Al-Bess".',
+        },
+        more: {
+          ar: 'من أشهر هذه الملفات قصة «الفتاة الهولندية شمس» التي كشفت ثغرة استغلال بعض الأدوية المتاحة في الصيدليات لتصنيع مواد مخدرة، وقصة «فاروق والراقصة زوبا» التي ترصد كيف يبدأ الاستدراج بخطوة عابرة وينتهي بانهيار حياة كاملة، وحكاية «الكفيف والشيطانة الصغيرة» و«الجاحدة»، لتكون كل قصة جرس إنذار للشباب والأهالي.',
+          en: 'Notable files include "Shams the Dutch Girl", which uncovered how legal OTC pharmaceuticals were exploited to synthesize narcotics; "Farouk & Dancer Zoba", showing how casual temptation spirals into ruin; and "The Blind Man & The Little Devil"—each serving as a wake-up call for youth and parents.',
         },
       },
       {
@@ -425,6 +451,10 @@ export const portfolioData = {
         desc: {
           ar: 'يسلط الضوء على تضحيات ضباط وأفراد مكافحة المخدرات ومواقفهم الإنسانية مع الضحايا والمتهمين، مؤكداً أن إنقاذ شاب من الإدمان يوازي أخطر المأموريات.',
           en: 'Highlighting the sacrifices and compassion of anti-narcotics officers toward victims and families, affirming that saving one youth equals the toughest operation.',
+        },
+        more: {
+          ar: 'خلف البدلة الرسمية، يعيش الضباط مواقف إنسانية مؤثرة مع أمهات مكلومات وشباب وقعوا ضحية رفقاء السوء أو خدع التجار. يستحضر اللواء وليد السيسي مواقف زملائه الأبطال مثل «الرائد بطه»، موضحاً أن رجال المكافحة يواجهون الموت يومياً لحماية بيوت الناس، وأن أجمل لحظة في الخدمة هي رؤية شاب متعافٍ يعود لحياته الطبيعية.',
+          en: 'Behind the uniform, officers witness heartbreaking moments with grieving mothers and misled youths. Recalling heroes like "Major Batta", Maj. Gen. Walid El-Sisi shares how officers risk their lives daily to safeguard families—and how witnessing one young person recover makes every sacrifice worthwhile.',
         },
       },
     ],
@@ -436,7 +466,7 @@ export const portfolioData = {
     gallery: [
       {
         src: '/images/walid-portrait.jpg',
-        caption: { ar: 'بورتريه رسمي — برنامج «وقد كان»', en: 'Official Portrait — "Waqad Kan"' },
+        caption: { ar: 'بورتريه رسمي — مساعد وزير الداخلية السابق', en: 'Official Portrait — Former Assistant Minister' },
       },
       {
         src: '/images/walid-office.jpg',
@@ -464,6 +494,10 @@ export const portfolioData = {
           ar: 'تأثر بقراءة كتاب «سنة أولى سجن» فاختار كلية الشرطة والعمل الميداني على العمل في المحاماة.',
           en: 'Moved by the book "First Year in Prison", he chose frontline policing at the Police Academy over practicing law.',
         },
+        more: {
+          ar: 'كانت هذه القراءة بمثابة الشرارة التي حددت بوصلته المهنية؛ إذ أدرك أن الوقاية الميدانية وملاحقة مصادر السموم هي المعركة الأهم لحماية مستقبل الشباب، فالتحق بكلية الشرطة وتخرّج فيها مستعداً للعمل الميداني الشاق.',
+          en: 'That single book became the turning point of his life—convincing him that frontline prevention and dismantling trafficking sources was the most vital way to protect young lives.',
+        },
       },
       {
         period: { ar: 'بعد عامين من التخرج', en: '2 Years Post-Graduation' },
@@ -472,13 +506,21 @@ export const portfolioData = {
           ar: 'تدرج قيادي مبكر تولّى خلاله إدارة ملفات مكافحة المخدرات في ثلاث محافظات بكفاءة وانضباط ميداني.',
           en: 'Earned early command leading counter-narcotics directorates across three Egyptian governorates.',
         },
+        more: {
+          ar: 'رغم حداثة تخرجه آنذاك، أثبت قدرة استثنائية على إدارة المصادر وبناء خطط الضبط المحكمة، ما أهّله لتولّي المسؤولية القيادية في ثلاث محافظات متتالية ووضع بصمة واضحة في تجفيف منابع الترويج.',
+          en: 'Despite being newly commissioned, his precision in managing informants and planning complex raids earned him early leadership across three governorates, leaving a lasting impact on curbing local trafficking.',
+        },
       },
       {
         period: { ar: '30 عاماً في الميدان', en: '30 Years of Field Operations' },
-        title: { ar: 'مأموريات التخفي ومداهمات الباطنية والصعيد', en: 'Undercover Missions & Raids in Al-Batiniya & Upper Egypt' },
+        title: { ar: 'مأموريات التخفي والوصول لمنصب مساعد وزير الداخلية', en: 'Undercover Missions & Rising to Assistant Minister of Interior' },
         desc: {
-          ar: 'مهام تخفٍ دقيقة — وصلت إلى مرافقة أحد كبار التجار 12 يوماً متواصلة — وإسقاط شبكات وبؤر إجرامية شديدة الخطورة.',
-          en: 'Executed high-risk undercover infiltrations—including a 12-day continuous operation—dismantling major trafficking hubs.',
+          ar: 'مهام تخفٍ دقيقة — وصلت إلى مرافقة أحد كبار التجار 12 يوماً متواصلة — وإسقاط بؤر إجرامية في الباطنية والصعيد.',
+          en: 'Executed high-risk undercover infiltrations—including a 12-day continuous operation—dismantling major hubs in Al-Batiniya & Upper Egypt.',
+        },
+        more: {
+          ar: 'تنوعت هذه المسيرة بين اقتحام أوكار السلاح والمخدرات في الجبال، وعمليات الاختراق السرية التي تطلبت شجاعة وثباتاً انفعالياً عالياً، وتُوجت بتقليده منصب مساعد وزير الداخلية تقديراً لعطائه الطويل وانضباطه.',
+          en: 'Spanning desert mountain raids and long undercover infiltrations requiring extraordinary composure, these three decades culminated in his appointment as Assistant Minister of Interior in recognition of his service.',
         },
       },
       {
@@ -488,13 +530,21 @@ export const portfolioData = {
           ar: 'توثيق قضايا بوليسية واقعية وكواليس غرف التحقيق وعقلية كل من الضابط والمجرم في عمل أدبي توعوي.',
           en: 'Captured untold real police files, interrogation dynamics, and criminal psychology in book form.',
         },
+        more: {
+          ar: 'حظي الكتاب باهتمام واسع من القراء والشباب لأن أسلوبه يتجاوز السرد البوليسي التقليدي إلى طرح تساؤلات إنسانية وأخلاقية حول الاختيار والمسؤولية، وكيف يمكن لمعلومة صغيرة أو قرار لحظي أن ينقذ إنساناً أو يدمّر مستقبلاً.',
+          en: 'Widely welcomed by readers and youth alike, the book goes beyond conventional crime storytelling to examine human choices, moral responsibility, and how a single decision can save or shatter a life.',
+        },
       },
       {
         period: { ar: 'الإعلام والندوات التوعوية', en: 'Media & Nationwide Seminars' },
-        title: { ar: 'إطلاق برنامج «وقد كان» وجولات الجامعات والنقابات', en: 'Launching "Waqad Kan" & University/Syndicate Seminars' },
+        title: { ar: 'صناعة محتوى توعوي هادف وجولات الجامعات والنقابات', en: 'Purposeful Content Creation & University/Syndicate Seminars' },
         desc: {
-          ar: 'الوصول لملايين المشاهدين عبر «وقد كان» وعقد لقاءات مفتوحة في مكتبة الإسكندرية وجامعات الزقازيق وبني سويف ونادي مدينتي ونقابة المحامين بقنا.',
-          en: 'Reaching millions via "Waqad Kan" alongside live seminars at Bibliotheca Alexandrina, Zagazig & Beni Suef Universities, Madinaty Club, and Qena Bar Association.',
+          ar: 'الوصول لملايين المشاهدين بمحتوى وثائقي هادف وعقد لقاءات مفتوحة في مكتبة الإسكندرية وجامعات الزقازيق وبني سويف ونادي مدينتي ونقابة المحامين بقنا.',
+          en: 'Reaching millions with purposeful documentary content alongside live seminars at Bibliotheca Alexandrina, Zagazig & Beni Suef Universities, Madinaty Club, and Qena Bar Association.',
+        },
+        more: {
+          ar: 'تستمر هذه الرسالة اليوم عبر سلسلة «وقد كان» ومختلف المنصات الرقمية والندوات المفتوحة، لتفكيك حيل تجار المخدرات المستحدثة (مثل الآيس والكبتاجون والترامادول)، ومواجهة الشائعات، وتوجيه الأسر والشباب إلى طرق التعافي السليمة.',
+          en: 'Today this mission continues through "Waqad Kan", digital platforms, and live university talks—dismantling dealer tricks around synthetic drugs (Ice, Captagon, Tramadol), countering myths, and guiding families toward safe recovery.',
         },
       },
     ],

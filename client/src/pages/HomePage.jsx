@@ -48,20 +48,20 @@ export default function HomePage() {
 
         {/* Minimal Centered Cover Content */}
         <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center flex flex-col items-center gap-5 sm:gap-6">
-          {/* Official Business Management Eyebrow */}
+          {/* Official Business Management Title (2 steps below h1 scale) */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1D1713]/75 backdrop-blur-sm border border-dark-primary/45"
+            className="inline-flex items-center justify-center gap-2.5 px-2"
           >
             <span
-              className="material-symbols-outlined text-dark-primary text-title-md"
+              className="material-symbols-outlined text-dark-primary text-headline-md sm:text-headline-lg shrink-0"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >
               verified
             </span>
-            <span className="font-label text-label-sm sm:text-label-lg text-dark-primary">
+            <span className="font-headline text-[20px] leading-[30px] sm:text-[26px] sm:leading-[36px] lg:text-[32px] lg:leading-[42px] font-bold text-dark-primary text-balance">
               {t(officialBanner.kicker)}
             </span>
           </motion.div>
@@ -71,7 +71,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
-            className="font-display text-[34px] leading-[44px] sm:text-display-lg lg:text-[54px] lg:leading-[66px] font-extrabold text-[#F2E2D9] text-balance"
+            className="font-display text-[34px] leading-[44px] sm:text-[46px] sm:leading-[56px] lg:text-[54px] lg:leading-[66px] font-extrabold text-[#F2E2D9] text-balance"
           >
             {t(home.heading)}
           </motion.h1>
