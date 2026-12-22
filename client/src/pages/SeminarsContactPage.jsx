@@ -22,10 +22,11 @@ export default function SeminarsContactPage() {
   const [formState, setFormState] = useState({
     fullName: '',
     contactInfo: '',
-    purpose: 'general',
+    purpose: '',
     message: '',
   });
-  const [status, setStatus] = useState({ type: 'idle', text: '' });
+  const [errorMsg, setErrorMsg] = useState('');
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -41,6 +42,15 @@ export default function SeminarsContactPage() {
     }
   }, [location.hash]);
 
+  useEffect(() => {
+    if (!showSuccessPopup) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setShowSuccessPopup(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showSuccessPopup]);
+
   const handleChange = (field) => (e) => {
     setFormState((prev) => ({ ...prev, [field]: e.target.value }));
   };
@@ -48,7 +58,7 @@ export default function SeminarsContactPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    setStatus({ type: 'idle', text: '' });
+    setErrorMsg('');
 
     try {
       const res = await fetch('/api/contact', {
@@ -62,13 +72,10 @@ export default function SeminarsContactPage() {
         throw new Error(payload.error || t(contact.toastError));
       }
 
-      setStatus({ type: 'success', text: t(contact.toastSuccess) });
-      setFormState({ fullName: '', contactInfo: '', purpose: 'general', message: '' });
-      setTimeout(() => {
-        setStatus((prev) => (prev.type === 'success' ? { type: 'idle', text: '' } : prev));
-      }, 6000);
+      setFormState({ fullName: '', contactInfo: '', purpose: '', message: '' });
+      setShowSuccessPopup(true);
     } catch (err) {
-      setStatus({ type: 'error', text: err.message || t(contact.toastError) });
+      setErrorMsg(err.message || t(contact.toastError));
     } finally {
       setSubmitting(false);
     }
@@ -166,7 +173,7 @@ export default function SeminarsContactPage() {
                     <img
                       src={seminar.thumb}
                       alt={t(seminar.title)}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                      className={`w-full h-full object-cover ${seminar.position || 'object-top'} transition-transform duration-500 ease-out group-hover:scale-105`}
                     />
                   </div>
                   <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
@@ -241,7 +248,7 @@ export default function SeminarsContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                      {t(contact.fullName.label)}
+                      {t(contact.fullName.label)} <span className="text-crimson dark:text-dark-primary">*</span>
                     </span>
                     <input
                       type="text"
@@ -256,29 +263,37 @@ export default function SeminarsContactPage() {
 
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                      {t(contact.contactInfo.label)}
+                      {t(contact.contactInfo.label)} <span className="text-crimson dark:text-dark-primary">*</span>
                     </span>
                     <input
-                      type="text"
+                      type="tel"
+                      inputMode="tel"
                       required
-                      minLength={4}
+                      minLength={8}
+                      maxLength={20}
+                      pattern="[\d\s+\-()]{8,20}"
+                      dir="ltr"
                       value={formState.contactInfo}
                       onChange={handleChange('contactInfo')}
                       placeholder={t(contact.contactInfo.placeholder)}
-                      className="w-full px-4 py-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none transition-colors duration-state-change"
+                      className="w-full px-4 py-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md text-start focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none transition-colors duration-state-change"
                     />
                   </label>
                 </div>
 
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                    {t(contact.purpose.label)}
+                    {t(contact.purpose.label)} <span className="text-crimson dark:text-dark-primary">*</span>
                   </span>
                   <select
+                    required
                     value={formState.purpose}
                     onChange={handleChange('purpose')}
                     className="w-full px-4 py-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none transition-colors duration-state-change"
                   >
+                    <option value="" disabled>
+                      {t(contact.purpose.placeholder)}
+                    </option>
                     {contact.purpose.options.map((opt) => (
                       <option key={opt.value} value={opt.value}>
                         {t(opt.label)}
@@ -289,7 +304,7 @@ export default function SeminarsContactPage() {
 
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                    {t(contact.message.label)}
+                    {t(contact.message.label)} <span className="text-crimson dark:text-dark-primary">*</span>
                   </span>
                   <textarea
                     rows={4}
@@ -320,32 +335,20 @@ export default function SeminarsContactPage() {
               </form>
 
               <AnimatePresence>
-                {status.type !== 'idle' && (
+                {errorMsg && (
                   <motion.div
-                    role="status"
-                    aria-live="polite"
+                    role="alert"
                     initial={{ opacity: 0, y: 10, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.98 }}
                     transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-                    className={`mt-6 p-4 rounded-md border flex items-center gap-3 ${
-                      status.type === 'success'
-                        ? 'bg-light-surface-variant dark:bg-dark-surface-variant border-light-primary dark:border-dark-primary'
-                        : 'bg-crimson/10 border-crimson'
-                    }`}
+                    className="mt-6 p-4 rounded-md border border-crimson bg-crimson/10 flex items-center gap-3"
                   >
-                    <span
-                      className={`material-symbols-outlined text-title-lg ${
-                        status.type === 'success'
-                          ? 'text-light-primary-ink dark:text-dark-primary-ink'
-                          : 'text-crimson dark:text-on-crimson'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {status.type === 'success' ? 'check_circle' : 'error'}
+                    <span className="material-symbols-outlined text-title-lg text-crimson dark:text-on-crimson" aria-hidden="true">
+                      error
                     </span>
                     <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                      {status.text}
+                      {errorMsg}
                     </p>
                   </motion.div>
                 )}
@@ -354,6 +357,62 @@ export default function SeminarsContactPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Success Confirmation Popup Modal */}
+      <AnimatePresence>
+        {showSuccessPopup && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setShowSuccessPopup(false)}
+            className="fixed inset-0 z-50 bg-[#14100D]/80 backdrop-blur-sm flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-popup-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 10 }}
+              transition={{ duration: 0.26, ease: EDITORIAL_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-xl bg-light-surface dark:bg-dark-surface border border-light-primary/50 dark:border-dark-primary/50 p-6 sm:p-8 shadow-2xl text-center flex flex-col items-center gap-4"
+            >
+              <div className="w-14 h-14 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant border border-light-primary/40 dark:border-dark-primary/40 flex items-center justify-center">
+                <span
+                  className="material-symbols-outlined text-headline-lg text-light-primary-ink dark:text-dark-primary-ink"
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  check_circle
+                </span>
+              </div>
+
+              <h3
+                id="contact-popup-title"
+                className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                {t(contact.popupTitle)}
+              </h3>
+
+              <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                {t(contact.toastSuccess)}
+              </p>
+
+              <div className="pt-2 w-full">
+                <MotionButton
+                  type="button"
+                  onClick={() => setShowSuccessPopup(false)}
+                  className="w-full py-3 px-6 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity"
+                >
+                  {t(contact.popupConfirm)}
+                </MotionButton>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </PageTransition>
   );
 }

@@ -771,39 +771,68 @@ export const portfolioData = {
     ],
     venuesLabel: { ar: 'أبرز محطات الندوات:', en: 'Featured Venues:' },
     venues: [
+      { ar: 'سلطنة عُمان — نادي الجالية المصرية', en: 'Sultanate of Oman — Egyptian Community Club' },
       { ar: 'مكتبة الإسكندرية', en: 'Bibliotheca Alexandrina' },
+      { ar: 'نادي الجزيرة', en: 'Gezira Sporting Club' },
+      { ar: 'نادي مدينتي', en: 'Madinaty Club' },
       { ar: 'جامعة الزقازيق', en: 'Zagazig University' },
       { ar: 'جامعة بني سويف', en: 'Beni Suef University' },
+      { ar: 'جامعة مصر للعلوم والتكنولوجيا', en: 'Misr University for Science & Technology' },
+      { ar: 'جامعة المدينة بالقاهرة', en: 'City University of Cairo' },
       { ar: 'نقابة المحامين بقنا', en: 'Qena Bar Association' },
-      { ar: 'نادي مدينتي', en: 'Madinaty Club' },
+      { ar: 'اتحاد شباب الأقصر', en: 'Luxor Youth Union' },
     ],
-    watchLabel: { ar: 'شاهد مقتطفات الندوات', en: 'Watch Seminar Highlights' },
+    watchLabel: { ar: 'شاهد الندوة على يوتيوب', en: 'Watch Seminar on YouTube' },
     seminars: [
       {
-        id: 'universities-cultural-tour',
-        location: { ar: 'مكتبة الإسكندرية • الزقازيق • بني سويف • مدينتي', en: 'Alexandria Library • Zagazig • Beni Suef • Madinaty' },
-        date: { ar: 'جولات توعوية مستمرة', en: 'Ongoing Awareness Tour' },
+        id: 'oman-community-2026',
+        location: { ar: 'سلطنة عُمان — نادي الجالية المصرية', en: 'Sultanate of Oman — Egyptian Community Club' },
+        date: { ar: '12 أكتوبر 2026 • 1:39:03', en: 'Oct 12, 2026 • 1:39:03' },
+        position: 'object-center',
         title: {
-          ar: 'لقاءات الجامعات والمراكز الثقافية — حماية الشباب وكشف حيل الاستدراج',
-          en: 'University & Cultural Center Talks — Youth Protection & Dealer Tactics',
+          ar: 'لقاء اللواء وليد السيسي مع الجالية المصرية في سلطنة عُمان',
+          en: 'Maj. Gen. Walid El-Sisi Meeting with the Egyptian Community in Oman',
         },
         takeaways: [
           {
-            ar: 'حوارات مفتوحة مع طلاب جامعتي الزقازيق وبني سويف ورواد مكتبة الإسكندرية ونادي مدينتي.',
-            en: 'Open Q&A sessions with students at Zagazig and Beni Suef Universities, Bibliotheca Alexandrina, and Madinaty Club.',
+            ar: 'أولى ندوات اللواء وليد السيسي للجالية المصرية في سلطنة عُمان، مع تكريم رسمي من نادي الجالية لجهوده الوطنية والتوعوية.',
+            en: 'First seminar with the Egyptian community in Oman, accompanied by an official honor from the community club.',
           },
           {
-            ar: 'تحذير علمي وميداني من مخاطر الآيس والكبتاجون والترامادول وتوضيح مسارات التعافي السرية والمجانية.',
-            en: 'Evidence-based warnings on synthetic drugs and clear guidance toward specialized treatment centers.',
+            ar: 'حوار موسّع حول سبل حماية الشباب والأسر من مخاطر المخدرات المستحدثة ودور التوعية المبكرة.',
+            en: 'In-depth dialogue on safeguarding expatriate youth and families against synthetic drugs and early prevention.',
+          },
+        ],
+        thumb: 'https://i.ytimg.com/vi/XGnrky6Pa64/maxresdefault.jpg',
+        url: 'https://youtu.be/XGnrky6Pa64?si=ZTJ42nYPNg6qPmD2',
+      },
+      {
+        id: 'bibliotheca-alexandrina-2026',
+        location: { ar: 'مكتبة الإسكندرية', en: 'Bibliotheca Alexandrina' },
+        date: { ar: '7 سبتمبر 2026 • 1:33:13', en: 'Sep 7, 2026 • 1:33:13' },
+        position: 'object-top',
+        title: {
+          ar: 'لقاء مفتوح مع اللواء وليد السيسي في مكتبة الإسكندرية',
+          en: 'Open Talk with Maj. Gen. Walid El-Sisi at Bibliotheca Alexandrina',
+        },
+        takeaways: [
+          {
+            ar: 'لقاء جماهيري مفتوح في مكتبة الإسكندرية يناقش كواليس مكافحة المخدرات وبناء وعي الشباب والأسرة.',
+            en: 'Open public lecture at Bibliotheca Alexandrina covering anti-narcotics realities and youth awareness.',
+          },
+          {
+            ar: 'تفكيك الأساليب النفسية لاستدراج الشباب والتحذير من المواد المستحدثة وتوجيه الأسر لمسارات التعافي.',
+            en: 'Breaking down psychological recruitment tactics, warning against synthetic substances, and guiding families toward recovery.',
           },
         ],
         thumb: IMAGES.alexandria,
-        url: 'https://www.youtube.com/@walidelsisiofficial',
+        url: 'https://youtu.be/95S_UFQpnZ4?si=vYS9M2Vey0VmzylI',
       },
       {
         id: 'qena-bar-2025',
         location: { ar: 'قنا - نقابة المحامين', en: 'Qena — Bar Association' },
         date: { ar: '2025', en: '2025' },
+        position: 'object-top',
         title: {
           ar: 'ندوة نقابة المحامين بقنا — مخاطر المخدرات المستحدثة',
           en: 'Qena Bar Association Seminar — Dangers of Synthetic Drugs',
@@ -818,7 +847,7 @@ export const portfolioData = {
             en: 'The role of families and legal institutions in early prevention and countering online distribution.',
           },
         ],
-        thumb: IMAGES.seminarQena,
+        thumb: IMAGES.press,
         url: 'https://www.youtube.com/@walidelsisiofficial',
       },
     ],
@@ -833,11 +862,12 @@ export const portfolioData = {
         placeholder: { ar: 'أدخل اسمك الكامل', en: 'Enter your full name' },
       },
       contactInfo: {
-        label: { ar: 'البريد الإلكتروني أو رقم الهاتف', en: 'Email or Phone Number' },
-        placeholder: { ar: 'example@domain.com / 01xxxxxxxxx', en: 'you@example.com or phone number' },
+        label: { ar: 'رقم الهاتف', en: 'Phone Number' },
+        placeholder: { ar: '01xxxxxxxxx', en: '+20 1xxxxxxxxx' },
       },
       purpose: {
         label: { ar: 'غرض التواصل', en: 'Purpose of Contact' },
+        placeholder: { ar: 'اختر غرض التواصل', en: 'Select purpose of contact' },
         options: [
           { value: 'general', label: { ar: 'استفسار عام', en: 'General Inquiry' } },
           {
@@ -858,13 +888,18 @@ export const portfolioData = {
       },
       submit: { ar: 'إرسال الرسالة', en: 'Send Message' },
       submitting: { ar: 'جارٍ الإرسال...', en: 'Sending...' },
-      toastSuccess: {
-        ar: 'تم استلام رسالتكم بنجاح وحفظها في قاعدة البيانات. شكراً لتواصلكم الكريم.',
-        en: 'Your message has been received and saved successfully. Thank you for reaching out.',
+      popupTitle: {
+        ar: 'تم استلام رسالتك بنجاح',
+        en: 'Message Received Successfully',
       },
+      toastSuccess: {
+        ar: 'تم استلام رسالتكم بنجاح، وسيتم التواصل معكم في أقرب وقت ممكن. شكراً لتواصلكم الكريم.',
+        en: 'Your message has been received and saved successfully. Our team will contact you shortly.',
+      },
+      popupConfirm: { ar: 'حسناً', en: 'OK' },
       toastError: {
-        ar: 'تعذر إرسال الرسالة. يرجى التحقق من البيانات والمحاولة مرة أخرى.',
-        en: 'Could not send message. Please check your input and try again.',
+        ar: 'تعذر إرسال الرسالة. يرجى التحقق من رقم الهاتف وجميع الحقول المطلوبة والمحاولة مرة أخرى.',
+        en: 'Could not send message. Please verify your phone number and all required fields and try again.',
       },
     },
   },
