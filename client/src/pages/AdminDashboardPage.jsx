@@ -8,6 +8,7 @@ import {
   EDITORIAL_EASE,
   BUTTON_SPRING,
 } from '../components/MotionPrimitives';
+import AdminChronicleManager from '../components/AdminChronicleManager';
 
 const STORAGE_KEY = 'walid_admin_key';
 
@@ -63,8 +64,10 @@ const COPY = {
     ar: 'أضف متغير البيئة ADMIN_SECRET في إعدادات Vercel (Environment Variables) أو في ملف .env المحلي ثم أعد المحاولة.',
     en: 'Add ADMIN_SECRET in Vercel Environment Variables or local .env, then try again.',
   },
-  dashboardKicker: { ar: 'إدارة التواصل والندوات', en: 'Communication Management' },
-  dashboardTitle: { ar: 'لوحة متابعة الطلبات', en: 'Requests Management' },
+  dashboardKicker: { ar: 'إدارة المحتوى والتواصل', en: 'Content & Requests Console' },
+  dashboardTitle: { ar: 'لوحة التحكم والإدارة', en: 'Admin Dashboard' },
+  tabRequests: { ar: 'طلبات التواصل', en: 'Contact Requests' },
+  tabChronicle: { ar: 'كروت الرئيسية واللينكات', en: 'Home Cards & Links' },
   refresh: { ar: 'تحديث', en: 'Refresh' },
   exportCsv: { ar: 'تصدير CSV', en: 'Export CSV' },
   signOut: { ar: 'تسجيل الخروج', en: 'Sign Out' },
@@ -448,6 +451,8 @@ export default function AdminDashboardPage() {
 
   const [updatingId, setUpdatingId] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
+  const [activeTab, setActiveTab] = useState('requests');
+  const [chronicleCount, setChronicleCount] = useState(null);
 
   useEffect(() => {
     document.title = t(COPY.pageTitle);
@@ -798,32 +803,36 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <MotionButton
-                type="button"
-                onClick={() => fetchRequests(adminKey)}
-                disabled={loading}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors"
-              >
-                <span
-                  className={`material-symbols-outlined text-[18px] ${loading ? 'animate-spin' : ''}`}
-                  aria-hidden="true"
-                >
-                  refresh
-                </span>
-                <span>{t(COPY.refresh)}</span>
-              </MotionButton>
+              {activeTab === 'requests' && (
+                <>
+                  <MotionButton
+                    type="button"
+                    onClick={() => fetchRequests(adminKey)}
+                    disabled={loading}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+                  >
+                    <span
+                      className={`material-symbols-outlined text-[18px] ${loading ? 'animate-spin' : ''}`}
+                      aria-hidden="true"
+                    >
+                      refresh
+                    </span>
+                    <span>{t(COPY.refresh)}</span>
+                  </MotionButton>
 
-              <MotionButton
-                type="button"
-                onClick={handleExportCsv}
-                disabled={filteredItems.length === 0}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink bg-light-surface dark:bg-dark-surface font-label text-label-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant disabled:opacity-50 transition-colors"
-              >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  download
-                </span>
-                <span>{t(COPY.exportCsv)}</span>
-              </MotionButton>
+                  <MotionButton
+                    type="button"
+                    onClick={handleExportCsv}
+                    disabled={filteredItems.length === 0}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink bg-light-surface dark:bg-dark-surface font-label text-label-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant disabled:opacity-50 transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      download
+                    </span>
+                    <span>{t(COPY.exportCsv)}</span>
+                  </MotionButton>
+                </>
+              )}
 
               <MotionButton
                 type="button"
@@ -838,45 +847,88 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          {/* KPI Stat Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-            {filterTabs.map((tab) => {
-              const selected = statusFilter === tab.key;
-              const meta = tab.key === 'all' ? null : STATUS_META[tab.key];
+          {/* Primary Dashboard Section Switcher */}
+          <div className="inline-flex self-start flex-wrap items-center gap-1.5 p-1.5 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+            {[
+              { key: 'requests', icon: 'mail', label: t(COPY.tabRequests), count: stats.total },
+              { key: 'chronicle', icon: 'photo_library', label: t(COPY.tabChronicle), count: chronicleCount },
+            ].map((tab) => {
+              const selected = activeTab === tab.key;
               return (
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setStatusFilter(tab.key)}
-                  className={`text-start p-4 rounded-lg border transition-all duration-state-change flex flex-col gap-1.5 ${
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-md font-label text-label-sm sm:text-label-lg transition-colors ${
                     selected
-                      ? 'bg-light-surface dark:bg-dark-surface border-light-primary dark:border-dark-primary ring-1 ring-light-primary dark:ring-dark-primary shadow-sm'
-                      : 'bg-light-surface/80 dark:bg-dark-surface/80 border-light-outline dark:border-dark-outline hover:border-light-primary/60 dark:hover:border-dark-primary/60'
+                      ? 'text-light-on-primary dark:text-dark-on-primary'
+                      : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {tab.label}
-                    </span>
-                    <span
-                      className="material-symbols-outlined text-[18px] text-light-primary-ink dark:text-dark-primary-ink"
-                      aria-hidden="true"
-                    >
-                      {meta ? meta.icon : 'inbox'}
-                    </span>
-                  </div>
-                  <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                    {tab.count}
+                  {selected && (
+                    <motion.span
+                      layoutId="admin-main-tab"
+                      transition={BUTTON_SPRING}
+                      className="absolute inset-0 rounded-md bg-light-primary dark:bg-dark-primary"
+                    />
+                  )}
+                  <span className="material-symbols-outlined text-[18px] relative z-10" aria-hidden="true">
+                    {tab.icon}
+                  </span>
+                  <span className="relative z-10">
+                    {tab.label}
+                    {tab.count !== null && tab.count !== undefined ? ` (${tab.count})` : ''}
                   </span>
                 </button>
               );
             })}
           </div>
+
+          {/* KPI Stat Cards */}
+          {activeTab === 'requests' && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+              {filterTabs.map((tab) => {
+                const selected = statusFilter === tab.key;
+                const meta = tab.key === 'all' ? null : STATUS_META[tab.key];
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setStatusFilter(tab.key)}
+                    className={`text-start p-4 rounded-lg border transition-all duration-state-change flex flex-col gap-1.5 ${
+                      selected
+                        ? 'bg-light-surface dark:bg-dark-surface border-light-primary dark:border-dark-primary ring-1 ring-light-primary dark:ring-dark-primary shadow-sm'
+                        : 'bg-light-surface/80 dark:bg-dark-surface/80 border-light-outline dark:border-dark-outline hover:border-light-primary/60 dark:hover:border-dark-primary/60'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {tab.label}
+                      </span>
+                      <span
+                        className="material-symbols-outlined text-[18px] text-light-primary-ink dark:text-dark-primary-ink"
+                        aria-hidden="true"
+                      >
+                        {meta ? meta.icon : 'inbox'}
+                      </span>
+                    </div>
+                    <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
       <section className="py-8 sm:py-10 flex-1 bg-light-background dark:bg-dark-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          {activeTab === 'chronicle' ? (
+            <AdminChronicleManager adminKey={adminKey} onCountChange={setChronicleCount} />
+          ) : (
+            <>
           {actionError && (
             <div className="p-4 rounded bg-crimson/10 border border-crimson/35 font-body text-body-sm text-crimson dark:text-[#FFEDEB]">
               {actionError}
@@ -1021,6 +1073,8 @@ export default function AdminDashboardPage() {
                 />
               </div>
             </div>
+          )}
+            </>
           )}
         </div>
       </section>
