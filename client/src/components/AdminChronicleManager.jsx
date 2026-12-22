@@ -29,6 +29,7 @@ const QUICK_LINK_LABELS = [
 ];
 
 const COPY = {
+  editConfigBtn: { ar: 'تعديل العناوين والأقسام', en: 'Edit Headings & Tabs' },
   addNew: { ar: 'إضافة كارت / لينك جديد', en: 'Add Card / Link' },
   refresh: { ar: 'تحديث', en: 'Refresh' },
   searchPlaceholder: {
@@ -70,6 +71,28 @@ const COPY = {
   saveBtn: { ar: 'حفظ التعديلات', en: 'Save Card' },
   savingBtn: { ar: 'جارٍ الحفظ...', en: 'Saving...' },
   emptyState: { ar: 'لا توجد كروت مطابقة', en: 'No matching cards found' },
+  // Section & Tabs Config Modal
+  configModalTitle: { ar: 'إعدادات القسم والتبويبات في الرئيسية', en: 'Section Headings & Tabs Settings' },
+  sectionTextsTitle: { ar: 'نصوص عنوان القسم', en: 'Section Heading Texts' },
+  kickerArLabel: { ar: 'العنوان الفرعي الصغير (عربي)', en: 'Kicker (Arabic)' },
+  kickerEnLabel: { ar: 'العنوان الفرعي (إنجليزي - اختياري)', en: 'Kicker (English - Optional)' },
+  secTitleArLabel: { ar: 'العنوان الرئيسي للقسم (عربي)', en: 'Section Title (Arabic)' },
+  secTitleEnLabel: { ar: 'العنوان الرئيسي (إنجليزي - اختياري)', en: 'Section Title (English - Optional)' },
+  leadArLabel: { ar: 'الوصف أسفل العنوان (عربي)', en: 'Description (Arabic)' },
+  leadEnLabel: { ar: 'الوصف (إنجليزي - اختياري)', en: 'Description (English - Optional)' },
+  showMoreArLabel: { ar: 'نص زر عرض الكل', en: 'View All Button Label' },
+  showLessArLabel: { ar: 'نص زر تقليص العرض', en: 'Show Less Button Label' },
+  tabsManageTitle: { ar: 'الأقسام / التبويبات الظاهرة في الصفحة الرئيسية', en: 'Category Tabs on Home Page' },
+  mainAllBadge: { ar: 'التبويب الرئيسي (يعرض الكل)', en: 'Main Tab (Shows All)' },
+  tabArPlaceholder: { ar: 'اسم التبويب بالعربي', en: 'Arabic tab name' },
+  tabEnPlaceholder: { ar: 'الاسم بالإنجليزي (اختياري)', en: 'English name (optional)' },
+  addTabTitle: { ar: 'إضافة قسم / تبويب جديد', en: 'Add New Tab / Section' },
+  addTabBtn: { ar: 'إضافة التبويب', en: 'Add Tab' },
+  saveConfigBtn: { ar: 'حفظ العناوين والأقسام', en: 'Save Settings' },
+  deleteTabNote: {
+    ar: 'عند حذف أي تبويب، تنتقل الكروت المرتبطة به تلقائياً إلى التبويب الرئيسي ولن يتم حذفها.',
+    en: 'Deleting a tab moves its cards automatically to the main tab without deleting them.',
+  },
 };
 
 function extractYouTubeId(url) {
@@ -135,18 +158,35 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
   const { t } = useApp();
   const { album } = portfolioData;
 
+  const [config, setConfig] = useState({
+    kicker: album.kicker,
+    title: album.title,
+    lead: album.lead,
+    showMore: album.showMore,
+    showLess: album.showLess,
+    categories: album.categories,
+  });
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all_admin');
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Card modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [busyId, setBusyId] = useState(null);
+
+  // Section headings & categories modal state
+  const [configModalOpen, setConfigModalOpen] = useState(false);
+  const [configForm, setConfigForm] = useState(null);
+  const [newTabAr, setNewTabAr] = useState('');
+  const [newTabEn, setNewTabEn] = useState('');
+  const [savingConfig, setSavingConfig] = useState(false);
+  const [configError, setConfigError] = useState('');
 
   const fetchItems = useCallback(async () => {
     if (!adminKey) return;
@@ -158,6 +198,7 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || 'Failed to load home cards');
+      if (data.config) setConfig(data.config);
       const loaded = Array.isArray(data.items) ? data.items : [];
       setItems(loaded);
       onCountChange?.(loaded.length);
@@ -173,7 +214,7 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
   }, [fetchItems]);
 
   const getCategoryLabel = (catKey) => {
-    const found = album.categories.find((c) => c.key === catKey);
+    const found = config.categories.find((c) => c.key === catKey);
     return found ? t(found.label) : catKey;
   };
 
@@ -193,7 +234,11 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
 
   const openAddModal = () => {
     const minOrder = items.reduce((min, it) => Math.min(min, it.order ?? 0), 1);
-    setForm({ ...EMPTY_FORM, order: minOrder - 1 });
+    setForm({
+      ...EMPTY_FORM,
+      category: categoryFilter !== 'all_admin' ? categoryFilter : 'all',
+      order: minOrder - 1,
+    });
     setFormError('');
     setModalOpen(true);
   };
@@ -205,7 +250,7 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
       titleEn: item.title?.en || '',
       captionAr: item.caption?.ar || '',
       captionEn: item.caption?.en || '',
-      category: item.category || 'all',
+      category: config.categories.some((c) => c.key === item.category) ? item.category : 'all',
       src: item.src || '',
       position: item.position || 'object-top',
       linkUrl: item.linkUrl || '',
@@ -216,6 +261,101 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
     });
     setFormError('');
     setModalOpen(true);
+  };
+
+  const openConfigModal = () => {
+    setConfigForm({
+      kicker: { ar: config.kicker?.ar || '', en: config.kicker?.en || '' },
+      title: { ar: config.title?.ar || '', en: config.title?.en || '' },
+      lead: { ar: config.lead?.ar || '', en: config.lead?.en || '' },
+      showMore: { ar: config.showMore?.ar || '', en: config.showMore?.en || '' },
+      showLess: { ar: config.showLess?.ar || '', en: config.showLess?.en || '' },
+      categories: config.categories.map((cat) => ({
+        key: cat.key,
+        label: { ar: cat.label?.ar || '', en: cat.label?.en || '' },
+      })),
+    });
+    setNewTabAr('');
+    setNewTabEn('');
+    setConfigError('');
+    setConfigModalOpen(true);
+  };
+
+  const handleAddTab = () => {
+    const ar = newTabAr.trim();
+    if (!ar) return;
+    const en = newTabEn.trim() || ar;
+    const key = `tab_${Date.now().toString(36)}`;
+    setConfigForm((prev) => ({
+      ...prev,
+      categories: [...prev.categories, { key, label: { ar, en } }],
+    }));
+    setNewTabAr('');
+    setNewTabEn('');
+  };
+
+  const handleUpdateTabLabel = (idx, langKey, val) => {
+    setConfigForm((prev) => ({
+      ...prev,
+      categories: prev.categories.map((cat, i) =>
+        i === idx ? { ...cat, label: { ...cat.label, [langKey]: val } } : cat
+      ),
+    }));
+  };
+
+  const handleMoveTab = (idx, dir) => {
+    setConfigForm((prev) => {
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= prev.categories.length) return prev;
+      if (prev.categories[idx].key === 'all' || prev.categories[targetIdx].key === 'all') return prev;
+      const next = [...prev.categories];
+      [next[idx], next[targetIdx]] = [next[targetIdx], next[idx]];
+      return { ...prev, categories: next };
+    });
+  };
+
+  const handleDeleteTab = (idx) => {
+    setConfigForm((prev) => {
+      if (prev.categories[idx]?.key === 'all') return prev;
+      return {
+        ...prev,
+        categories: prev.categories.filter((_, i) => i !== idx),
+      };
+    });
+  };
+
+  const handleSaveConfig = async (e) => {
+    e.preventDefault();
+    if (!configForm) return;
+    setSavingConfig(true);
+    setConfigError('');
+    try {
+      const res = await fetch('/api/chronicle', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': adminKey,
+        },
+        body: JSON.stringify(configForm),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || 'Failed to save section settings');
+
+      if (data.config) {
+        setConfig(data.config);
+        setCategoryFilter((prev) =>
+          prev === 'all_admin' || data.config.categories.some((c) => c.key === prev)
+            ? prev
+            : 'all_admin'
+        );
+      }
+      await fetchItems();
+      setConfigModalOpen(false);
+    } catch (err) {
+      setConfigError(err.message || 'Failed to save section settings');
+    } finally {
+      setSavingConfig(false);
+    }
   };
 
   const ytVideoId = useMemo(() => extractYouTubeId(form.linkUrl), [form.linkUrl]);
@@ -349,6 +489,35 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
         </div>
       )}
 
+      {/* Current Section Headings Summary Bar */}
+      <div className="p-4 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+              {t(config.kicker)}
+            </span>
+            <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">•</span>
+            <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+              {t(config.title)}
+            </span>
+          </div>
+          <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">
+            {t(config.lead)}
+          </p>
+        </div>
+
+        <MotionButton
+          type="button"
+          onClick={openConfigModal}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink bg-light-surface-variant/50 dark:bg-dark-background font-label text-label-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant shrink-0"
+        >
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+            tune
+          </span>
+          <span>{t(COPY.editConfigBtn)}</span>
+        </MotionButton>
+      </div>
+
       {/* Toolbar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3 flex-1">
@@ -380,7 +549,7 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
             >
               {t(COPY.allFilter)} ({items.length})
             </button>
-            {album.categories.map((cat) => (
+            {config.categories.map((cat) => (
               <button
                 key={cat.key}
                 type="button"
@@ -577,6 +746,331 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
         </div>
       )}
 
+      {/* Section Headings & Category Tabs Modal */}
+      <AnimatePresence>
+        {configModalOpen && configForm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setConfigModalOpen(false)}
+            className="fixed inset-0 z-50 bg-[#14100D]/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center"
+            role="dialog"
+            aria-modal="true"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl my-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-2xl overflow-hidden"
+            >
+              <div className="px-5 py-4 border-b border-light-outline dark:border-dark-outline flex items-center justify-between gap-3">
+                <h2 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  {t(COPY.configModalTitle)}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setConfigModalOpen(false)}
+                  className="w-9 h-9 rounded border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary"
+                >
+                  <span className="material-symbols-outlined text-title-md">close</span>
+                </button>
+              </div>
+
+              <form onSubmit={handleSaveConfig} className="p-5 sm:p-6 flex flex-col gap-6">
+                {configError && (
+                  <div className="p-3 rounded bg-crimson/10 border border-crimson/35 font-body text-body-sm text-crimson dark:text-[#FFEDEB]">
+                    {configError}
+                  </div>
+                )}
+
+                {/* Section Heading Texts */}
+                <div className="flex flex-col gap-4">
+                  <h3 className="font-label text-label-lg text-light-primary-ink dark:text-dark-primary-ink">
+                    {t(COPY.sectionTextsTitle)}
+                  </h3>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
+                        {t(COPY.kickerArLabel)} <span className="text-crimson">*</span>
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        maxLength={120}
+                        value={configForm.kicker.ar}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({ ...p, kicker: { ...p.kicker, ar: e.target.value } }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {t(COPY.kickerEnLabel)}
+                      </span>
+                      <input
+                        type="text"
+                        dir="ltr"
+                        maxLength={120}
+                        value={configForm.kicker.en}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({ ...p, kicker: { ...p.kicker, en: e.target.value } }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
+                        {t(COPY.secTitleArLabel)} <span className="text-crimson">*</span>
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        maxLength={120}
+                        value={configForm.title.ar}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({ ...p, title: { ...p.title, ar: e.target.value } }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {t(COPY.secTitleEnLabel)}
+                      </span>
+                      <input
+                        type="text"
+                        dir="ltr"
+                        maxLength={120}
+                        value={configForm.title.en}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({ ...p, title: { ...p.title, en: e.target.value } }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
+                        {t(COPY.leadArLabel)} <span className="text-crimson">*</span>
+                      </span>
+                      <textarea
+                        rows={2}
+                        required
+                        maxLength={400}
+                        value={configForm.lead.ar}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({ ...p, lead: { ...p.lead, ar: e.target.value } }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {t(COPY.leadEnLabel)}
+                      </span>
+                      <textarea
+                        rows={2}
+                        dir="ltr"
+                        maxLength={400}
+                        value={configForm.lead.en}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({ ...p, lead: { ...p.lead, en: e.target.value } }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
+                        {t(COPY.showMoreArLabel)}
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        maxLength={60}
+                        value={configForm.showMore.ar}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({
+                            ...p,
+                            showMore: { ...p.showMore, ar: e.target.value },
+                          }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
+                        {t(COPY.showLessArLabel)}
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        maxLength={60}
+                        value={configForm.showLess.ar}
+                        onChange={(e) =>
+                          setConfigForm((p) => ({
+                            ...p,
+                            showLess: { ...p.showLess, ar: e.target.value },
+                          }))
+                        }
+                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                {/* Category Tabs Manager */}
+                <div className="pt-4 border-t border-light-outline dark:border-dark-outline flex flex-col gap-3">
+                  <h3 className="font-label text-label-lg text-light-primary-ink dark:text-dark-primary-ink">
+                    {t(COPY.tabsManageTitle)}
+                  </h3>
+
+                  <div className="flex flex-col gap-2.5">
+                    {configForm.categories.map((cat, idx) => {
+                      const isMainAll = cat.key === 'all';
+                      return (
+                        <div
+                          key={cat.key}
+                          className="p-3 rounded-lg bg-light-surface-variant/45 dark:bg-dark-background/70 border border-light-outline dark:border-dark-outline flex flex-col sm:flex-row sm:items-center gap-2.5"
+                        >
+                          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input
+                              type="text"
+                              required
+                              maxLength={60}
+                              value={cat.label.ar}
+                              onChange={(e) => handleUpdateTabLabel(idx, 'ar', e.target.value)}
+                              placeholder={t(COPY.tabArPlaceholder)}
+                              className="w-full px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                            />
+                            <input
+                              type="text"
+                              dir="ltr"
+                              maxLength={60}
+                              value={cat.label.en}
+                              onChange={(e) => handleUpdateTabLabel(idx, 'en', e.target.value)}
+                              placeholder={t(COPY.tabEnPlaceholder)}
+                              className="w-full px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-between sm:justify-end gap-1.5 shrink-0">
+                            {isMainAll ? (
+                              <span className="px-2.5 py-1 rounded bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary-ink dark:text-dark-primary-ink font-label text-[11px]">
+                                {t(COPY.mainAllBadge)}
+                              </span>
+                            ) : (
+                              <>
+                                <button
+                                  type="button"
+                                  disabled={idx <= 1}
+                                  onClick={() => handleMoveTab(idx, -1)}
+                                  className="w-8 h-8 rounded border border-light-outline dark:border-dark-outline flex items-center justify-center disabled:opacity-40 hover:border-light-primary dark:hover:border-dark-primary"
+                                  title="Move up"
+                                >
+                                  <span className="material-symbols-outlined text-[16px]">arrow_upward</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={idx >= configForm.categories.length - 1}
+                                  onClick={() => handleMoveTab(idx, 1)}
+                                  className="w-8 h-8 rounded border border-light-outline dark:border-dark-outline flex items-center justify-center disabled:opacity-40 hover:border-light-primary dark:hover:border-dark-primary"
+                                  title="Move down"
+                                >
+                                  <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteTab(idx)}
+                                  className="w-8 h-8 rounded border border-crimson/35 text-crimson dark:text-[#FF8A80] flex items-center justify-center hover:bg-crimson/10"
+                                  title={t(COPY.deleteBtn)}
+                                >
+                                  <span className="material-symbols-outlined text-[16px]">delete</span>
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Add New Tab Row */}
+                  <div className="p-3.5 rounded-lg border border-dashed border-light-primary/60 dark:border-dark-primary/60 bg-light-surface-variant/25 dark:bg-dark-background/40 flex flex-col gap-2.5">
+                    <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                      {t(COPY.addTabTitle)}
+                    </span>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <input
+                        type="text"
+                        maxLength={60}
+                        value={newTabAr}
+                        onChange={(e) => setNewTabAr(e.target.value)}
+                        placeholder={t(COPY.tabArPlaceholder)}
+                        className="flex-1 px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                      <input
+                        type="text"
+                        dir="ltr"
+                        maxLength={60}
+                        value={newTabEn}
+                        onChange={(e) => setNewTabEn(e.target.value)}
+                        placeholder={t(COPY.tabEnPlaceholder)}
+                        className="flex-1 px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
+                      />
+                      <button
+                        type="button"
+                        disabled={!newTabAr.trim() || configForm.categories.length >= 12}
+                        onClick={handleAddTab}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm disabled:opacity-50 shrink-0"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">add</span>
+                        <span>{t(COPY.addTabBtn)}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="font-body text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {t(COPY.deleteTabNote)}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-light-outline dark:border-dark-outline flex items-center justify-end gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setConfigModalOpen(false)}
+                    className="px-4 py-2.5 rounded border border-light-outline dark:border-dark-outline font-label text-label-sm"
+                  >
+                    {t(COPY.cancel)}
+                  </button>
+                  <MotionButton
+                    type="submit"
+                    disabled={savingConfig}
+                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 disabled:opacity-60"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">save</span>
+                    <span>{savingConfig ? t(COPY.savingBtn) : t(COPY.saveConfigBtn)}</span>
+                  </MotionButton>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Add / Edit Card Modal */}
       <AnimatePresence>
         {modalOpen && (
@@ -724,7 +1218,7 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                       onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
                       className="w-full px-3.5 py-2.5 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
                     >
-                      {album.categories.map((cat) => (
+                      {config.categories.map((cat) => (
                         <option key={cat.key} value={cat.key}>
                           {t(cat.label)}
                         </option>

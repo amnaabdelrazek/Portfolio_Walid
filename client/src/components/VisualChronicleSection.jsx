@@ -17,6 +17,14 @@ const DEFAULT_LINK_LABEL = {
 export default function VisualChronicleSection() {
   const { t, lang } = useApp();
   const { album } = portfolioData;
+  const [config, setConfig] = useState({
+    kicker: album.kicker,
+    title: album.title,
+    lead: album.lead,
+    showMore: album.showMore,
+    showLess: album.showLess,
+    categories: album.categories,
+  });
   const [photos, setPhotos] = useState(album.photos);
   const [activeCategory, setActiveCategory] = useState('all');
   const [showAll, setShowAll] = useState(false);
@@ -29,7 +37,14 @@ export default function VisualChronicleSection() {
     fetch('/api/chronicle', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (active && data && Array.isArray(data.items)) {
+        if (!active || !data) return;
+        if (data.config) {
+          setConfig(data.config);
+          setActiveCategory((prev) =>
+            data.config.categories?.some((c) => c.key === prev) ? prev : 'all'
+          );
+        }
+        if (Array.isArray(data.items)) {
           setPhotos(data.items);
         }
       })
@@ -54,7 +69,7 @@ export default function VisualChronicleSection() {
   const selectedPhoto = selectedIndex !== null ? visiblePhotos[selectedIndex] : null;
 
   const getCategoryLabel = (catKey) => {
-    const found = album.categories.find((c) => c.key === catKey);
+    const found = config.categories.find((c) => c.key === catKey);
     return found ? t(found.label) : '';
   };
 
@@ -102,13 +117,13 @@ export default function VisualChronicleSection() {
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="flex flex-col gap-2 max-w-2xl">
             <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
-              {t(album.kicker)}
+              {t(config.kicker)}
             </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
-              {t(album.title)}
+              {t(config.title)}
             </h2>
             <p className="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-              {t(album.lead)}
+              {t(config.lead)}
             </p>
           </div>
 
@@ -117,7 +132,7 @@ export default function VisualChronicleSection() {
             aria-label="Visual Chronicle Categories"
             className="inline-flex self-start lg:self-auto flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline"
           >
-            {album.categories.map((cat) => {
+            {config.categories.map((cat) => {
               const selected = activeCategory === cat.key;
               return (
                 <button
@@ -236,8 +251,8 @@ export default function VisualChronicleSection() {
               </span>
               <span>
                 {showAll
-                  ? t(album.showLess)
-                  : `${t(album.showMore)} (${filteredPhotos.length})`}
+                  ? t(config.showLess)
+                  : `${t(config.showMore)} (${filteredPhotos.length})`}
               </span>
             </MotionButton>
           </div>
