@@ -179,8 +179,8 @@ export const portfolioData = {
     showMore: { ar: 'عرض كل اللقطات', en: 'View All Moments' },
     showLess: { ar: 'عرض لقطات مختارة فقط', en: 'Show Selected Only' },
     categories: [
-      { key: 'all', label: { ar: 'المختارات', en: 'Featured' } },
-      { key: 'seminars', label: { ar: 'الندوات والإعلام', en: 'Seminars & Media' } },
+      { key: 'all', label: { ar: 'آخر الأخبار', en: 'Latest News' } },
+      { key: 'seminars', label: { ar: 'قنوات يوتيوب: وقد كان • قعدة شاي', en: 'YouTube: Waqad Kan & Tea Talks' } },
       { key: 'podcast', label: { ar: 'البودكاست والحوارات', en: 'Podcasts & Talks' } },
       { key: 'waqadkan', label: { ar: 'كواليس «وقد كان»', en: '"Waqad Kan" Archive' } },
     ],
