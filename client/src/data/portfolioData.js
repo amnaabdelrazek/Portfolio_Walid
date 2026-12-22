@@ -867,20 +867,10 @@ export const portfolioData = {
       },
       purpose: {
         label: { ar: 'غرض التواصل', en: 'Purpose of Contact' },
-        placeholder: { ar: 'اختر غرض التواصل', en: 'Select purpose of contact' },
-        options: [
-          { value: 'general', label: { ar: 'استفسار عام', en: 'General Inquiry' } },
-          {
-            value: 'episode',
-            label: { ar: 'اقتراح موضوع أو قصة للحلقة القادمة', en: 'Suggest a Topic or Story for Next Episode' },
-          },
-          {
-            value: 'seminar',
-            label: { ar: 'دعوة لندوة أو محاضرة توعوية', en: 'Invitation for Awareness Seminar or Lecture' },
-          },
-          { value: 'media', label: { ar: 'تواصل إعلامي / صحفي', en: 'Media / Press Inquiry' } },
-          { value: 'appreciation', label: { ar: 'رسالة شكر وتقدير', en: 'Message of Appreciation' } },
-        ],
+        placeholder: {
+          ar: 'اكتب غرض التواصل (مثلاً: دعوة لندوة، تواصل إعلامي، استفسار...)',
+          en: 'Write your purpose of contact (e.g., Seminar invitation, Media, Inquiry...)',
+        },
       },
       message: {
         label: { ar: 'نص الرسالة', en: 'Message' },

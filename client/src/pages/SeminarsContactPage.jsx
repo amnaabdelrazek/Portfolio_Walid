@@ -285,21 +285,16 @@ export default function SeminarsContactPage() {
                   <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     {t(contact.purpose.label)} <span className="text-crimson dark:text-dark-primary">*</span>
                   </span>
-                  <select
+                  <input
+                    type="text"
                     required
+                    minLength={2}
+                    maxLength={150}
                     value={formState.purpose}
                     onChange={handleChange('purpose')}
-                    className="w-full px-4 py-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none transition-colors duration-state-change"
-                  >
-                    <option value="" disabled>
-                      {t(contact.purpose.placeholder)}
-                    </option>
-                    {contact.purpose.options.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {t(opt.label)}
-                      </option>
-                    ))}
-                  </select>
+                    placeholder={t(contact.purpose.placeholder)}
+                    className="w-full px-4 py-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none transition-colors duration-state-change"
+                  />
                 </label>
 
                 <label className="flex flex-col gap-2">
