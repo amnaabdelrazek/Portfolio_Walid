@@ -83,7 +83,6 @@ const COPY = {
     en: 'Select a request from the list to inspect and manage it',
   },
   phoneLabel: { ar: 'رقم الهاتف', en: 'Phone Number' },
-  callNow: { ar: 'اتصال', en: 'Call' },
   whatsapp: { ar: 'واتساب', en: 'WhatsApp' },
   copyPhone: { ar: 'نسخ', en: 'Copy' },
   copied: { ar: 'تم النسخ', en: 'Copied' },
@@ -176,7 +175,6 @@ function RequestDetailPanel({
 
   const statusInfo = STATUS_META[item.status] || STATUS_META.new;
   const whatsappUrl = formatWhatsAppUrl(item.contactInfo);
-  const telHref = `tel:${String(item.contactInfo || '').replace(/[^\d+]/g, '')}`;
   const isUpdating = updatingId === item.id;
   const isDeleting = deletingId === item.id;
   const notesChanged = notesDraft.trim() !== (item.adminNotes || '').trim();
@@ -258,16 +256,6 @@ function RequestDetailPanel({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={telHref}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors"
-            >
-              <span className="material-symbols-outlined text-[17px]" aria-hidden="true">
-                call
-              </span>
-              {t(COPY.callNow)}
-            </a>
-
             {whatsappUrl && (
               <a
                 href={whatsappUrl}
