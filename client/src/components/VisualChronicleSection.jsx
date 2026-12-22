@@ -145,9 +145,11 @@ export default function VisualChronicleSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-background/75 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
-                  <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-[#14100D]/80 backdrop-blur-sm border border-dark-primary/40 font-label text-label-sm text-dark-primary">
-                    {getCategoryLabel(photo.category)}
-                  </span>
+                  {getCategoryLabel(photo.category) && (
+                    <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-[#14100D]/80 backdrop-blur-sm border border-dark-primary/40 font-label text-label-sm text-dark-primary">
+                      {getCategoryLabel(photo.category)}
+                    </span>
+                  )}
 
                   <span className="absolute top-3 end-3 w-8 h-8 rounded-full bg-[#14100D]/75 backdrop-blur-sm border border-dark-primary/40 flex items-center justify-center text-[#F2E2D9] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <span className="material-symbols-outlined text-title-md">zoom_in</span>
@@ -215,9 +217,11 @@ export default function VisualChronicleSection() {
             >
               <div className="px-4 sm:px-6 py-3.5 border-b border-dark-outline flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="px-2.5 py-0.5 rounded-full bg-dark-surface-variant border border-dark-primary/40 font-label text-label-sm text-dark-primary shrink-0">
-                    {getCategoryLabel(selectedPhoto.category)}
-                  </span>
+                  {getCategoryLabel(selectedPhoto.category) && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-dark-surface-variant border border-dark-primary/40 font-label text-label-sm text-dark-primary shrink-0">
+                      {getCategoryLabel(selectedPhoto.category)}
+                    </span>
+                  )}
                   <span
                     className="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0"
                     dir="ltr"

@@ -182,7 +182,6 @@ export const portfolioData = {
       { key: 'all', label: { ar: 'آخر الأخبار', en: 'Latest News' } },
       { key: 'seminars', label: { ar: 'قنوات يوتيوب: وقد كان • قعدة شاي', en: 'YouTube: Waqad Kan & Tea Talks' } },
       { key: 'podcast', label: { ar: 'البودكاست والحوارات', en: 'Podcasts & Talks' } },
-      { key: 'waqadkan', label: { ar: 'كواليس «وقد كان»', en: '"Waqad Kan" Archive' } },
     ],
     photos: [
       {
@@ -199,7 +198,7 @@ export const portfolioData = {
       {
         id: 'studio-portrait',
         src: '/images/walid-portrait.jpg',
-        category: 'waqadkan',
+        category: 'all',
         position: 'object-top',
         title: { ar: 'البورتريه الرسمي', en: 'Official Studio Portrait' },
         caption: {
@@ -298,7 +297,7 @@ export const portfolioData = {
       {
         id: 'gaheda-episode',
         src: '/images/walid-gaheda.jpg',
-        category: 'waqadkan',
+        category: 'seminars',
         position: 'object-center',
         title: { ar: 'وقد كان — الجزء الثاني «الجاحدة»', en: 'Waqad Kan — Part 2 "Al-Gaheda"' },
         caption: {
@@ -309,7 +308,7 @@ export const portfolioData = {
       {
         id: 'wazir-case',
         src: '/images/walid-wazir.jpg',
-        category: 'waqadkan',
+        category: 'seminars',
         position: 'object-center',
         title: { ar: 'قضية إلقاء القبض على وزير وابنه', en: 'The Case of the Minister & His Son' },
         caption: {
@@ -331,7 +330,7 @@ export const portfolioData = {
       {
         id: 'archive-desk',
         src: '/images/walid-archive.png',
-        category: 'waqadkan',
+        category: 'seminars',
         position: 'object-center',
         title: { ar: 'أرشيف «وقد كان» والملفات القديمة', en: '"Waqad Kan" Case Archive' },
         caption: {
