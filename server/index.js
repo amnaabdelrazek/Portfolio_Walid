@@ -3,8 +3,8 @@ import express from 'express';
 import cors from 'cors';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getDb, getContactCollection } from '../lib/mongo.js';
-import { validateContactPayload } from '../lib/contactValidation.js';
+import { getDb } from '../lib/mongo.js';
+import { handleContactApi } from '../lib/contactService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,50 +39,9 @@ export function createApp() {
     }
   });
 
-  app.get('/api/contact', async (req, res, next) => {
+  app.all('/api/contact', async (req, res, next) => {
     try {
-      const collection = await getContactCollection();
-      const count = await collection.countDocuments();
-      const adminSecret = process.env.ADMIN_SECRET;
-      const providedKey = req.headers['x-admin-key'];
-
-      if (adminSecret && providedKey === adminSecret) {
-        const items = await collection
-          .find({})
-          .sort({ createdAt: -1 })
-          .limit(100)
-          .toArray();
-        return res.json({ count, items });
-      }
-
-      return res.json({ count });
-    } catch (err) {
-      return next(err);
-    }
-  });
-
-  app.post('/api/contact', async (req, res, next) => {
-    try {
-      const { error, data } = validateContactPayload(req.body);
-      if (error) {
-        return res.status(400).json({ success: false, error });
-      }
-
-      const collection = await getContactCollection();
-      const receivedAt = new Date();
-      const doc = {
-        ...data,
-        source: 'portfolio-web',
-        createdAt: receivedAt,
-      };
-
-      const result = await collection.insertOne(doc);
-
-      return res.status(201).json({
-        success: true,
-        id: result.insertedId.toString(),
-        receivedAt: receivedAt.toISOString(),
-      });
+      return await handleContactApi(req, res, { defaultSource: 'portfolio-web' });
     } catch (err) {
       return next(err);
     }

@@ -897,5 +897,9 @@ export const portfolioData = {
       ar: '© 2026 اللواء وليد السيسي — الموقع الرسمي وسلسلة «وقد كان». جميع الحقوق محفوظة.',
       en: '© 2026 Maj. Gen. Walid El-Sisi — Official Portfolio & "Waqad Kan" Series. All rights reserved.',
     },
+    adminLink: {
+      ar: 'إدارة الطلبات',
+      en: 'Requests Dashboard',
+    },
   },
 };

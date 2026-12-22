@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage';
 import BiographyPage from './pages/BiographyPage';
 import EpisodesPage from './pages/EpisodesPage';
 import SeminarsContactPage from './pages/SeminarsContactPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 
 function ScrollToTopOnRoute() {
   const { pathname, hash } = useLocation();
@@ -29,6 +30,8 @@ function AnimatedRoutes() {
         <Route path="/biography" element={<BiographyPage />} />
         <Route path="/episodes" element={<EpisodesPage />} />
         <Route path="/seminars-contact" element={<SeminarsContactPage />} />
+        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/dashboard" element={<Navigate to="/admin" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
