@@ -361,6 +361,9 @@ export const portfolioData = {
         icon: 'local_police',
         image: IMAGES.portrait,
         position: 'object-top',
+        url: 'https://lite.almasryalyoum.com/main/378160/',
+        ctaIcon: 'article',
+        ctaLabel: { ar: 'اقرأ الحوار الصحفي عن مسيرته', en: 'Read Press Interview' },
         title: { ar: 'المسيرة الشرطية والعمل الميداني', en: 'Police & Field Command Career' },
         desc: {
           ar: 'بدأت رحلة اللواء وليد السيسي مع العمل الشرطي بشغف حقيقي لفهم دوافع الجريمة وحماية المجتمع من الداخل؛ فاختار الالتحاق بكلية الشرطة متأثراً بقراءة كتاب «سنة أولى سجن»، مفضّلاً النزول إلى الميدان ومواجهة تجار السموم في الشارع على العمل في المحاماة رغم إتاحتها له. وبفضل انضباطه ودقته في قراءة التحريات، نال ثقة القيادات في وقت قياسي؛ فعُيّن مديراً لمكافحة المخدرات في ثلاث محافظات بعد تخرجه بعامين فقط، وهو لا يزال ضابطاً شاباً.',
@@ -776,7 +779,7 @@ export const portfolioData = {
         handle: '@walid.elsesy',
         followers: '406K',
         label: { ar: 'متابع', en: 'Followers' },
-        url: 'https://www.facebook.com/walid.elsesy/',
+        url: 'https://www.facebook.com/walid.elsesy/?locale=ar_AR',
       },
       {
         id: 'tiktok',
@@ -796,7 +799,7 @@ export const portfolioData = {
         handle: '@elsisi.walid',
         followers: '134K',
         label: { ar: 'متابع', en: 'Followers' },
-        url: 'https://www.instagram.com/elsisi.walid/',
+        url: 'https://www.instagram.com/elsisi.walid/?hl=ar',
       },
     ],
   },

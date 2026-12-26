@@ -183,7 +183,7 @@ export default function BiographyPage() {
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink bg-light-surface-variant/40 dark:bg-dark-background font-label text-label-sm sm:text-label-lg hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant transition-colors"
                           >
                             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                              play_circle
+                              {track.ctaIcon || 'play_circle'}
                             </span>
                             <span>{t(track.ctaLabel)}</span>
                             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
