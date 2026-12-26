@@ -354,7 +354,6 @@ export const portfolioData = {
       en: 'Nearly 30 years of frontline anti-narcotics command transformed into documentary storytelling to protect youth and families',
     },
     tracksKicker: { ar: 'فصول المسيرة الثلاثة', en: 'Three Chapters of Impact' },
-    tracksTitle: { ar: 'المسيرة الشرطية • البودكاست والتأثير • التأليف والتلفزيون', en: 'Police Career • Podcast Influence • Authorship & TV' },
     careerTracks: [
       {
         id: 'police-career',

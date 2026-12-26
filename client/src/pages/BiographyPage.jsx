@@ -98,14 +98,11 @@ export default function BiographyPage() {
 
       {/* 3 Core Career Divs: Police Career • Podcast Influencer • Authorship & TV */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
-          <Reveal className="flex flex-col gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <Reveal>
             <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
               {t(biography.tracksKicker)}
             </span>
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-background dark:text-dark-on-background">
-              {t(biography.tracksTitle)}
-            </h2>
           </Reveal>
 
           <div className="flex flex-col gap-8">
@@ -114,16 +111,16 @@ export default function BiographyPage() {
               const reverseOnDesktop = idx % 2 === 1;
               return (
                 <Reveal key={track.id} delay={idx * 0.06}>
-                  <div className="group rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-colors duration-state-change hover:border-light-primary/70 dark:hover:border-dark-primary/70">
+                  <div className="group rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:min-h-[460px] transition-colors duration-state-change hover:border-light-primary/70 dark:hover:border-dark-primary/70">
                     <div
-                      className={`lg:col-span-5 relative aspect-[16/11] lg:aspect-auto lg:min-h-[300px] bg-dark-surface overflow-hidden ${
+                      className={`lg:col-span-5 relative h-[260px] sm:h-[320px] lg:h-full bg-dark-surface overflow-hidden ${
                         reverseOnDesktop ? 'lg:order-2' : ''
                       }`}
                     >
                       <img
                         src={track.image}
                         alt={t(track.title)}
-                        className={`w-full h-full object-cover ${track.position || 'object-top'} transition-transform duration-700 ease-out group-hover:scale-105`}
+                        className={`absolute inset-0 w-full h-full object-cover ${track.position || 'object-top'} transition-transform duration-700 ease-out group-hover:scale-105`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-background/70 via-transparent to-transparent" />
                       <div className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded bg-light-surface/95 dark:bg-dark-surface/95 border border-light-primary/40 dark:border-dark-primary/40">
@@ -137,34 +134,36 @@ export default function BiographyPage() {
                     </div>
 
                     <div
-                      className={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-4 ${
+                      className={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-4 ${
                         reverseOnDesktop ? 'lg:order-1' : ''
                       }`}
                     >
-                      <h3 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
-                        {t(track.title)}
-                      </h3>
-                      <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed text-pretty">
-                        {t(track.desc)}
-                      </p>
-                      {Array.isArray(track.points) && track.points.length > 0 && (
-                        <ul className="flex flex-col gap-2.5 pt-1">
-                          {track.points.map((pt, pIdx) => (
-                            <li
-                              key={pIdx}
-                              className="flex items-start gap-2.5 font-body text-body-sm sm:text-body-md text-light-on-surface dark:text-dark-on-surface"
-                            >
-                              <span
-                                className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md shrink-0 mt-0.5"
-                                aria-hidden="true"
+                      <div className="flex flex-col gap-4">
+                        <h3 className="font-headline text-[26px] leading-[36px] sm:text-headline-lg font-extrabold text-light-on-surface dark:text-dark-on-surface">
+                          {t(track.title)}
+                        </h3>
+                        <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed text-pretty">
+                          {t(track.desc)}
+                        </p>
+                        {Array.isArray(track.points) && track.points.length > 0 && (
+                          <ul className="flex flex-col gap-2.5 pt-1">
+                            {track.points.map((pt, pIdx) => (
+                              <li
+                                key={pIdx}
+                                className="flex items-start gap-2.5 font-body text-body-sm sm:text-body-md text-light-on-surface dark:text-dark-on-surface"
                               >
-                                check_circle
-                              </span>
-                              <span className="leading-relaxed text-pretty">{t(pt)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                                <span
+                                  className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md shrink-0 mt-0.5"
+                                  aria-hidden="true"
+                                >
+                                  check_circle
+                                </span>
+                                <span className="leading-relaxed text-pretty">{t(pt)}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
                       {track.more && (
                         <ExpandableStoryBlock
                           isOpen={Boolean(expandedCards[cardId])}
