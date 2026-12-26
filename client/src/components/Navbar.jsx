@@ -6,7 +6,7 @@ import { portfolioData } from '../data/portfolioData';
 import { BUTTON_SPRING, EDITORIAL_EASE, MotionLinkButton } from './MotionPrimitives';
 
 export default function Navbar() {
-  const { theme, lang, toggleTheme, toggleLang, t } = useApp();
+  const { theme, toggleTheme, t } = useApp();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -115,29 +115,6 @@ export default function Navbar() {
             </AnimatePresence>
           </motion.button>
 
-          {/* Language Switcher */}
-          <motion.button
-            type="button"
-            onClick={toggleLang}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.93 }}
-            transition={BUTTON_SPRING}
-            aria-label="Switch Language"
-            className="inline-flex items-center justify-center h-10 px-4 min-w-[54px] rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={lang}
-                initial={{ y: 6, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -6, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-              >
-                {lang === 'ar' ? 'EN' : 'عربي'}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
-
           {/* Direct Contact CTA */}
           <MotionLinkButton
             to="/seminars-contact#contact"
@@ -180,7 +157,7 @@ export default function Navbar() {
                 return (
                   <motion.div
                     key={item.key}
-                    initial={{ opacity: 0, x: lang === 'ar' ? 12 : -12 }}
+                    initial={{ opacity: 0, x: 12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.04, duration: 0.22 }}
                   >

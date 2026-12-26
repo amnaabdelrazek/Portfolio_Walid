@@ -353,6 +353,58 @@ export const portfolioData = {
       ar: 'نحو 30 عاماً من العمل الميداني في مكافحة المخدرات تتحول إلى سرد وثائقي ورسالة لحماية الأسرة والشباب',
       en: 'Nearly 30 years of frontline anti-narcotics command transformed into documentary storytelling to protect youth and families',
     },
+    tracksKicker: { ar: 'فصول المسيرة الثلاثة', en: 'Three Chapters of Impact' },
+    tracksTitle: { ar: 'المسيرة الشرطية • البودكاست والتأثير • التأليف والتلفزيون', en: 'Police Career • Podcast Influence • Authorship & TV' },
+    careerTracks: [
+      {
+        id: 'police-career',
+        badge: { ar: 'القسم الأول • المسيرة الشرطية', en: 'Police Career' },
+        icon: 'local_police',
+        image: IMAGES.office,
+        position: 'object-top',
+        title: { ar: 'المسيرة الشرطية والعمل الميداني', en: 'Police & Field Command Career' },
+        desc: {
+          ar: 'التحق بكلية الشرطة متأثراً بقراءة كتاب «سنة أولى سجن»، وتولّى إدارة مكافحة المخدرات في 3 محافظات بعد تخرجه بعامين فقط، وقضى نحو 30 عاماً في الميدان ومأموريات التخفي حتى منصب مساعد وزير الداخلية.',
+          en: 'Police Academy graduate rising to Assistant Minister of Interior across ~30 years of frontline anti-narcotics service.',
+        },
+        more: {
+          ar: 'فضّل اللواء وليد السيسي مواجهة الجريمة في الشارع على العمل بالمحاماة، وقاد عشرات المأموريات الحساسة ومداهمات أخطر بؤر التهريب في الباطنية والصعيد، وصلت إلى مرافقة أحد كبار التجار 12 يوماً متواصلة في التخفي لكشف المسارات السرية وإسقاط شبكات الاتجار بالمخدرات.',
+          en: 'Led high-risk undercover missions and raids across major hotspots.',
+        },
+      },
+      {
+        id: 'podcast-influencer',
+        badge: { ar: 'القسم الثاني • البودكاست والتأثير الرقمي', en: 'Podcast & Influence' },
+        icon: 'podcasts',
+        image: IMAGES.podcast1,
+        position: 'object-top',
+        title: { ar: 'المسيرة في البودكاست كمؤثر وصانع وعي', en: 'Career in Podcasts & Social Impact' },
+        desc: {
+          ar: 'تحوّل إلى واحد من أبرز المؤثرين في التوعية المجتمعية عبر حلقات البودكاست وسلسلة «وقد كان»، محققاً ملايين المشاهدات عبر يوتيوب وتيك توك وفيسبوك وإنستغرام لبناء درع وعي يحمي الشباب والأسر.',
+          en: 'Leading awareness voice reaching millions through podcasts and "Waqad Kan".',
+        },
+        more: {
+          ar: 'يقدم اللواء وليد السيسي في لقاءات البودكاست مزيجاً فريداً من السرد القصصي الواقعي والتحليل النفسي لأساليب استدراج الشباب، موضحاً الفروق الخطيرة بين المواد المستحدثة مثل الآيس والكبتاجون والترامادول، وموجّهاً الأسر لطرق العلاج والتعافي السليمة.',
+          en: 'Sharing true stories and exposing synthetic drug traps to protect youth.',
+        },
+      },
+      {
+        id: 'authorship-tv',
+        badge: { ar: 'القسم الثالث • التأليف والشاشة', en: 'Authorship & TV' },
+        icon: 'live_tv',
+        image: IMAGES.tv,
+        position: 'object-top',
+        title: { ar: 'التأليف والظهور التلفزيوني', en: 'Authorship & Television Appearances' },
+        desc: {
+          ar: 'أصدر كتاب «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»، إلى جانب حضوره التلفزيوني والحواري المستمر لتوثيق كواليس التحقيقات ونشر التوعية القانونية والأسرية.',
+          en: 'Author of "What Would You Do in My Place?" alongside regular televised awareness interviews.',
+        },
+        more: {
+          ar: 'يضع الكتاب القارئ داخل كواليس التحقيقات وعقلية الضابط والمجرم في لحظات اتخاذ القرار المصيري، بينما تواصل لقاءاته التلفزيونية وندواته في الجامعات ومكتبة الإسكندرية ونقابة المحامين تفكيك الشائعات ومواجهة ترويج المخدرات بلغة قريبة من كل بيت مصري وعربي.',
+          en: 'Documenting real investigation files in print and on television.',
+        },
+      },
+    ],
     text: {
       ar: 'اختار اللواء وليد السيسي الالتحاق بكلية الشرطة متأثراً بقراءة كتاب «سنة أولى سجن»، مفضّلاً العمل الميداني المباشر على العمل بالمحاماة. وبعد تخرجه بعامين فقط، عُيّن مديراً لمكافحة المخدرات في 3 محافظات، وقضى نحو 30 عاماً في قيادة المأموريات وكشف بؤر الإجرام في الباطنية والصعيد حتى وصل لمنصب مساعد وزير الداخلية. وبعد التقاعد، مزج خبرته الميدانية بالتوعية المجتمعية كصانع محتوى توعوي هادف عبر سلسلة «وقد كان» وكتابه «ماذا تفعل لو كنت مكاني؟ حكايات لم تنشر من قبل»، مستمداً حرصه التوعوي من كونه زوجاً وأباً لثلاثة أبناء.',
       en: 'Inspired by the classic book "First Year in Prison", Maj. Gen. Walid El-Sisi chose the Police Academy over a career in law. Just two years after graduation, he was appointed Anti-Narcotics Director across three governorates, serving nearly 30 years in field missions in Al-Batiniya and Upper Egypt and rising to Assistant Minister of Interior. Since retiring, he channels this lived experience into purposeful awareness content via "Waqad Kan", his book "What Would You Do in My Place?", and open seminars — grounded in his perspective as a husband and father of three.',

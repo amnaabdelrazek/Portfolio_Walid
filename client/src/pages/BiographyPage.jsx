@@ -96,8 +96,77 @@ export default function BiographyPage() {
         </div>
       </section>
 
-      {/* Dual Portrait Gallery + Biography Narrative + Profile Facts */}
+      {/* 3 Core Career Divs: Police Career • Podcast Influencer • Authorship & TV */}
       <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <Reveal className="flex flex-col gap-2">
+            <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+              {t(biography.tracksKicker)}
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-background dark:text-dark-on-background">
+              {t(biography.tracksTitle)}
+            </h2>
+          </Reveal>
+
+          <div className="flex flex-col gap-8">
+            {biography.careerTracks.map((track, idx) => {
+              const cardId = `track-${track.id}`;
+              const reverseOnDesktop = idx % 2 === 1;
+              return (
+                <Reveal key={track.id} delay={idx * 0.06}>
+                  <div className="group rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-colors duration-state-change hover:border-light-primary/70 dark:hover:border-dark-primary/70">
+                    <div
+                      className={`lg:col-span-5 relative aspect-[16/11] lg:aspect-auto lg:min-h-[300px] bg-dark-surface overflow-hidden ${
+                        reverseOnDesktop ? 'lg:order-2' : ''
+                      }`}
+                    >
+                      <img
+                        src={track.image}
+                        alt={t(track.title)}
+                        className={`w-full h-full object-cover ${track.position || 'object-top'} transition-transform duration-700 ease-out group-hover:scale-105`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark-background/70 via-transparent to-transparent" />
+                      <div className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded bg-light-surface/95 dark:bg-dark-surface/95 border border-light-primary/40 dark:border-dark-primary/40">
+                        <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md">
+                          {track.icon}
+                        </span>
+                        <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
+                          {t(track.badge)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-4 ${
+                        reverseOnDesktop ? 'lg:order-1' : ''
+                      }`}
+                    >
+                      <h3 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                        {t(track.title)}
+                      </h3>
+                      <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed text-pretty">
+                        {t(track.desc)}
+                      </p>
+                      {track.more && (
+                        <ExpandableStoryBlock
+                          isOpen={Boolean(expandedCards[cardId])}
+                          onToggle={() => toggleCard(cardId)}
+                          moreText={t(track.more)}
+                          readMoreLabel={readMoreLabel}
+                          readLessLabel={readLessLabel}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Dual Portrait Gallery + Biography Narrative + Profile Facts */}
+      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-variant/25 dark:bg-dark-surface/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Dual Real Photos */}
@@ -107,7 +176,7 @@ export default function BiographyPage() {
                   <div className="aspect-[3/4] rounded-md overflow-hidden bg-dark-surface">
                     <img
                       src={IMAGES.portrait}
-                      alt="اللواء وليد السيسي — Maj. Gen. Walid El-Sisi"
+                      alt="اللواء وليد السيسي"
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>

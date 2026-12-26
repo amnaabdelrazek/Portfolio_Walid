@@ -149,7 +149,7 @@ export default function HomePage() {
               <div className="relative rounded-md overflow-hidden aspect-[4/4.4] bg-dark-surface">
                 <img
                   src={IMAGES.portrait}
-                  alt="اللواء وليد السيسي — Maj. Gen. Walid El-Sisi"
+                  alt="اللواء وليد السيسي"
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-dark-background/95 via-dark-background/45 to-transparent" />
@@ -312,7 +312,7 @@ export default function HomePage() {
                       className="p-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between transition-colors duration-state-change"
                     >
                       <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        {platform.shortName}
+                        {t(platform.name)}
                       </span>
                       <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
                         {platform.followers}

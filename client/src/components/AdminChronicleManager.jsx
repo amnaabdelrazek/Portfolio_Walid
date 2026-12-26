@@ -53,10 +53,8 @@ const COPY = {
   useYtThumb: { ar: 'استخدام صورة الفيديو من يوتيوب تلقائياً', en: 'Use YouTube Video Thumbnail' },
   linkTextLabel: { ar: 'نص زر الرابط (اختياري)', en: 'Link Button Label (Optional)' },
   linkTextPlaceholder: { ar: 'مثال: شاهد الفيديو أو اقرأ الخبر', en: 'e.g. Watch Video' },
-  titleArLabel: { ar: 'العنوان بالعربي', en: 'Title (Arabic)' },
-  titleEnLabel: { ar: 'العنوان بالإنجليزي (اختياري)', en: 'Title (English - Optional)' },
-  captionArLabel: { ar: 'الوصف بالعربي', en: 'Caption (Arabic)' },
-  captionEnLabel: { ar: 'الوصف بالإنجليزي (اختياري)', en: 'Caption (English - Optional)' },
+  titleArLabel: { ar: 'العنوان', en: 'Title' },
+  captionArLabel: { ar: 'الوصف', en: 'Caption' },
   categoryLabel: { ar: 'التصنيف (التبويب)', en: 'Category Tab' },
   imageLabel: { ar: 'صورة الكارت', en: 'Card Image' },
   uploadImage: { ar: 'رفع صورة من الجهاز', en: 'Upload from Device' },
@@ -74,18 +72,14 @@ const COPY = {
   // Section & Tabs Config Modal
   configModalTitle: { ar: 'إعدادات القسم والتبويبات في الرئيسية', en: 'Section Headings & Tabs Settings' },
   sectionTextsTitle: { ar: 'نصوص عنوان القسم', en: 'Section Heading Texts' },
-  kickerArLabel: { ar: 'العنوان الفرعي الصغير (عربي)', en: 'Kicker (Arabic)' },
-  kickerEnLabel: { ar: 'العنوان الفرعي (إنجليزي - اختياري)', en: 'Kicker (English - Optional)' },
-  secTitleArLabel: { ar: 'العنوان الرئيسي للقسم (عربي)', en: 'Section Title (Arabic)' },
-  secTitleEnLabel: { ar: 'العنوان الرئيسي (إنجليزي - اختياري)', en: 'Section Title (English - Optional)' },
-  leadArLabel: { ar: 'الوصف أسفل العنوان (عربي)', en: 'Description (Arabic)' },
-  leadEnLabel: { ar: 'الوصف (إنجليزي - اختياري)', en: 'Description (English - Optional)' },
+  kickerArLabel: { ar: 'العنوان الفرعي الصغير', en: 'Kicker' },
+  secTitleArLabel: { ar: 'العنوان الرئيسي للقسم', en: 'Section Title' },
+  leadArLabel: { ar: 'الوصف أسفل العنوان', en: 'Description' },
   showMoreArLabel: { ar: 'نص زر عرض الكل', en: 'View All Button Label' },
   showLessArLabel: { ar: 'نص زر تقليص العرض', en: 'Show Less Button Label' },
   tabsManageTitle: { ar: 'الأقسام / التبويبات الظاهرة في الصفحة الرئيسية', en: 'Category Tabs on Home Page' },
   mainAllBadge: { ar: 'التبويب الرئيسي (يعرض الكل)', en: 'Main Tab (Shows All)' },
-  tabArPlaceholder: { ar: 'اسم التبويب بالعربي', en: 'Arabic tab name' },
-  tabEnPlaceholder: { ar: 'الاسم بالإنجليزي (اختياري)', en: 'English name (optional)' },
+  tabArPlaceholder: { ar: 'اسم التبويب', en: 'Tab name' },
   addTabTitle: { ar: 'إضافة قسم / تبويب جديد', en: 'Add New Tab / Section' },
   addTabBtn: { ar: 'إضافة التبويب', en: 'Add Tab' },
   saveConfigBtn: { ar: 'حفظ العناوين والأقسام', en: 'Save Settings' },
@@ -793,7 +787,7 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                     {t(COPY.sectionTextsTitle)}
                   </h3>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     <label className="flex flex-col gap-1.5">
                       <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
                         {t(COPY.kickerArLabel)} <span className="text-crimson">*</span>
@@ -804,29 +798,17 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                         maxLength={120}
                         value={configForm.kicker.ar}
                         onChange={(e) =>
-                          setConfigForm((p) => ({ ...p, kicker: { ...p.kicker, ar: e.target.value } }))
-                        }
-                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1.5">
-                      <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        {t(COPY.kickerEnLabel)}
-                      </span>
-                      <input
-                        type="text"
-                        dir="ltr"
-                        maxLength={120}
-                        value={configForm.kicker.en}
-                        onChange={(e) =>
-                          setConfigForm((p) => ({ ...p, kicker: { ...p.kicker, en: e.target.value } }))
+                          setConfigForm((p) => ({
+                            ...p,
+                            kicker: { ar: e.target.value, en: e.target.value },
+                          }))
                         }
                         className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
                       />
                     </label>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     <label className="flex flex-col gap-1.5">
                       <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
                         {t(COPY.secTitleArLabel)} <span className="text-crimson">*</span>
@@ -837,29 +819,17 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                         maxLength={120}
                         value={configForm.title.ar}
                         onChange={(e) =>
-                          setConfigForm((p) => ({ ...p, title: { ...p.title, ar: e.target.value } }))
-                        }
-                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1.5">
-                      <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        {t(COPY.secTitleEnLabel)}
-                      </span>
-                      <input
-                        type="text"
-                        dir="ltr"
-                        maxLength={120}
-                        value={configForm.title.en}
-                        onChange={(e) =>
-                          setConfigForm((p) => ({ ...p, title: { ...p.title, en: e.target.value } }))
+                          setConfigForm((p) => ({
+                            ...p,
+                            title: { ar: e.target.value, en: e.target.value },
+                          }))
                         }
                         className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
                       />
                     </label>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     <label className="flex flex-col gap-1.5">
                       <span className="font-label text-[12px] text-light-on-surface dark:text-dark-on-surface">
                         {t(COPY.leadArLabel)} <span className="text-crimson">*</span>
@@ -870,22 +840,10 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                         maxLength={400}
                         value={configForm.lead.ar}
                         onChange={(e) =>
-                          setConfigForm((p) => ({ ...p, lead: { ...p.lead, ar: e.target.value } }))
-                        }
-                        className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1.5">
-                      <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        {t(COPY.leadEnLabel)}
-                      </span>
-                      <textarea
-                        rows={2}
-                        dir="ltr"
-                        maxLength={400}
-                        value={configForm.lead.en}
-                        onChange={(e) =>
-                          setConfigForm((p) => ({ ...p, lead: { ...p.lead, en: e.target.value } }))
+                          setConfigForm((p) => ({
+                            ...p,
+                            lead: { ar: e.target.value, en: e.target.value },
+                          }))
                         }
                         className="w-full px-3 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline font-body text-body-sm"
                       />
@@ -946,23 +904,17 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                           key={cat.key}
                           className="p-3 rounded-lg bg-light-surface-variant/45 dark:bg-dark-background/70 border border-light-outline dark:border-dark-outline flex flex-col sm:flex-row sm:items-center gap-2.5"
                         >
-                          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <div className="flex-1">
                             <input
                               type="text"
                               required
                               maxLength={60}
                               value={cat.label.ar}
-                              onChange={(e) => handleUpdateTabLabel(idx, 'ar', e.target.value)}
+                              onChange={(e) => {
+                                handleUpdateTabLabel(idx, 'ar', e.target.value);
+                                handleUpdateTabLabel(idx, 'en', e.target.value);
+                              }}
                               placeholder={t(COPY.tabArPlaceholder)}
-                              className="w-full px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
-                            />
-                            <input
-                              type="text"
-                              dir="ltr"
-                              maxLength={60}
-                              value={cat.label.en}
-                              onChange={(e) => handleUpdateTabLabel(idx, 'en', e.target.value)}
-                              placeholder={t(COPY.tabEnPlaceholder)}
                               className="w-full px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
                             />
                           </div>
@@ -1018,17 +970,11 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                         type="text"
                         maxLength={60}
                         value={newTabAr}
-                        onChange={(e) => setNewTabAr(e.target.value)}
+                        onChange={(e) => {
+                          setNewTabAr(e.target.value);
+                          setNewTabEn(e.target.value);
+                        }}
                         placeholder={t(COPY.tabArPlaceholder)}
-                        className="flex-1 px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
-                      />
-                      <input
-                        type="text"
-                        dir="ltr"
-                        maxLength={60}
-                        value={newTabEn}
-                        onChange={(e) => setNewTabEn(e.target.value)}
-                        placeholder={t(COPY.tabEnPlaceholder)}
                         className="flex-1 px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm"
                       />
                       <button
@@ -1176,36 +1122,22 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                   </div>
                 </div>
 
-                {/* Titles */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                      {t(COPY.titleArLabel)} <span className="text-crimson">*</span>
-                    </span>
-                    <input
-                      type="text"
-                      required
-                      maxLength={180}
-                      value={form.titleAr}
-                      onChange={(e) => setForm((p) => ({ ...p, titleAr: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
-                    />
-                  </label>
-
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {t(COPY.titleEnLabel)}
-                    </span>
-                    <input
-                      type="text"
-                      dir="ltr"
-                      maxLength={180}
-                      value={form.titleEn}
-                      onChange={(e) => setForm((p) => ({ ...p, titleEn: e.target.value }))}
-                      className="w-full px-3.5 py-2.5 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
-                    />
-                  </label>
-                </div>
+                {/* Title */}
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                    {t(COPY.titleArLabel)} <span className="text-crimson">*</span>
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    maxLength={180}
+                    value={form.titleAr}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, titleAr: e.target.value, titleEn: e.target.value }))
+                    }
+                    className="w-full px-3.5 py-2.5 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
+                  />
+                </label>
 
                 {/* Category + Order */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1317,36 +1249,22 @@ export default function AdminChronicleManager({ adminKey, onCountChange }) {
                   </div>
                 </div>
 
-                {/* Captions */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                      {t(COPY.captionArLabel)} <span className="text-crimson">*</span>
-                    </span>
-                    <textarea
-                      rows={3}
-                      required
-                      maxLength={600}
-                      value={form.captionAr}
-                      onChange={(e) => setForm((p) => ({ ...p, captionAr: e.target.value }))}
-                      className="w-full px-3.5 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
-                    />
-                  </label>
-
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {t(COPY.captionEnLabel)}
-                    </span>
-                    <textarea
-                      rows={3}
-                      dir="ltr"
-                      maxLength={600}
-                      value={form.captionEn}
-                      onChange={(e) => setForm((p) => ({ ...p, captionEn: e.target.value }))}
-                      className="w-full px-3.5 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
-                    />
-                  </label>
-                </div>
+                {/* Caption */}
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+                    {t(COPY.captionArLabel)} <span className="text-crimson">*</span>
+                  </span>
+                  <textarea
+                    rows={3}
+                    required
+                    maxLength={600}
+                    value={form.captionAr}
+                    onChange={(e) =>
+                      setForm((p) => ({ ...p, captionAr: e.target.value, captionEn: e.target.value }))
+                    }
+                    className="w-full px-3.5 py-2 rounded bg-light-surface-variant/60 dark:bg-dark-background border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
+                  />
+                </label>
 
                 {/* Visibility + Submit */}
                 <div className="pt-3 border-t border-light-outline dark:border-dark-outline flex flex-wrap items-center justify-between gap-4">

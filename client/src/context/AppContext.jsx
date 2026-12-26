@@ -20,7 +20,7 @@ function safeStorageSet(key, value) {
 
 export function AppProvider({ children }) {
   const [theme, setTheme] = useState(() => safeStorageGet('walid_theme', 'dark'));
-  const [lang, setLang] = useState(() => safeStorageGet('walid_lang', 'ar'));
+  const lang = 'ar';
 
   useEffect(() => {
     const html = document.documentElement;
@@ -30,31 +30,23 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     const html = document.documentElement;
-    html.lang = lang;
-    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    safeStorageSet('walid_lang', lang);
-  }, [lang]);
+    html.lang = 'ar';
+    html.dir = 'rtl';
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
-  const toggleLang = useCallback(() => {
-    setLang((prev) => (prev === 'ar' ? 'en' : 'ar'));
+  const t = useCallback((entry) => {
+    if (entry && typeof entry === 'object' && ('ar' in entry || 'en' in entry)) {
+      return entry.ar ?? entry.en ?? '';
+    }
+    return entry ?? '';
   }, []);
 
-  const t = useCallback(
-    (entry) => {
-      if (entry && typeof entry === 'object' && ('ar' in entry || 'en' in entry)) {
-        return entry[lang] ?? entry.ar ?? entry.en ?? '';
-      }
-      return entry ?? '';
-    },
-    [lang]
-  );
-
   return (
-    <AppContext.Provider value={{ theme, lang, toggleTheme, toggleLang, t }}>
+    <AppContext.Provider value={{ theme, lang, toggleTheme, t }}>
       {children}
     </AppContext.Provider>
   );

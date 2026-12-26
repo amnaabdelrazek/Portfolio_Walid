@@ -652,15 +652,15 @@ export default function AdminDashboardPage() {
 
   const handleExportCsv = () => {
     const headers = [
-      'ID',
-      'Full Name',
-      'Phone',
-      'Purpose',
-      'Status',
-      'Message',
-      'Admin Notes',
-      'Source',
-      'Created At',
+      'المعرف',
+      'الاسم الكامل',
+      'رقم الهاتف',
+      'غرض التواصل',
+      'الحالة',
+      'نص الرسالة',
+      'ملاحظات الإدارة',
+      'المصدر',
+      'تاريخ الإرسال',
     ];
     const rows = filteredItems.map((it) =>
       [
