@@ -360,7 +360,7 @@ export const portfolioData = {
         id: 'police-career',
         badge: { ar: 'القسم الأول • المسيرة الشرطية', en: 'Police Career' },
         icon: 'local_police',
-        image: IMAGES.office,
+        image: IMAGES.portrait,
         position: 'object-top',
         title: { ar: 'المسيرة الشرطية والعمل الميداني', en: 'Police & Field Command Career' },
         desc: {
