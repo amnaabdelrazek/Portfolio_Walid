@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { IMAGES, portfolioData } from '../data/portfolioData';
 import {
@@ -19,6 +19,7 @@ export default function HomePage() {
   const { t, lang } = useApp();
   const { home } = portfolioData;
   const { officialBanner, careerPreview, spotlight, reach, gateways } = home;
+  const [bookExpanded, setBookExpanded] = useState(false);
 
   useEffect(() => {
     document.title = t(home.pageTitle);
@@ -163,13 +164,49 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="px-2 pb-2 flex flex-col gap-1.5">
+              <div className="px-2 pb-2 flex flex-col gap-2">
                 <span className="font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink">
-                  {t(careerPreview.bookCard.kicker)} • {t(careerPreview.bookCard.title)}
+                  {t(careerPreview.bookCard.kicker)} • {t(careerPreview.bookCard.title)} — {t(careerPreview.bookCard.subtitle)}
                 </span>
-                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty leading-relaxed">
                   {t(careerPreview.bookCard.desc)}
                 </p>
+
+                <AnimatePresence initial={false}>
+                  {bookExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pt-2.5 border-t border-light-outline dark:border-dark-outline font-body text-body-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed text-pretty">
+                        {t(careerPreview.bookCard.more)}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={() => setBookExpanded((v) => !v)}
+                  aria-expanded={bookExpanded}
+                  className="inline-flex items-center self-start gap-1.5 pt-1 font-label text-label-sm text-light-primary-ink dark:text-dark-primary-ink hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded"
+                >
+                  <span>
+                    {bookExpanded
+                      ? t(careerPreview.bookCard.readLess)
+                      : t(careerPreview.bookCard.readMore)}
+                  </span>
+                  <motion.span
+                    animate={{ rotate: bookExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="material-symbols-outlined text-title-md"
+                  >
+                    expand_more
+                  </motion.span>
+                </button>
               </div>
             </div>
           </Reveal>

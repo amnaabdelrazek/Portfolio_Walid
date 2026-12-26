@@ -114,6 +114,12 @@ export const portfolioData = {
           ar: 'توثيق حي لقضايا بوليسية حقيقية، وعقلية المجرمين والضباط، ومواقف التخفي والمداهمات وكواليس التحقيقات.',
           en: 'A candid chronicle of real criminal investigations, undercover psychology, and the human dilemmas behind field operations.',
         },
+        more: {
+          ar: 'يضع الكتاب القارئ مباشرةً في مقعد ضابط مكافحة المخدرات لحظة اتخاذ القرار المصيري؛ بين المعلومة الاستخباراتية، وحياة الأبرياء، ومواجهة خصم يملك كل أساليب الخداع. يسرد فيه اللواء وليد السيسي ملفات واقعية لم تُنشر من قبل من قلب نحو 30 عاماً في الميدان وغرف التحقيق، متجاوزاً السرد البوليسي التقليدي إلى طرح تساؤلات إنسانية وأخلاقية حول الاختيار والمسؤولية، وكيف يمكن لمعلومة صغيرة أو قرار لحظي أن ينقذ إنساناً ويحمي أسرة كاملة قبل السقوط في الفخ.',
+          en: 'The book places the reader directly in the officer’s shoes during critical field decisions, revealing untold case files from ~30 years of service and examining human responsibility and prevention.',
+        },
+        readMore: { ar: 'اقرأ المزيد عن الكتاب', en: 'Read More' },
+        readLess: { ar: 'إخفاء التفاصيل', en: 'Show Less' },
       },
     },
     spotlight: {
