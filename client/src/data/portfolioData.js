@@ -170,14 +170,14 @@ export const portfolioData = {
     ],
   },
   album: {
-    kicker: { ar: 'ذاكرة الصورة', en: 'Visual Chronicle' },
-    title: { ar: 'من الميدان والمنابر', en: 'Moments of Duty & Dialogue' },
+    kicker: { ar: 'متابعة حصرية ومستمرة', en: 'Latest Updates' },
+    title: { ar: 'آخر الأخبار', en: 'Latest News' },
     lead: {
-      ar: 'لقطات توثيقية مختارة من الندوات التوعوية، الحوارات التلفزيونية والبودكاست، وكواليس سلسلة «وقد كان»',
-      en: 'Selected documentary moments from public awareness seminars, TV & podcast talks, and "Waqad Kan"',
+      ar: 'أحدث اللقاءات والندوات التوعوية والمشاركات الإعلامية وحلقات «وقد كان»',
+      en: 'Latest appearances, awareness seminars, media interviews, and "Waqad Kan" episodes',
     },
-    showMore: { ar: 'عرض كل اللقطات', en: 'View All Moments' },
-    showLess: { ar: 'عرض لقطات مختارة فقط', en: 'Show Selected Only' },
+    showMore: { ar: 'عرض كل الأخبار', en: 'View All News' },
+    showLess: { ar: 'عرض أخبار مختارة فقط', en: 'Show Selected Only' },
     categories: [
       { key: 'all', label: { ar: 'آخر الأخبار', en: 'Latest News' } },
       { key: 'seminars', label: { ar: 'قنوات يوتيوب: وقد كان • قعدة شاي', en: 'YouTube: Waqad Kan & Tea Talks' } },
