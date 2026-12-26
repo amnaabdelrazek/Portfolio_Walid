@@ -8,6 +8,7 @@ import {
   Reveal,
   StaggerContainer,
   StaggerItem,
+  MotionExternalLink,
 } from '../components/MotionPrimitives';
 
 function ExpandableStoryBlock({ isOpen, onToggle, moreText, readMoreLabel, readLessLabel }) {
@@ -172,6 +173,24 @@ export default function BiographyPage() {
                           readMoreLabel={readMoreLabel}
                           readLessLabel={readLessLabel}
                         />
+                      )}
+                      {track.url && (
+                        <div className="pt-3 border-t border-light-outline dark:border-dark-outline flex flex-wrap items-center justify-start">
+                          <MotionExternalLink
+                            href={track.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-primary dark:border-dark-primary text-light-primary-ink dark:text-dark-primary-ink bg-light-surface-variant/40 dark:bg-dark-background font-label text-label-sm sm:text-label-lg hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant transition-colors"
+                          >
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                              play_circle
+                            </span>
+                            <span>{t(track.ctaLabel)}</span>
+                            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                              open_in_new
+                            </span>
+                          </MotionExternalLink>
+                        </div>
                       )}
                     </div>
                   </div>
