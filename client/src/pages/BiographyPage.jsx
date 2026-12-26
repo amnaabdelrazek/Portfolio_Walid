@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { IMAGES, portfolioData } from '../data/portfolioData';
+import { portfolioData } from '../data/portfolioData';
 import {
   EDITORIAL_EASE,
   PageTransition,
@@ -137,7 +137,7 @@ export default function BiographyPage() {
                     </div>
 
                     <div
-                      className={`lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-4 ${
+                      className={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center gap-4 ${
                         reverseOnDesktop ? 'lg:order-1' : ''
                       }`}
                     >
@@ -147,6 +147,24 @@ export default function BiographyPage() {
                       <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed text-pretty">
                         {t(track.desc)}
                       </p>
+                      {Array.isArray(track.points) && track.points.length > 0 && (
+                        <ul className="flex flex-col gap-2.5 pt-1">
+                          {track.points.map((pt, pIdx) => (
+                            <li
+                              key={pIdx}
+                              className="flex items-start gap-2.5 font-body text-body-sm sm:text-body-md text-light-on-surface dark:text-dark-on-surface"
+                            >
+                              <span
+                                className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-md shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              >
+                                check_circle
+                              </span>
+                              <span className="leading-relaxed text-pretty">{t(pt)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       {track.more && (
                         <ExpandableStoryBlock
                           isOpen={Boolean(expandedCards[cardId])}
@@ -162,86 +180,6 @@ export default function BiographyPage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Dual Portrait Gallery + Biography Narrative + Profile Facts */}
-      <section className="py-14 sm:py-16 border-b border-light-outline dark:border-dark-outline bg-light-surface-variant/25 dark:bg-dark-surface/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Dual Real Photos */}
-            <Reveal className="lg:col-span-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="group rounded-lg overflow-hidden border border-light-primary/50 dark:border-dark-primary/50 bg-light-surface dark:bg-dark-surface p-2">
-                  <div className="aspect-[3/4] rounded-md overflow-hidden bg-dark-surface">
-                    <img
-                      src={IMAGES.portrait}
-                      alt="اللواء وليد السيسي"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                </div>
-                <div className="group rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-2 mt-6">
-                  <div className="aspect-[3/4] rounded-md overflow-hidden bg-dark-surface">
-                    <img
-                      src={IMAGES.mashrabia}
-                      alt="اللواء وليد السيسي — لقاء حواري"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Narrative + Quote */}
-            <Reveal delay={0.08} className="lg:col-span-7 flex flex-col gap-6">
-              <p className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
-                {t(biography.text)}
-              </p>
-
-              <blockquote className="p-6 rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary/40 dark:border-dark-primary/40 flex flex-col gap-2">
-                <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-headline-md">
-                  format_quote
-                </span>
-                <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-                  {t(biography.quote)}
-                </p>
-              </blockquote>
-            </Reveal>
-          </div>
-
-          {/* 4 Personal & Professional Facts (Compact size at rest + Read More) */}
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
-            {biography.profileFacts.map((fact, idx) => {
-              const cardId = `fact-${idx}`;
-              return (
-                <StaggerItem key={cardId}>
-                  <article className="w-full min-h-[240px] rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-6 flex flex-col gap-3 transition-all duration-state-change hover:-translate-y-0.5 hover:border-light-primary/60 dark:hover:border-dark-primary/60">
-                    <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-lg">
-                        {fact.icon}
-                      </span>
-                    </div>
-                    <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
-                      {t(fact.title)}
-                    </h2>
-                    <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
-                      {t(fact.desc)}
-                    </p>
-                    {fact.more && (
-                      <ExpandableStoryBlock
-                        isOpen={Boolean(expandedCards[cardId])}
-                        onToggle={() => toggleCard(cardId)}
-                        moreText={t(fact.more)}
-                        readMoreLabel={readMoreLabel}
-                        readLessLabel={readLessLabel}
-                      />
-                    )}
-                  </article>
-                </StaggerItem>
-              );
-            })}
-          </StaggerContainer>
         </div>
       </section>
 
