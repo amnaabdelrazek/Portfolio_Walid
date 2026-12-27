@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { portfolioData } from '../data/portfolioData';
 import { BUTTON_SPRING } from './MotionPrimitives';
+import SocialBrandIcon from './SocialBrandIcon';
 
 export default function Footer() {
   const { t } = useApp();
@@ -45,25 +46,16 @@ export default function Footer() {
                 transition={BUTTON_SPRING}
                 className="w-9 h-9 rounded border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary-ink dark:hover:text-dark-primary-ink transition-colors duration-state-change"
               >
-                <span className="material-symbols-outlined text-title-md">{platform.icon}</span>
+                <SocialBrandIcon id={platform.id} className="w-[18px] h-[18px]" />
               </motion.a>
             ))}
           </div>
         </div>
 
-        <div className="pt-6 border-t border-light-outline dark:border-dark-outline flex flex-wrap items-center justify-between gap-4">
+        <div className="pt-6 border-t border-light-outline dark:border-dark-outline">
           <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             {t(portfolioData.footer.copyright)}
           </p>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary-ink dark:hover:text-dark-primary-ink transition-colors duration-state-change"
-          >
-            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-              admin_panel_settings
-            </span>
-            <span>{t(portfolioData.footer.adminLink)}</span>
-          </Link>
         </div>
       </div>
     </footer>

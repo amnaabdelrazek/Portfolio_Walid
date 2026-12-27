@@ -14,6 +14,7 @@ import {
   MotionExternalLink,
 } from '../components/MotionPrimitives';
 import VisualChronicleSection from '../components/VisualChronicleSection';
+import SocialBrandIcon from '../components/SocialBrandIcon';
 
 export default function HomePage() {
   const { t, lang } = useApp();
@@ -348,7 +349,11 @@ export default function HomePage() {
                       transition={BUTTON_SPRING}
                       className="p-3 rounded bg-light-surface-variant dark:bg-dark-background border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between transition-colors duration-state-change"
                     >
-                      <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span className="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <SocialBrandIcon
+                          id={platform.id}
+                          className="w-4 h-4 text-light-primary-ink dark:text-dark-primary-ink shrink-0"
+                        />
                         {t(platform.name)}
                       </span>
                       <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">

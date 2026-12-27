@@ -11,6 +11,7 @@ import {
   StaggerItem,
   MotionExternalLink,
 } from '../components/MotionPrimitives';
+import SocialBrandIcon from '../components/SocialBrandIcon';
 
 export default function EpisodesPage() {
   const { t, lang } = useApp();
@@ -291,10 +292,8 @@ export default function EpisodesPage() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105">
-                        <span className="material-symbols-outlined text-light-primary-ink dark:text-dark-primary-ink text-title-lg">
-                          {item.icon}
-                        </span>
+                      <div className="w-10 h-10 rounded bg-light-surface-variant dark:bg-dark-surface-variant flex items-center justify-center shrink-0 transition-transform duration-state-change group-hover:scale-105 text-light-primary-ink dark:text-dark-primary-ink">
+                        <SocialBrandIcon id={item.id} className="w-5 h-5" />
                       </div>
                       <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                         {t(item.name)}

@@ -39,6 +39,7 @@ export const portfolioData = {
       { key: 'home', path: '/', label: { ar: 'الرئيسية', en: 'Home' } },
       { key: 'biography', path: '/biography', label: { ar: 'المسيرة والإنجازات', en: 'Career & Achievements' } },
       { key: 'episodes', path: '/episodes', label: { ar: 'وقد كان والمنصات', en: 'Waqad Kan & Platforms' } },
+      { key: 'revive', path: '/revive', label: { ar: 'Revive', en: 'Revive' } },
       { key: 'seminars', path: '/seminars-contact', label: { ar: 'الندوات والتواصل', en: 'Seminars & Contact' } },
     ],
     cta: { ar: 'تواصل مباشر', en: 'Get in Touch' },
@@ -911,14 +912,37 @@ export const portfolioData = {
       },
     },
   },
+  revive: {
+    pageTitle: { ar: 'Revive | اللواء وليد السيسي', en: 'Revive | Maj. Gen. Walid El-Sisi' },
+    kicker: { ar: 'التوعية والتعافي • Revive', en: 'Awareness & Recovery • Revive' },
+    title: { ar: 'جلسات التوعية والتعافي مع Revive', en: 'Awareness & Recovery with Revive' },
+    lead: {
+      ar: 'مشاركة توعوية مع مبادرة Revive لتسليط الضوء على بدايات الإدمان، وتوعية الشباب والأسر، ودعم مسارات التعافي السليمة.',
+      en: 'Awareness collaboration with Revive.',
+    },
+    videoSrc: '/videos/revive-session.mp4',
+    clipBadge: { ar: 'مقطع مدته دقيقة واحدة • من جلسة كاملة', en: '1-Minute Clip from Full Session' },
+    clipTitle: {
+      ar: 'كيف تبدأ القصة؟ من «مجرد تجربة» إلى طريق الإدمان',
+      en: 'How It Starts: From "Just One Try" to Addiction',
+    },
+    clipDesc: {
+      ar: 'في هذا المقطع الذي تبلغ مدته دقيقة واحدة من جلسة كاملة مع اللواء وليد السيسي عبر Revive، يستعرض رسالة واقعية لأحد الشباب حول بداية تعاطيه بعد نتيجة الثانوية العامة، موضحاً كيف يتحول وهم «السيجارة الواحدة» إلى دوامة إدمان.',
+      en: '1-minute excerpt from a full Revive session with Maj. Gen. Walid El-Sisi.',
+    },
+    highlights: [
+      { ar: 'تفنيد وهم «التجربة الواحدة» وبيان كيف تتدرج الخطوات الأولى نحو الإدمان.' },
+      { ar: 'استعراض نماذج واقعية من الجلسات لتنبيه الشباب وأولياء الأمور مبكراً.' },
+      { ar: 'لمتابعة الجلسة الكاملة ومبادرات الدعم والتعافي، تفضل بزيارة موقع Revive الرسمي.' },
+    ],
+    websiteLabel: { ar: 'الموقع الرسمي لـ Revive', en: 'Revive Official Website' },
+    websiteUrl: 'https://reviveeg.com/',
+    websiteCta: { ar: 'زيارة موقع Revive', en: 'Visit Revive Website' },
+  },
   footer: {
     copyright: {
       ar: '© 2026 اللواء وليد السيسي — الموقع الرسمي وسلسلة «وقد كان». جميع الحقوق محفوظة.',
       en: '© 2026 Maj. Gen. Walid El-Sisi — Official Portfolio & "Waqad Kan" Series. All rights reserved.',
-    },
-    adminLink: {
-      ar: 'إدارة الطلبات',
-      en: 'Requests Dashboard',
     },
   },
 };
